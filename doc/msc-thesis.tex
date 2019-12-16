@@ -221,7 +221,7 @@
 			3 & MOVE\_ERR\\
 			4 & LANDING\_ERR \\
 		\end{tabular}
-		\caption{DJI Server error codes and messages}
+		\caption{Scribbling Server error codes and messages}
 	\end{table}
 	
 	\newpage
@@ -239,7 +239,7 @@
 	\subsection{Flight status}
 	
 	\newpage
-	\chapter{DJI Client}
+	\chapter{Scribbling Client}
 	\section{Features}
 	\section{User interface}
 	Started from scribble area example.
@@ -258,7 +258,7 @@
 	\subsection{The AircraftSettings class}
 	
 	\newpage
-	\chapter{DJI Server}
+	\chapter{Scribbling Server}
 	\section{Features}
 	\section{Processing flow}
 	Diagram.
@@ -295,7 +295,7 @@
 			READY & Drone in air, waiting for a command\\
 			ERROR & Error state \\
 		\end{tabular}
-		\caption{DJI Server states}
+		\caption{Scribbling Server states}
 	\end{table}
 	\section{Code overview}
 	\subsection{External libraries}
@@ -331,8 +331,8 @@
 	\chapter*{\centering Acknowledgments}
 	
 	\appendix
-	\chapter{DJI Client source code listings}
-	\chapter{DJI Server source code listing}
+	\chapter{Scribbling Client source code listings}
+	\chapter{Scribbling Server source code listing}
 	\chapter{Source code of some tests with the OSDK}
 	\chapter{How to create a wireless access point with NetworkManager}
 	Add the used procedure...\\
@@ -405,11 +405,11 @@
         \item {Save the changes and reboot your system.}
     \end{itemize}
     
-    \chapter{How to build DJI Client and DJI Server from sources}
+    \chapter{How to build Scribbling Client and Scribbling Server from sources}
     Here below I describe the steps needed to build client and server from sources. Bear in mind that the procedures covered on these two sections are valid only for Linux operating systems.
-    \section{DJI Client}
+    \section{Scribbling Client}
     In order to build the client it is necessary to have previously installed the Qt 5 library. A version greater or equal to the 5.9.6 should be fine for this purpose.\\
-    First of all, create a project file called \textbf{dji\_client.pro} with the following content:
+    First of all, create a project file called \textbf{scribbling\_client.pro} with the following content:
     \begin{verbatim}
     QT += network
     QT += core
@@ -417,39 +417,39 @@
     requires(qtConfig(filedialog))
     qtHaveModule(printsupport): QT += printsupport
     
-    HEADERS       = mainwindow.h \
-                    scribblearea.h \
-                    network_settings.h \
-                    aircraft_settings.h
-    SOURCES       = main.cpp \
-                    mainwindow.cpp \
-                    scribblearea.cpp \
-                    network_settings.cpp \
-                    aircraft_settings.cpp
+    HEADERS = mainwindow.h \
+              scribblearea.h \
+              network_settings.h \
+              aircraft_settings.h
+    SOURCES = main.cpp \
+              mainwindow.cpp \
+              scribblearea.cpp \
+              network_settings.cpp \
+              aircraft_settings.cpp
     \end{verbatim}
     Let's generate the Makefile and then start the build procedure:
     \begin{verbatim}
-    qmake-qt5 dji_client.pro && make
+    qmake-qt5 scribbling_client.pro && make
     \end{verbatim}
     In absence of compilation errors, the client can be launched with:
     \begin{verbatim}
-    ./dji_client
+    ./scribbling_client
     \end{verbatim}
     
-    \section{DJI Server}
-    \begin{lstlisting}[language=C++, caption=DJI Server CMakeLists.txt file]
+    \section{Scribbling Server}
+    \begin{lstlisting}[language=C++, caption=Scribbling Server CMakeLists.txt file]
     cmake_minimum_required(VERSION 2.8)
-    project(dji_server)
+    project(scribbling_server)
     
     # Compiler flags: link with pthread and enable C++11 support
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -pthread -g -O0")
     
     # Tell the project where osdk core is located
     if(NOT ONBOARDSDK_SOURCE)
-    set(ONBOARDSDK_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/../../osdk-core")
+      set(ONBOARDSDK_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/../../osdk-core")
     endif()
     
-    # Specify locations for osdk-core locations
+    # Specify locations for osdk-core
     include_directories(${ONBOARDSDK_SOURCE}/api/inc)
     include_directories(${ONBOARDSDK_SOURCE}/utility/inc)
     include_directories(${ONBOARDSDK_SOURCE}/hal/inc)
@@ -460,6 +460,7 @@
     include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../common)
     include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../../../core/inc)
     
+    
     # Include project headers
     include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../flight-control)
     
@@ -467,14 +468,14 @@
     add_library(tcpSocketLib tcpsocketlib.c)
     
     FILE(GLOB SOURCE_FILES *.h *.hpp *.c *.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/../common/dji_linux_environment.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/../common/dji_linux_helpers.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/../../../core/src/flight_sample.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/../flight-control/flight_control_sample.cpp
+      ${CMAKE_CURRENT_SOURCE_DIR}/../common/dji_linux_environment.cpp
+      ${CMAKE_CURRENT_SOURCE_DIR}/../common/dji_linux_helpers.cpp
+      ${CMAKE_CURRENT_SOURCE_DIR}/../../../core/src/flight_sample.cpp
+      ${CMAKE_CURRENT_SOURCE_DIR}/../flight-control/flight_control_sample.cpp
     )
     
     add_executable(${PROJECT_NAME} ${SOURCE_FILES})
-    target_link_libraries(${PROJECT_NAME} djiosdk-core tcpSocketLib pthread)
+    target_link_libraries(${PROJECT_NAME} djiosdk-core tcpSocketLib)
     \end{lstlisting}
     
 	\subsection{Dummy server}
