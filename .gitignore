@@ -1,6 +1,7 @@
 # Add any directories, files, or patterns you don't want to be tracked by version control
 
 doc/msc-thesis.lof 
+doc/msc-thesis.log
 doc/msc-thesis.lot
 doc/msc-thesis.synctex.gz
 doc/msc-thesis.toc
