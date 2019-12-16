@@ -25,3 +25,5 @@ src/scribbling_client/moc_scribblearea.o
 src/scribbling_client/network_settings.o
 src/scribbling_client/scribblearea.o
 src/scribbling_client/scribbling_client
+
+src/scribbling_server/scribbling_server
