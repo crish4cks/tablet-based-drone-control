@@ -1,0 +1,486 @@
+% Classe del documento
+\documentclass[a4paper,11pt,twoside,openright]{book}
+
+%%%%% Principali package utilizzati %%%%%
+
+% Font
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{bch}
+
+% Immagini
+\usepackage{graphicx}
+
+% Tabelle
+\usepackage[table]{xcolor}
+\rowcolors{2}{gray!15}{white}
+\newcommand{\head}[1]{%
+	\textcolor{white}{\textbf{#1}}}
+\renewcommand{\arraystretch}{1.5}
+
+% Diagrammi
+\usepackage{tikz}
+\usetikzlibrary{automata, positioning, arrows}
+
+% Diagramma smart
+\usepackage{smartdiagram}
+\usepackage{metalogo}
+
+
+% Listati codice sorgente
+\usepackage{color}
+\usepackage{listings}
+\usepackage{caption}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5, 0.5, 0.5}
+\definecolor{codepurple}{rgb}{0.58, 0, 0.82}
+\definecolor{backcolour}{rgb}{1, 1, 1}
+
+\lstdefinestyle{mycodestyle}{
+	backgroundcolor=\color{backcolour},   
+	commentstyle=\color{codegreen},
+	keywordstyle=\color{magenta},
+	numberstyle=\tiny\color{codegray},
+	stringstyle=\color{codepurple},
+	basicstyle=\ttfamily\footnotesize,
+	breakatwhitespace=false,         
+	breaklines=true,                 
+	captionpos=t,                    
+	keepspaces=true,                 
+	numbers=left,                    
+	numbersep=5pt,                  
+	showspaces=false,                
+	showstringspaces=false,
+	showtabs=false,                  
+	tabsize=2
+}
+
+\DeclareCaptionFont{white}{\color{white}}
+\DeclareCaptionFormat{listing}{\colorbox{gray}{\parbox{\textwidth}{#1#2#3}}}
+\captionsetup[lstlisting]{format=listing,labelfont=white,textfont=white}
+
+\lstset{style=mycodestyle}
+
+
+% Margini
+\usepackage{geometry}
+\geometry{left=2.5cm}
+\geometry{right=2.5cm}
+\geometry{bottom=2.5cm}
+\geometry{top=3.5cm}
+\geometry{headsep=2cm}
+\geometry{footskip=1.5cm}
+
+
+% Package e comandi per ottenere le testatine in minuscolo
+\usepackage{fancyhdr}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+\fancyhead[RO]{\nouppercase{\slshape\rightmark}}
+\fancyhead[LE]{\nouppercase{\slshape\leftmark}}
+\pagestyle{fancy}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+\setlength{\headheight}{15pt}
+
+
+% Comandi per inserire il sommario nella classe book
+%\providecommand{\abstract}{}
+%\usepackage{abstract}
+
+% Titolo della tesi e autore
+\title{\textsc{Tablet-based drone control\\for aerial writing}}
+\author{Cristiano Urban}
+\date{}
+
+
+\begin{document}
+	\include{titlepage}
+	
+	\cleardoublepage
+	\pagenumbering{roman}
+	\maketitle
+
+    \begin{flushright}
+    	\newpage
+    	\emph{Ai miei genitori}
+    \end{flushright}
+
+    % Indice, lista tabelle e lista figure
+	\tableofcontents
+	\listoftables
+	\listoffigures
+	
+	
+	\addcontentsline{toc}{chapter}{Abstract}
+	\pagenumbering{arabic}
+	\chapter*{\centering Abstract}
+	This thesis describes in detail the development of a software application for a tablet-based drone control. The main purpose is the aerial writing, namely the possibility for the user to drive a drone in order to reproduce on a plain surface the gestures done by the user itself.\\
+	The whole application consists essentially of two different pieces of software, a client-side part and a server-side part.\\
+	The client is a simple and intuitive GUI\footnote{Graphical User Interface} from which the user can easily control the drone. \\ 
+	The server is a background process running on the drone onboard computer. It exchanges data with the client and sends the appropriate commands in order to drive the drone.\\
+	Although the goal of this project is mainly the aerial writing, I can state that the code can be easily extended to support other applications.\\
+	For example, think about a drone equipped with a robotic arm used for bringing an object from one point to another. The drone has to be moved close to the object, it has to recognize the object and catch it using the arm.\\
+	Thus, the software layer of this project can constitute an enabling framework for several complex tasks performed by a drone with the help of some sensors, actuators and a feedback control.
+	
+	
+	\addcontentsline{toc}{chapter}{Introduction}
+	\markboth{Introduction}{Introduction}
+	\chapter*{Introduction}
+	I think each of us, at least once in a lifetime, has dreamt to fly. The Greek mythology testifies to us the legend of Icarus, who tried in vain to escape from Crete by wearing a pair of wings that his father built from feathers and wax.\\
+	In the past, human beings have continually tried to pursue this goal. We've all read about the historical feat accomplished by the Wright brothers in 1900.\\
+	But after the first flight, the bar was raised again, and the next step was to invent an unmanned aircraft.\\
+	UAV\footnote{Unmanned Aerial Vehicle, also known as drone} technology, like several other invenctions, started its evolution in the military field.\\
+	The drones were used...\\
+	Nowadays applications...\\
+	Structure of a drone.\\
+	On the first part of this thesis I will describe which are the current drone applications and which could be some future employments (chap. 1).\\
+	Subsequently I will dedicate a chapter to show some details on the hardware development platform (chap. 2).\\
+	Then
+	The fourth chapter describes the subset of the DJI Onboard SDK APIs used in this project.\\
+	The fifth and sixth chapters go more in deep, analyzing the structure, the functionalities and the source code of client and server.\\
+	Eventually, the seventh chapter will be dedicated to discuss the experimental results obtain from the simulations and the flight tests.
+	
+	
+    \newpage
+	\chapter{What are drones used for?} \label{chapter:drone_use_chapter}
+
+    \begin{center}
+	    \smartdiagram[bubble diagram]{ Drone\\applications,
+	        Delivery of\\goods, Search and\\rescue, Wireless\\coverage, Precision\\agriculture, Real-time\\monitoring, Remote\\sensing}
+    \end{center}
+    
+    \section{Current applications}
+    \section{Future scenarios}
+	
+	
+    \newpage
+	\chapter{Hardware development platform} \label{chapter:hw_platform_chapter}
+	\section{Drone}
+	\section{Remote controller}
+	\section{Onboard computer}
+	 \begin{figure}[h]
+		\centering
+			\includegraphics[scale=0.33]{./figures/manifold.jpg}
+			\caption{DJI Manifold}
+			\label{figure:manifold}
+	\end{figure}
+    The onboard computer is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04.\\
+    Here below there is a summary of the hardware specifications:
+    \begin{itemize}
+    	\item \textbf{Processors}: ARM Cortex-A15\footnote{32-bit quad-core processor with CPU clock rate up to 2.5 GHz}, low-power NVIDIA Kepler-based GeForce graphics processor, image-signal processor, ultra low-power audio processor 
+    	\item \textbf{RAM}: 2GB of DDR3L\footnote{The 'L' refers to the low-voltage standard of 1.35 V} memory
+    	\item \textbf{Storage}: 16GB eMMC 4.51
+    	\item \textbf{Network}: 10/100/1000 BASE-T Ethernet controller
+    	\item \textbf{Audio}: combo audio jack (mic/headphone)
+    	\item \textbf{I/O}: mini-HDMI connector, half mini-PCIe expansion slot, UART port, USB ports, micro SD card connector, I/O expansion headers (26 pins)
+    	\item \textbf{Input voltage}: 14V $\sim$ 26V
+    	\item \textbf{Power consumption}: 5W $\sim$ 15W.
+    \end{itemize}
+    \begin{figure}[h]
+    	\centering
+    	\includegraphics[scale=0.25]{./figures/intel_7260HMW.jpg}
+    	\caption{Intel 7260 HMW mini-PCIe Wi-Fi module}
+    	\label{figure:manifold}
+    \end{figure}
+     Wifi.
+    \section{Simulator}
+	
+	\newpage
+	\chapter{Software architecture}
+	This chapter covers the software development at the highest level of abstraction.
+	Write an introduction to explain more in detail the meaning of aerial writing.
+	\section{Onboard SDK}
+	A simple overview with also the architecture scheme.
+	\begin{figure}[h]
+		\centering
+		\includegraphics[scale=0.35]{./figures/SDK_architecture.png}
+		\caption{DJI SDK architecture}
+		\label{figure:manifold}
+	\end{figure}
+	
+	\section{The client/server protocol}
+	Insert diagram.
+	\section{Client}
+	\subsection{Message types}
+	\section{Server}
+	\subsection{Status messages}
+	\subsection{Error codes and error messages}
+	Here are the error codes.
+	\begin{table}
+		\centering
+		\sffamily
+		\begin{tabular}{cc}
+			\rowcolor{orange}
+			\head{Error code} & \head{Error message} \\
+			0 & NONE\\
+			1 & JSON\_PARSE\_ERR\\
+			2 & TAKE\_OFF\_ERR\\
+			3 & MOVE\_ERR\\
+			4 & LANDING\_ERR \\
+		\end{tabular}
+		\caption{DJI Server error codes and messages}
+	\end{table}
+	
+	\newpage
+	\chapter{Onboard SDK APIs} 
+	Describe the APIs used on the onboard computer.
+	\section{Initial setup}
+	\section{Control authority}
+	\section{Drone actions}
+	\subsection{Take off}
+	\subsection{Landing}
+	\subsection{Move}
+	Describe the two moveByPositionOffset methods (remember to add the listing on appendinx!).
+	\section{Telemetry data}
+	\subsection{Current position}
+	\subsection{Flight status}
+	
+	\newpage
+	\chapter{DJI Client}
+	\section{Features}
+	\section{User interface}
+	Started from scribble area example.
+	\subsection{Main window}
+	\subsection{Network settings}
+	\subsection{Aircraft settings}
+	\section{Code overview}
+	\subsection{The Qt 5 library}
+	Brief description of the functionalities provided by the library.
+	Explanation of some propaedeutic concepts.
+	\subsubsection{Objects communication: signals and slots}
+	\subsection{The MainWindow class}
+	\subsection{The ScribbleArea class}
+	Internal status codes.
+	\subsection{The NetworkSettings class}
+	\subsection{The AircraftSettings class}
+	
+	\newpage
+	\chapter{DJI Server}
+	\section{Features}
+	\section{Processing flow}
+	Diagram.
+	
+	\section{The state machine}
+		\begin{figure}[ht]
+		\centering
+		\begin{tikzpicture}[->, >= stealth', node distance = 5cm,
+		irstates/.style={circle, draw=green!60, fill=green!5, very thick, minimum size=20mm},
+		busystate/.style={circle, draw=red!60, fill=red!5, very thick, minimum size=20mm},
+		errstate/.style={circle, draw=yellow!60, fill=yellow!5, very thick, minimum size=20mm}
+		]
+		
+		\node[irstates, initial] (init) {INIT};
+		\node[busystate, right of=init] (busy) {BUSY};
+		\node[irstates, right of=busy] (ready) {READY};
+		\node[errstate, below of=busy] (error) {ERROR};
+		\draw   (init) edge[bend left, above] node{take off} (busy)
+		(busy) edge[bend left, above] node{take off done, move done} (ready)
+		(busy) edge[bend left, below] node{landing done} (init)
+		(busy) edge[above] node [rotate=-90] {failure} (error)
+		(ready) edge[bend left, below] node{move, landing} (busy);
+		\end{tikzpicture}
+	\end{figure}
+	
+	\begin{table}
+		\centering
+		\sffamily
+		\begin{tabular}{cc}
+			\rowcolor{cyan}
+			\head{State} & \head{Short description} \\
+			INIT & Initial state, drone on ground \\
+			BUSY & Drone performing a task \\
+			READY & Drone in air, waiting for a command\\
+			ERROR & Error state \\
+		\end{tabular}
+		\caption{DJI Server states}
+	\end{table}
+	\section{Code overview}
+	\subsection{External libraries}
+	Apart from the OSDK, I used two other libraries.
+	\subsubsection{TCP socket library}
+	\subsubsection{JSON parser}
+	\subsection{Initialization}
+	\subsection{Connection handshake}
+	Send back the current status to the client also checking if a manual take off or landing operation has occured.
+	\subsection{JSON parsing}
+	Data is stored in structs.
+	\subsection{Coordinates transformation}
+	\subsection{Performing an action}
+	\subsection{Error handling}
+	\subsection{Logging functionalities}
+	\subsection{Dummy server}
+	
+	
+	
+	
+	\newpage
+	\chapter{Experimental results}
+	Describe first a simple test, like the 2x2 square and then the tests done with the GUI.
+	\section{Simulations}
+	Show simulations using the different move methods.
+	\section{Flight tests}
+	
+	\newpage
+	\chapter{Final remarks}
+	
+	\newpage
+	\addcontentsline{toc}{chapter}{Acknowledgments}
+	\chapter*{\centering Acknowledgments}
+	
+	\appendix
+	\chapter{DJI Client source code listings}
+	\chapter{DJI Server source code listing}
+	\chapter{Source code of some tests with the OSDK}
+	\chapter{How to create a wireless access point with NetworkManager}
+	Add the used procedure...\\
+	On more recent versions of NetworkManager, the whole configuration can be automatized using a bash script like the one here below.
+	\begin{lstlisting}[language=bash, caption=Example of bash script that creates a Wi-Fi access point using NetworkManager]
+	#!/bin/bash
+	# 
+	# This script creates and activates a Wi-Fi access point
+	# using nmcli
+	#
+	
+	# Check the number of input args
+	if [[ $# -ne 2 ]]; then
+	  echo -e "Usage: bash network_settings [connection-name] [wifi-interface]\n"
+	  exit
+	fi
+	
+	# Assign the arguments
+	CONN_NAME="$1"
+	IFACE="$2"
+	
+	# Get the number of occurrences of the 'uuid' parameter of the connection and suppress stderr
+	CONN_FLAG=$((/usr/bin/nmcli connection show id $CONN_NAME | /usr/bin/grep -c uuid) 2> /dev/null)
+	
+	# If the connection does not exist, create it
+	if [[ $CONN_FLAG -eq 0 ]]; then
+	  /usr/bin/nmcli con add type wifi ifname $IFACE con-name $CONN_NAME autoconnect yes ssid Hotspot-$CONN_NAME
+	fi
+	
+	# Edit the connection parameters
+	/usr/bin/nmcli con modify $CONN_NAME 802-11-wireless.mode ap 802-11-wireless.band bg ipv4.method shared
+	
+	# Activate the connection
+	/usr/bin/nmcli con up $CONN_NAME
+	\end{lstlisting}
+	The next thing to do is to append the following lines at the end of the crontab file (the file can be opened by launching the command \textit{crontab -e} as root):
+	\begin{verbatim}
+	# Run nmcli at boot
+	@reboot bash /home/<your_user>/<path_to_script>/network_settings 
+	<connection_name> <wifi_interface>
+	\end{verbatim}
+	This kind of solution has been successfully tested on GNU/Linux Slackware 14.2 x86\_64 with NetworkManager version 1.8.4.
+	\chapter{How to install the Qt 5 library on GNU/Linux Ubuntu}
+	The Qt 5 library can be installed with the following steps:\\
+	\begin{itemize}
+        \item{Install \textbf{build-essential} and \textbf{libgl1-mesa-dev}}: 
+        \begin{verbatim}
+        sudo apt-get update && \
+        sudo apt-get install build-essential libgl1-mesa-dev
+        \end{verbatim}
+        \item {Download the installer}:
+        \begin{verbatim}
+        wget https://download.qt.io/official_releases/qt/5.13/\
+        5.13.1/qt-opensource-linux-x64-5.13.1.run
+        \end{verbatim}
+        \item {Give the execution permissions to the .run and launch it}:
+        \begin{verbatim}
+        chmod +x qt-opensource-linux-x64-5.13.1.run && \
+        ./qt-opensource-linux-x64-5.13.1.run
+        \end{verbatim}
+        \item{Skip the registration phase}
+        \item{Keep the default installation folder (for example \textit{/home/<your-user>/Qt5.13.1})}
+        \item The only component you need to select for a basic installation is \textbf{"Desktop gcc 64 bit"}
+        \item{Confirm the default license}
+        \item{Proceed with the installation}
+        \item{Once the installation has finished, add the following lines at the end of your\\ \textit{/home/<your-user>/.bashrc}}:
+        \begin{verbatim}export PATH=$PATH:/home/<your_user>/Qt5.13.1/5.13.1/gcc_64/bin/\end{verbatim}
+        and
+        \begin{verbatim}alias qmake-qt5='/home/<your_user>/Qt5.13.1/5.13.1/gcc_64/bin/qmake'\end{verbatim}
+        \item {Save the changes and reboot your system.}
+    \end{itemize}
+    
+    \chapter{How to build DJI Client and DJI Server from sources}
+    Here below I describe the steps needed to build client and server from sources. Bear in mind that the procedures covered on these two sections are valid only for Linux operating systems.
+    \section{DJI Client}
+    In order to build the client it is necessary to have previously installed the Qt 5 library. A version greater or equal to the 5.9.6 should be fine for this purpose.\\
+    First of all, create a project file called \textbf{dji\_client.pro} with the following content:
+    \begin{verbatim}
+    QT += network
+    QT += core
+    QT += widgets
+    requires(qtConfig(filedialog))
+    qtHaveModule(printsupport): QT += printsupport
+    
+    HEADERS       = mainwindow.h \
+                    scribblearea.h \
+                    network_settings.h \
+                    aircraft_settings.h
+    SOURCES       = main.cpp \
+                    mainwindow.cpp \
+                    scribblearea.cpp \
+                    network_settings.cpp \
+                    aircraft_settings.cpp
+    \end{verbatim}
+    Let's generate the Makefile and then start the build procedure:
+    \begin{verbatim}
+    qmake-qt5 dji_client.pro && make
+    \end{verbatim}
+    In absence of compilation errors, the client can be launched with:
+    \begin{verbatim}
+    ./dji_client
+    \end{verbatim}
+    
+    \section{DJI Server}
+    \begin{lstlisting}[language=C++, caption=DJI Server CMakeLists.txt file]
+    cmake_minimum_required(VERSION 2.8)
+    project(dji_server)
+    
+    # Compiler flags: link with pthread and enable C++11 support
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -pthread -g -O0")
+    
+    # Tell the project where osdk core is located
+    if(NOT ONBOARDSDK_SOURCE)
+    set(ONBOARDSDK_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/../../osdk-core")
+    endif()
+    
+    # Specify locations for osdk-core locations
+    include_directories(${ONBOARDSDK_SOURCE}/api/inc)
+    include_directories(${ONBOARDSDK_SOURCE}/utility/inc)
+    include_directories(${ONBOARDSDK_SOURCE}/hal/inc)
+    include_directories(${ONBOARDSDK_SOURCE}/protocol/inc)
+    include_directories(${ONBOARDSDK_SOURCE}/platform/linux/inc)
+    include_directories(${MODULES_HEADER_DIR})
+    include_directories(${FLIGHT_MODULES_HEADER_DIR})
+    include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../common)
+    include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../../../core/inc)
+    
+    # Include project headers
+    include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../flight-control)
+    
+    # Add socketlib library
+    add_library(tcpSocketLib tcpsocketlib.c)
+    
+    FILE(GLOB SOURCE_FILES *.h *.hpp *.c *.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../common/dji_linux_environment.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../common/dji_linux_helpers.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../../core/src/flight_sample.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../flight-control/flight_control_sample.cpp
+    )
+    
+    add_executable(${PROJECT_NAME} ${SOURCE_FILES})
+    target_link_libraries(${PROJECT_NAME} djiosdk-core tcpSocketLib pthread)
+    \end{lstlisting}
+    
+	\subsection{Dummy server}
+	
+	
+	
+	%Bibliografia
+	
+\end{document}

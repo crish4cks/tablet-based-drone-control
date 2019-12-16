@@ -1,0 +1,2 @@
+#!/bin/bash
+rm Makefile moc_*.h moc_*.cpp *.o scribbling_client

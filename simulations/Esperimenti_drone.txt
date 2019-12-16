@@ -1,0 +1,15 @@
+*** moveByPositionOffset ***
+
+// timeout operazione
+timeout = 40000 ms = 40 s
+
+// se la distanza rispetto all'offset desiderato è minore di speedfactor, allora vai a quella velocità, altrimenti vai a speedfactor m/s
+speedfactor = 2 m/s
+
+// tempo di assestamento?
+withinControlBoundsTimeReqmt = 50 * cycleTimeInMs = 50 * 20 ms = 1 s
+
+
+*** DJI Client ***
+scale_factor = 10
+cursor_sampling_factor = 10;

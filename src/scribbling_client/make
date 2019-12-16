@@ -1,0 +1,2 @@
+#!/bin/bash
+qmake-qt5 scribbling_client.pro && make

@@ -1,0 +1,29 @@
+#!/bin/bash
+# 
+# This script creates and activates a Wi-Fi access point
+# using nmcli
+#
+
+# Check the number of input args
+if [[ $# -ne 2 ]]; then
+    echo -e "Usage: bash network_settings [connection-name] [wifi-interface]\n"
+    exit
+fi
+
+# Assign the arguments
+CONN_NAME="$1"
+IFACE="$2"
+
+# Get the number of occurrences of the 'uuid' parameter of the connection and suppress stderr
+CONN_FLAG=$((/usr/bin/nmcli connection show id $CONN_NAME | /usr/bin/grep -c uuid) 2> /dev/null)
+
+# If the connection does not exist, create it
+if [[ $CONN_FLAG -eq 0 ]]; then
+  /usr/bin/nmcli con add type wifi ifname $IFACE con-name $CONN_NAME autoconnect yes ssid Hotspot-$CONN_NAME
+fi
+
+# Edit the connection parameters
+/usr/bin/nmcli con modify $CONN_NAME 802-11-wireless.mode ap 802-11-wireless.band bg ipv4.method shared
+
+# Activate the connection
+/usr/bin/nmcli con up $CONN_NAME
