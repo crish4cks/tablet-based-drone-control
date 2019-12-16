@@ -1,1 +1,26 @@
 # Add any directories, files, or patterns you don't want to be tracked by version control
+
+doc/msc-thesis.lof 
+doc/msc-thesis.lot
+doc/msc-thesis.synctex.gz
+doc/msc-thesis.toc
+doc/titlepage.aux
+doc/msc-thesis.aux
+
+src/scribbling_client/.qmake.stash
+src/scribbling_client/Makefile
+src/scribbling_client/aircraft_settings.o
+src/scribbling_client/main.o
+src/scribbling_client/mainwindow.o
+src/scribbling_client/moc_aircraft_settings.cpp
+src/scribbling_client/moc_aircraft_settings.o
+src/scribbling_client/moc_mainwindow.cpp
+src/scribbling_client/moc_mainwindow.o
+src/scribbling_client/moc_network_settings.cpp
+src/scribbling_client/moc_network_settings.o
+src/scribbling_client/moc_predefs.h
+src/scribbling_client/moc_scribblearea.cpp
+src/scribbling_client/moc_scribblearea.o
+src/scribbling_client/network_settings.o
+src/scribbling_client/scribblearea.o
+src/scribbling_client/scribbling_client
