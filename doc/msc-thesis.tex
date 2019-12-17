@@ -409,8 +409,8 @@
     Here below I describe the steps needed to build client and server from sources. Bear in mind that the procedures covered on these two sections are valid only for Linux operating systems.
     \section{Scribbling Client}
     In order to build the client it is necessary to have previously installed the Qt 5 library. A version greater or equal to the 5.9.6 should be fine for this purpose.\\
-    First of all, create a project file called \textbf{scribbling\_client.pro} with the following content:
-    \begin{verbatim}
+    First of all, if not present, create a project file called \textbf{scribbling\_client.pro} with the following content:
+    \begin{lstlisting}[language=bash, caption=scribbling\_client.pro]
     QT += network
     QT += core
     QT += widgets
@@ -426,7 +426,7 @@
               scribblearea.cpp \
               network_settings.cpp \
               aircraft_settings.cpp
-    \end{verbatim}
+    \end{lstlisting}
     Let's generate the Makefile and then start the build procedure:
     \begin{verbatim}
     qmake-qt5 scribbling_client.pro && make
@@ -437,7 +437,7 @@
     \end{verbatim}
     
     \section{Scribbling Server}
-    \begin{lstlisting}[language=C++, caption=Scribbling Server CMakeLists.txt file]
+    \begin{lstlisting}[language=bash, caption=Scribbling Server CMakeLists.txt file]
     cmake_minimum_required(VERSION 2.8)
     project(scribbling_server)
     
@@ -478,7 +478,38 @@
     target_link_libraries(${PROJECT_NAME} djiosdk-core tcpSocketLib)
     \end{lstlisting}
     
-	\subsection{Dummy server}
+	\section{Dummy server}
+	\begin{lstlisting}[language=bash, caption=Dummy server Makefile]
+	# C++ compiler
+	CC = g++
+	
+	# Compile time flags
+	CXXFLAGS = -Wall -g
+	
+	# Dependencies
+	DEPS = tcpsocketlib
+	
+	# Build target executable
+	TARGET = scribbling_server
+	
+	
+	# Default target
+	all: clean
+	$(CC) $(CXXFLAGS) -o $(TARGET) $(TARGET).cpp $(DEPS).c -DDUMMY_SERVER
+	
+	# Manual take off simulation
+	mtakeoff: clean
+	$(CC) $(CXXFLAGS) -o $(TARGET) $(TARGET).cpp $(DEPS).c -DDUMMY_SERVER -DSIM_MANUAL_TAKEOFF
+	
+	# Manual landing simulation
+	mlanding: clean
+	$(CC) $(CXXFLAGS) -o $(TARGET) $(TARGET).cpp $(DEPS).c -DDUMMY_SERVER -DSIM_MANUAL_LANDING
+	
+	# Cleanup
+	clean:
+	$(RM) $(TARGET)
+	
+	\end{lstlisting}
 	
 	
 	
