@@ -222,8 +222,10 @@ int server_handler (int csk, char *ip_addr, int port) {
                 else logger("Cannot send server status", 0);
 	    }
         #else
-            // Simulate a manual take off: try to initialize dataRcvd.previousCoords.z to 110 px 
-            // (corresponds to 1.1 m, with a scaleFactor of 100 px/m), for example
+            // Simulate a manual take off: dataRcvd.previousCoords.z is initialized to 400 px 
+            // corresponding to 4.0 m, with a scaleFactor of 100 px/m.
+            // In order to simulate a manual take off you have to build the Scribbling Server
+            // with 'make mtakeoff'
             if(dataRcvd.previousCoords.z > 0.3 && onboardState == INIT) {
                 onboardState = READY;
                 logger("Manual TAKE OFF detected. Server status changed to READY", 1);
@@ -233,7 +235,10 @@ int server_handler (int csk, char *ip_addr, int port) {
                     logger("Server status sent successfully!", 1);
                 else logger("Cannot send server status", 0);  
 	    }
-	    // Simulate a manual landing...
+	    // Simulate a manual landing: dataRcvd.previousCoords.z is initialized to 0 px
+	    // corresponding to 0 m (ground), with any scaleFactor.
+	    // In order to simulate a manual landing you have to build the Scribbling Server
+            // with 'make mlanding'
 	    else if(dataRcvd.previousCoords.z < 0.1 && onboardState == READY) {
 	        onboardState = INIT;
                 logger("Manual LANDING detected. Server status changed to INIT", 1);
@@ -268,14 +273,6 @@ int server_handler (int csk, char *ip_addr, int port) {
 	   sendErrorMsg(csk, JSON_PARSE_ERR);
 	}
 	logger("JSON object parsed successfully!", 1);
-	
-	/*
-        if(dataRcvd.manualTakeOffFlag) {
-            dataRcvd.previousCoords.z = currentBroadcastGP.height * dataRcvd.scaleFactor;
-            dataRcvd.manualTakeOffFlag = 0;
-            // send packet from client when connecting, in order to pass the needed parameters (e.g. scaleFactor)
-        }
-        */
 
 	// Coordinate transformation from pixels to meters 
 	if(strcmp(dataRcvd.flightMode, "VERTICAL") == 0) {    // y-z plane
@@ -289,7 +286,6 @@ int server_handler (int csk, char *ip_addr, int port) {
 	    z_offset = 0.0;
 	}
 	    
-	
         if(onboardState == READY) {
             if(strcmp(dataRcvd.msgType, "POSITION") == 0) {
                 onboardState = BUSY;
