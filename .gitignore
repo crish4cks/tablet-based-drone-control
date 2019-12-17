@@ -27,3 +27,4 @@ src/scribbling_client/scribblearea.o
 src/scribbling_client/scribbling_client
 
 src/scribbling_server/scribbling_server
+src/scribbling_server/scribbling_server.log
