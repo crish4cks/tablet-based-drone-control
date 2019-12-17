@@ -53,7 +53,7 @@ struct Point {
 struct clientData {
     char *msgType;
     char *mouseLeftButton;
-    int scaleFactor;
+    float scaleFactor;
     int takeOffFlag;
     char *flightMode;
     struct Point currentCoords;
@@ -99,9 +99,18 @@ int main(int argc, char *argv[]) {
     dataRcvd.previousCoords.y = 0.0;
     dataRcvd.previousCoords.z = 0.0;
     
+    #ifdef DUMMY_SERVER
+        #ifdef SIM_MANUAL_TAKEOFF
+            dataRcvd.previousCoords.z = 400.0;
+        #endif
+        #ifdef SIM_MANUAL_LANDING
+            onboardState = READY;
+        #endif
+    #endif
+    
     // Set the take off flag to zero
     dataRcvd.takeOffFlag = 0;
-    
+
     // Check the number of cli input args
     if (argc != 4) {
         fprintf (stderr, "Required arguments: [dji_user_config.txt] [manifold_ip_address] [tcp_port]\n");
@@ -136,20 +145,34 @@ int main(int argc, char *argv[]) {
 
 int server_handler (int csk, char *ip_addr, int port) {
     char buffer[BUFSIZ + 1];
-    char payload[128], cmdRequest[128], logData[128];
+    char payload[256], cmdRequest[256], logData[256];
     float x_offset, y_offset, z_offset;
     
     #ifndef DUMMY_SERVER
-        // Needed to know the current height when the aircraft is in air
-        Telemetry::GlobalPosition currentBroadcastGP;
-
         // Obtain Control Authority with a function timeout of 1 s
         vehicle->obtainCtrlAuthority(1);
+        sleep(1);
+        // Needed to know the current height when the aircraft is in air
+        Telemetry::GlobalPosition currentBroadcastGP;
     #endif    
     
     logger("New incoming connection!", 1);
     sprintf(logData, "Connected to %s:%d", ip_addr, port);
     logger(logData, 1);
+    
+    // Complete the connection handshake with the Scribbling Client
+    if(tcp_receive(csk, buffer) > 0) {    // Success
+        logger("Received new payload!", 1);
+	sscanf(buffer, "%s", payload);
+	logger(payload, 1);
+        // Parse the JSON Object received from the Scribbling Client
+	logger("Parsing JSON object...", 1);
+	if(!parseJsonObject(payload)) {
+	   logger("Cannot parse JSON object", 0);
+	   sendErrorMsg(csk, JSON_PARSE_ERR);
+	}
+	logger("JSON object parsed successfully!", 1);
+    } else logger("Cannot complete the initial handshake", 0);    // Failure
     
     // Send back the current status to the Scribbling Client
     if(onboardState == ERROR) {
@@ -246,6 +269,14 @@ int server_handler (int csk, char *ip_addr, int port) {
 	}
 	logger("JSON object parsed successfully!", 1);
 	
+	/*
+        if(dataRcvd.manualTakeOffFlag) {
+            dataRcvd.previousCoords.z = currentBroadcastGP.height * dataRcvd.scaleFactor;
+            dataRcvd.manualTakeOffFlag = 0;
+            // send packet from client when connecting, in order to pass the needed parameters (e.g. scaleFactor)
+        }
+        */
+
 	// Coordinate transformation from pixels to meters 
 	if(strcmp(dataRcvd.flightMode, "VERTICAL") == 0) {    // y-z plane
             x_offset = 0.0;
@@ -417,7 +448,7 @@ int server_handler (int csk, char *ip_addr, int port) {
                                 dataRcvd.previousCoords.z = currentBroadcastGP.height * dataRcvd.scaleFactor;
                             #else
 			        sleep(1);
-                                dataRcvd.previousCoords.z = 500;
+                                dataRcvd.previousCoords.z = 400;
                            #endif
                            dataRcvd.takeOffFlag = 1;
 			}
@@ -532,7 +563,7 @@ void logger(const char *msg, int success) {
     time_t now;
     int hh, mm, ss, day, month, year;
     FILE *fp;
-    char logfile[16];
+    char logfile[64];
   
     // Obtain the current time and date
     time(&now);
@@ -571,7 +602,7 @@ void logger(const char *msg, int success) {
 
 // Sends back an error message to the client
 void sendErrorMsg(int csk, int error) {
-    char errorStr[128];
+    char errorStr[256];
     onboardState = ERROR;
     logger("Server status changed to ERROR", 0);
     errorCode = error; 
