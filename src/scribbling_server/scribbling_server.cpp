@@ -161,7 +161,7 @@ int server_handler (int csk, char *ip_addr, int port) {
     logger(logData, 1);
     
     // Complete the connection handshake with the Scribbling Client
-    if(tcp_receive(csk, buffer) > 0) {    // Success
+    if(tcp_receive(csk, buffer) > 0) {                          // Success
         logger("Received new payload!", 1);
 	sscanf(buffer, "%s", payload);
 	logger(payload, 1);
@@ -172,7 +172,7 @@ int server_handler (int csk, char *ip_addr, int port) {
 	   sendErrorMsg(csk, JSON_PARSE_ERR);
 	}
 	logger("JSON object parsed successfully!", 1);
-    } else logger("Cannot complete the initial handshake", 0);    // Failure
+    } else logger("Cannot complete the initial handshake", 0);  // Failure
     
     // Send back the current status to the Scribbling Client
     if(onboardState == ERROR) {
@@ -342,6 +342,11 @@ int server_handler (int csk, char *ip_addr, int port) {
 		        if(tcp_send(csk, cmdRequest))
                             logger("Server status sent successfully!", 1);
 		        else logger("Cannot send server status", 0);
+			
+                        ///////////////////////////////////////////
+                        /// Place the code of your action here! ///
+                        ///////////////////////////////////////////
+			
 		    }
 		}
 		else if(strcmp(dataRcvd.mouseLeftButton, "RLSD") == 0) {
@@ -361,6 +366,11 @@ int server_handler (int csk, char *ip_addr, int port) {
 		        if(tcp_send(csk, cmdRequest))
                             logger("Server status sent successfully!", 1);
 		        else logger("Cannot send server status", 0);
+			
+                        ///////////////////////////////////////////
+                        /// Place the code of your action here! ///
+                        ///////////////////////////////////////////
+			
 		    }
 		}
 		else {
