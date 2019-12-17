@@ -76,7 +76,7 @@ ScribbleArea::ScribbleArea(QWidget *parent)
     setMouseTracking(true);
 
     connect(&tcp_socket, SIGNAL(readyRead()), this, SLOT(readTcpData()));
-    connect(&tcp_socket, SIGNAL(connected()), this, SLOT(enableTcpKeepAlive()));
+    connect(&tcp_socket, SIGNAL(connected()), this, SLOT(completeHandshake()));
     connect(&tcp_socket, SIGNAL(disconnected()), this, SLOT(cleanup()));
 }
 
@@ -323,9 +323,14 @@ void ScribbleArea::readTcpData() {
 }
 
 
-// Enables KeepAlive option
-void ScribbleArea::enableTcpKeepAlive() {
-    tcp_socket.setSocketOption(QAbstractSocket::KeepAliveOption, 1); 
+// Enables KeepAlive option and completes the handshake with the server
+void ScribbleArea::completeHandshake() {
+    // Enable KeepAlive option
+    tcp_socket.setSocketOption(QAbstractSocket::KeepAliveOption, 1);
+    
+    // Complete the handshake
+    data.insert(QString("msgType"), QJsonValue("HANDSHAKE"));
+    sendTcpData();
 }
 
 // Checks if a point is out of the widget area (in terms of coordinates)

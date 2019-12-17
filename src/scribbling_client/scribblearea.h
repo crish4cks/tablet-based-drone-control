@@ -104,7 +104,7 @@ public slots:
     void clearImage();
     void print();
     void readTcpData();
-    void enableTcpKeepAlive();
+    void completeHandshake();
     void cleanup();
     
 signals:
