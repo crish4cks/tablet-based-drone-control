@@ -185,7 +185,7 @@
     \end{itemize}
     \begin{figure}[h]
     	\centering
-    	\includegraphics[scale=0.25]{./figures/intel_7260HMW.jpg}
+    	\includegraphics[scale=0.2]{./figures/intel_7260HMW.jpg}
     	\caption{Intel 7260 HMW mini-PCIe Wi-Fi module}
     	\label{figure:manifold}
     \end{figure}
@@ -315,7 +315,7 @@
 	\subsection{Performing an action}
 	\subsection{Error handling}
 	\subsection{Logging functionalities}
-	\subsection{Dummy server}
+	\subsection{Dummy Server}
 	
 	
 	
@@ -338,6 +338,89 @@
 	\chapter{Scribbling Client source code listings}
 	\chapter{Scribbling Server source code listing}
 	\chapter{Source code of some tests with the OSDK}
+	\begin{lstlisting}[language=C++, caption=main.cpp]
+	#include "flight_control_sample.hpp"
+	#include "flight_sample.hpp"
+	
+	using namespace DJI::OSDK;
+	using namespace DJI::OSDK::Telemetry;
+	
+	int main(int argc, char** argv) {
+	    // Initialize variables
+	    int functionTimeout = 1;
+	
+	    // Setup OSDK.
+	    LinuxSetup linuxEnvironment(argc, argv);
+	    Vehicle* vehicle = linuxEnvironment.getVehicle();
+	    if (vehicle == NULL) {
+	        std::cout << "Vehicle not initialized, exiting.\n";
+	        return -1;
+	    }
+	
+	    // Obtain Control Authority
+	    vehicle->obtainCtrlAuthority(functionTimeout);
+	
+	    // Display interactive prompt
+	    std::cout
+	        << "Available commands:"
+	        << std::endl;
+	    std::cout
+	        << "[a] 2x2 square [x-y] [POSITION_CTRL_TEST]"
+	        << std::endl;
+	    std::cout
+	        << "[b] 2x2 square [x-y] [POSITION_CTRL_TEST + sleep(5)]"
+	        << std::endl;
+	    std::cout
+	        << "[c] 2x2 square [y-z] [POSITION_CTRL_TEST]"
+	        << std::endl;
+	    std::cout
+	        << "[d] 2x2 square [y-z] [POSITION_CTRL_TEST + sleep(5)]"
+	        << std::endl;
+	
+	    char inputChar;
+	    std::cin >> inputChar;
+	
+	    switch (inputChar) {
+	        case 'a':
+	            moveByPositionOffset(vehicle, 0, 2, 0, 0);
+	            moveByPositionOffset(vehicle, -2, 0, 0, 0);
+	            moveByPositionOffset(vehicle, 0, -2, 0, 0);
+	            moveByPositionOffset(vehicle, 2, 0, 0, 0);
+	            break;
+	        case 'b':
+	            moveByPositionOffset(vehicle, 0, 2, 0, 0);
+	            sleep(5);
+	            moveByPositionOffset(vehicle, -2, 0, 0, 0);
+	            sleep(5);
+	            moveByPositionOffset(vehicle, 0, -2, 0, 0);
+	            sleep(5);
+	            moveByPositionOffset(vehicle, 2, 0, 0, 0);
+	            break;
+	        case 'c':
+	            moveByPositionOffset(vehicle, 0, 0, 2, 0);
+	            moveByPositionOffset(vehicle, 0, 2, 0, 0);
+	            moveByPositionOffset(vehicle, 0, 0, -2, 0);
+	            moveByPositionOffset(vehicle, 0, -2, 0, 0);
+	            break;
+	        case 'd':
+	            moveByPositionOffset(vehicle, 0, 0, 2, 0);
+ 	            sleep(5);
+	            moveByPositionOffset(vehicle, 0, 2, 0, 0);
+	            sleep(5);
+	            moveByPositionOffset(vehicle, 0, 0, -2, 0);
+	            sleep(5);
+	            moveByPositionOffset(vehicle, 0, -2, 0, 0);
+	            break;
+	        default:
+	            break;
+	    }
+	
+	    // Release Control Authority
+	    vehicle->releaseCtrlAuthority(functionTimeout);
+	    return 0;
+	}
+	\end{lstlisting}
+	
 	\chapter{How to create a wireless access point with NetworkManager}
 	Add the used procedure...\\
 	On more recent versions of NetworkManager, the whole configuration can be automatized using a bash script like the one here below.
@@ -409,10 +492,10 @@
         \item {Save the changes and reboot your system.}
     \end{itemize}
     
-    \chapter{How to build Scribbling Client and Scribbling Server from sources}
-    Here below I describe the steps needed to build client and server from sources. Bear in mind that the procedures covered on these two sections are valid only for Linux operating systems.
+    \chapter{How to build Scribbling Client, Scribbling Server and the Dummy Server from sources}
+    Here below I describe the steps needed to build client and server from sources. Bear in mind that the procedures covered on these sections have been tested and used only on Linux operating systems. To be more precise, the Scribbling Client and the Dummy server could be ported also on other operating systems like Microsoft Windows, for example. Conversely, the Scribbling Server makes use of some OSDK APIs which are intended only for Linux systems.
     \section{Scribbling Client}
-    In order to build the client it is necessary to have previously installed the Qt 5 library. A version greater or equal to the 5.9.6 should be fine for this purpose.\\
+    In order to build the client it is necessary to have previously installed the Qt 5 library. A version greater than or equal to the 5.9.6 should be fine for this purpose.\\
     First of all, if not present, create a project file called \textbf{scribbling\_client.pro} with the following content:
     \begin{lstlisting}[language=bash, caption=scribbling\_client.pro]
     QT += network
@@ -431,11 +514,11 @@
               network_settings.cpp \
               aircraft_settings.cpp
     \end{lstlisting}
-    Let's generate the Makefile and then start the build procedure:
+    Then generate the Makefile and start the build procedure:
     \begin{verbatim}
     qmake-qt5 scribbling_client.pro && make
     \end{verbatim}
-    In absence of compilation errors, the client can be launched with:
+    In absence of compilation errors, the client can be launched with the following command:
     \begin{verbatim}
     ./scribbling_client
     \end{verbatim}
@@ -482,37 +565,36 @@
     target_link_libraries(${PROJECT_NAME} djiosdk-core tcpSocketLib)
     \end{lstlisting}
     
-	\section{Dummy server}
-	\begin{lstlisting}[language=bash, caption=Dummy server Makefile]
-	# C++ compiler
-	CC = g++
-	
-	# Compile time flags
-	CXXFLAGS = -Wall -g
-	
-	# Dependencies
-	DEPS = tcpsocketlib
-	
-	# Build target executable
-	TARGET = scribbling_server
-	
-	
-	# Default target
-	all: clean
-	$(CC) $(CXXFLAGS) -o $(TARGET) $(TARGET).cpp $(DEPS).c -DDUMMY_SERVER
-	
-	# Manual take off simulation
-	mtakeoff: clean
-	$(CC) $(CXXFLAGS) -o $(TARGET) $(TARGET).cpp $(DEPS).c -DDUMMY_SERVER -DSIM_MANUAL_TAKEOFF
-	
-	# Manual landing simulation
-	mlanding: clean
-	$(CC) $(CXXFLAGS) -o $(TARGET) $(TARGET).cpp $(DEPS).c -DDUMMY_SERVER -DSIM_MANUAL_LANDING
-	
-	# Cleanup
-	clean:
-	$(RM) $(TARGET)
-	
+	\section{Dummy Server}
+	\begin{lstlisting}[language=bash, caption=Dummy Server Makefile]
+    # C++ compiler
+    CC = g++
+    
+    # Compile time flags
+    CXXFLAGS = -Wall -g
+    
+    # Dependencies
+    DEPS = tcpsocketlib
+    
+    # Build target executable
+    TARGET = scribbling_server
+    
+    
+    # Default target
+    all: clean
+    	$(CC) $(CXXFLAGS) -o $(TARGET) $(TARGET).cpp $(DEPS).c -DDUMMY_SERVER
+    
+    # Manual take off simulation
+    mtakeoff: clean
+    	$(CC) $(CXXFLAGS) -o $(TARGET) $(TARGET).cpp $(DEPS).c -DDUMMY_SERVER -DSIM_MANUAL_TAKEOFF
+    
+    # Manual landing simulation
+    mlanding: clean
+    	$(CC) $(CXXFLAGS) -o $(TARGET) $(TARGET).cpp $(DEPS).c -DDUMMY_SERVER -DSIM_MANUAL_LANDING
+    
+    # Cleanup
+    clean:
+    	$(RM) $(TARGET)
 	\end{lstlisting}
 	
 	
