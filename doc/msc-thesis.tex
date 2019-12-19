@@ -133,19 +133,28 @@
 	\addcontentsline{toc}{chapter}{Introduction}
 	\markboth{Introduction}{Introduction}
 	\chapter*{Introduction}
-	I think each of us, at least once in a lifetime, has dreamt to fly. The Greek mythology testifies to us the legend of Icarus, who tried in vain to escape from Crete by wearing a pair of wings that his father built from feathers and wax.\\
+	I believe that everyone, at least once in a lifetime, has dreamt to fly. The Greek mythology testifies to us the legend of Icarus, who tried in vain to escape from Crete by wearing a pair of wings that his father built from feathers and wax.\\
 	In the past, human beings have continually tried to pursue this goal. We've all read about the historical feat accomplished by the Wright brothers in 1900.\\
-	But after the first flight, the bar was raised again, and the next step was to invent an unmanned aircraft.\\
+	After the first flight, the bar was raised again, and the next step was to invent an unmanned aircraft.\\
 	UAV\footnote{Unmanned Aerial Vehicle, commonly known as drone} technology, like several other invenctions, started its evolution in the military field. Drones were mainly used on missions whose target was located in places difficult to reach and, more in general, to avoid situations that could be dangerous for humans.\\
-	In the last decade we have observed a proliferation of drones also in civil applications, such as real-time monitoring, precision agriculture, delivery of goods and so on and so forth.\\
+	In the last decade we have observed a proliferation of drones also in civil applications, such as real-time monitoring, precision agriculture, delivery of goods and so on, and so forth.\\
 	Several people claim that one of the possible evolutions of the drone technology is the one that will bring to a revolution of the vehicles traffic.\\
-    Modern drones Structure of a drone.\\
-	On the first part of this thesis I will discuss about the current drone applications and the possible future employments (chap. 1).\\
-	Subsequently I will dedicate a chapter to show some details on the hardware development platform (chap. 2).\\
+    Generally speaking, a modern drone is composed by different parts:
+    \begin{itemize}
+    	\item a frame: the skeleton, the bearing structure of the aircraft
+    	\item a flight controller: the brain of the drone, it usually runs a firmware which controls the various functionalities of the vehicle and in some cases it can be used in pair with an onboard computer
+    	\item an ESC\footnote{Electronic Speed Controller}: an electronic circuit responsible to monitor and vary the speed of the drone during the flight phase
+    	\item a certain number of motors and propellers (usually four)
+    	\item a transceiver used for receiving commands from a remote controller and sending back some data to the user
+    	\item various sensors, like a GPS module, a gyroscope, or a camera
+    	\item one or more batteries.
+    \end{itemize}
+	On the first part of this thesis I will discuss about the current drone applications and the possible future employments (ch. 1).\\
+	Subsequently I will dedicate a chapter to show some details on the hardware development platform (ch. 2).\\
 	Then
-	The fourth chapter describes the subset of the DJI Onboard SDK APIs used in this project.\\
-	The fifth and sixth chapters go more in deep, analyzing the structure, the functionalities and the source code of client and server.\\
-	Eventually, the seventh chapter will be dedicated to discuss the experimental results obtain from the simulations and the flight tests.
+	The fourth chapter will describe the subset of the DJI Onboard SDK APIs used in this project.\\
+	The fifth and sixth chapters will go more in depth, analyzing the structure, the functionalities and the source code of client and server.\\
+	Eventually, the seventh chapter will be dedicated to discuss the experimental results obtained from the simulations and the flight tests.
 	
 	
     \newpage
