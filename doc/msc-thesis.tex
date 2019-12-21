@@ -121,7 +121,7 @@
 	\addcontentsline{toc}{chapter}{Abstract}
 	\pagenumbering{arabic}
 	\chapter*{\centering Abstract}
-	This thesis describes in detail the development of a software application for a tablet-based drone control. The main purpose is the aerial writing, namely the possibility for the user to drive a drone in order to reproduce on a plain surface the gestures done by the user itself.\\
+	This thesis describes in detail the development of a software application for a tablet-based drone control. The main purpose is the aerial writing, namely the possibility for the user to drive a drone in order to reproduce on a plain surface the gestures done by the user himself.\\
 	The whole application consists essentially of two different pieces of software, a client-side part and a server-side part.\\
 	The client is a simple and intuitive GUI\footnote{Graphical User Interface}, equipped with a drawing area, from which the user can easily control the drone. \\ 
 	The server is a background process running on the drone onboard computer. It exchanges data with the client and sends the appropriate commands to drive the drone.\\
@@ -155,7 +155,7 @@
 	The fourth chapter will describe the subset of the DJI\footnote{https://www.dji.com} Onboard SDK APIs used in this project.\\
 	The fifth and sixth chapters will try to go in more detail, analyzing the functionalities and the internal structure of client and server, as well as the most relevant portions of their source code.\\
 	Eventually, the seventh chapter will be dedicated to discuss the experimental results obtained from simulations and flight tests.\\ \\
-	All the material concerning the thesis work can be found on the following repository: 
+	All the material concerning the thesis work can be found on the following git repository: 
 	\begin{verbatim}
 	https://bitbucket.org/crish4cks/tablet-based-drone-control/src/master/
 	\end{verbatim}
@@ -360,7 +360,7 @@
 	\chapter{Scribbling Client source code listings}
 	\chapter{Scribbling Server source code listing}
 	\chapter{Source code of some tests with the OSDK}
-	\begin{lstlisting}[language=C++, caption=main.cpp]
+	\begin{lstlisting}[language=C++, caption=main.cpp (position control)]
 	#include "flight_control_sample.hpp"
 	#include "flight_sample.hpp"
 	
@@ -427,6 +427,88 @@
 	        case 'd':
 	            moveByPositionOffset(vehicle, 0, 0, 2, 0);
  	            sleep(5);
+	            moveByPositionOffset(vehicle, 0, 2, 0, 0);
+	            sleep(5);
+	            moveByPositionOffset(vehicle, 0, 0, -2, 0);
+	            sleep(5);
+	            moveByPositionOffset(vehicle, 0, -2, 0, 0);
+	            break;
+	        default:
+	            break;
+	    }
+	
+	    // Release Control Authority
+	    vehicle->releaseCtrlAuthority(functionTimeout);
+	    return 0;
+	}
+	\end{lstlisting}
+	\begin{lstlisting}[language=C++, caption=main.cpp (velocity control)]
+	#include "flight_control_sample.hpp"
+	#include "flight_sample.hpp"
+	
+	using namespace DJI::OSDK;
+	using namespace DJI::OSDK::Telemetry;
+	
+	int main(int argc, char** argv) {
+	    // Initialize variables
+	    int functionTimeout = 1;
+	
+	    // Setup OSDK.
+	    LinuxSetup linuxEnvironment(argc, argv);
+	    Vehicle* vehicle = linuxEnvironment.getVehicle();
+	    if (vehicle == NULL) {
+	        std::cout << "Vehicle not initialized, exiting.\n";
+	        return -1;
+	    }
+	
+	    // Obtain Control Authority
+	    vehicle->obtainCtrlAuthority(functionTimeout);
+	
+	    // Display interactive prompt
+	    std::cout
+	        << "Available commands:"
+	        << std::endl;
+	    std::cout 
+	        << "[a] 2x2 square [x-y] [VELOCITY_CTRL_TEST]"
+	        << std::endl;
+	    std::cout 
+	        << "[b] 2x2 square [x-y] [VELOCITY_CTRL_TEST + sleep(5)]"
+	        << std::endl;
+	    std::cout 
+	        << "[c] 2x2 square [y-z] [VELOCITY_CTRL_TEST]"
+	        << std::endl;
+	    std::cout 
+	        << "[d] 2x2 square [y-z] [VELOCITY_CTRL_TEST +  sleep(5)]"
+	        << std::endl; 
+	
+	    char inputChar;
+	    std::cin >> inputChar;
+	
+	    switch (inputChar) {
+	        case 'a':
+	            moveByPositionOffset(vehicle, 0, 2, 0, 0);
+	            moveByPositionOffset(vehicle, -2, 0, 0, 0);
+	            moveByPositionOffset(vehicle, 0, -2, 0, 0);
+	            moveByPositionOffset(vehicle, 2, 0, 0, 0);
+	            break;
+	        case 'b':
+	            moveByPositionOffset(vehicle, 0, 2, 0, 0);
+	            sleep(5);
+	            moveByPositionOffset(vehicle, -2, 0, 0, 0);
+	            sleep(5);
+	            moveByPositionOffset(vehicle, 0, -2, 0, 0);
+	            sleep(5);
+	            moveByPositionOffset(vehicle, 2, 0, 0, 0);
+	            break;  
+	        case 'c':
+	            moveByPositionOffset(vehicle, 0, 0, 2, 0);
+	            moveByPositionOffset(vehicle, 0, 2, 0, 0);
+	            moveByPositionOffset(vehicle, 0, 0, -2, 0);
+	            moveByPositionOffset(vehicle, 0, -2, 0, 0);
+	            break;
+	        case 'd':
+	            moveByPositionOffset(vehicle, 0, 0, 2, 0);
+	            sleep(5);
 	            moveByPositionOffset(vehicle, 0, 2, 0, 0);
 	            sleep(5);
 	            moveByPositionOffset(vehicle, 0, 0, -2, 0);
