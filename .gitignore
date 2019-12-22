@@ -8,6 +8,10 @@ doc/msc-thesis.synctex.gz
 doc/msc-thesis.toc
 doc/titlepage.aux
 doc/msc-thesis.aux
+doc/msc-thesis.bbl
+doc/msc-thesis.bcf
+doc/msc-thesis.blg
+doc/msc-thesis.run.xml
 
 src/scribbling_client/.qmake.stash
 src/scribbling_client/Makefile
