@@ -26,7 +26,6 @@
 \usepackage{smartdiagram}
 \usepackage{metalogo}
 
-
 % Listati codice sorgente
 \usepackage{color}
 \usepackage{listings}
@@ -89,10 +88,13 @@
 \renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
 \setlength{\headheight}{15pt}
 
-
 % Comandi per inserire il sommario nella classe book
 %\providecommand{\abstract}{}
 %\usepackage{abstract}
+
+% Bibliografia
+\usepackage{biblatex}
+\addbibresource{./sources/sources.bib}
 
 % Titolo della tesi e autore
 \title{\textsc{Tablet-based drone control\\for aerial writing}}
@@ -143,7 +145,7 @@
     \begin{itemize}
     	\item a frame: the skeleton, the bearing structure of the aircraft
     	\item a flight controller: the brain of the drone, it usually runs a firmware which controls the various functionalities of the vehicle and, in some cases, it can be used in pair with an onboard computer
-    	\item an ESC\footnote{Electronic Speed Controller}: an electronic circuit responsible to monitor and vary the speed of the drone during the flight phase
+    	\item an ESC\footnote{Electronic Speed Controller}: an electronic circuit responsible to monitor and regulate the speed of the drone during the flight phase
     	\item a certain number of motors and propellers (usually four)
     	\item a transceiver used for receiving commands from a remote controller and sending back some data to the user
     	\item various sensors, such as a GPS module, a gyroscope or a camera
@@ -170,7 +172,7 @@
     \end{center}
     
     \section{Current applications}
-    Nowadays, the use of drones is playing a key role in many areas:
+    Nowadays, the use of drones is playing a key role in many areas \autocite{HS2018}:
     \begin{description}
     	\item [search and rescue:] a very important application is the one employing drones in operations involving the public safety, such as search, rescue and disaster management in case of environmental issues or terroristic attacks
     	\item [delivery of goods:] we all know that big companies like Amazon started to adopt drones to send packages to their customers, but these vehicles can also be used for sending other goods, such as food or even medical equipment in case of emergency situations
@@ -182,10 +184,10 @@
     \end{description}
 
     \section{Future challenges} 
-    The future perspectives of UAV technology touch several aspects.
+    The future perspectives of UAV technology touch several aspects \autocite{HS2018}.
     A very important first point concerns the energy management of battery-powered drones. It is known that increasing the capacity of a battery, its weight increases, with a consequent greater energy consumption by the drone.
     In this context, several alternatives are being studied. Two of these are wireless charging and solar energy power supply.\\
-    Another aspect to consider is that related to collision avoidance, either with static obstacles or with moving objects.
+    Another aspect to consider is related to collision avoidance, either with static obstacles or with moving objects.
     Even in this case there are several techniques which aim to solve the problem. The most effective one seems to be the vision-based solution, which uses images provided in real time by small cameras mounted on the drone, in combination with computer vision algorithms. This kind of approach seems to work fine even indoors.\\
     A third relevant point is the one related to the so-called FANETs\footnote{Flying Ad-Hoc Networks}, namely, networks whose nodes are drones. As you can imagine, these networks are characterized by a rapid variation of the communication links quality, since the nodes are in constant movement at relatively high speeds. Therefore, it is necessary to implement new protocols to fix these issues.\\
     The last crucial point is the security of these networks. There is the need to develop a set of strategies to prevent issues deriving from cyber attacks.
@@ -710,7 +712,9 @@
 	\end{lstlisting}
 	
 	
-	
-	%Bibliografia
+	% Bibliografia
+	\cleardoublepage
+	\addcontentsline{toc}{chapter}{Bibliography}
+	\printbibliography
 	
 \end{document}
