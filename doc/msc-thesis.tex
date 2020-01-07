@@ -536,8 +536,28 @@
 	\end{lstlisting}
 	
 	\chapter{How to create a wireless access point with NetworkManager}
-	Add the used procedure...\\
-	On more recent versions of NetworkManager, the whole configuration can be automatized using a bash script like the one here below.
+	The configuration of a Wi-Fi access point on GNU/linux Ubuntu 14.04 requires the following steps:
+	\begin{itemize}
+		\item Open the Dash\footnote{The start menu on the Unity desktop environment}, search for the \textit{Network} item and open it
+		\item Select the \textit{Wireless} voice and press on \textbf{Use as Hotspot}
+		\item At this point NetworkManger will start an AdHoc hotspot, stop it
+		\item Open the \textit{Network Connections} window by clicking on \textbf{Edit Connections} from the Network Indicator menu located at the top right of the screen
+		\item Select the \textit{Hotspot} voice in the \textit{Wi-Fi} section and click on \textbf{Edit}
+		\item Here it is possible to change the SSID, if necessary
+		\item If we need to add some security to the network, we can open the \textit{Edit Connections} window again and set a WPA2 password in the \textit{Wi-Fi Security} section, otherwise we can leave the \textit{Security} parameter set to \textbf{none}.
+		\item Turn on the \textit{Automatically connect to this network when it is available} voice in the \textit{General} section and save the settings
+		\item Open a terminal and launch the following command:
+		\begin{verbatim}
+		pkexec env DISPLAY=$DISPLAY XAUTHORITY=$XAUTHORITY gedit \
+		/etc/NetworkManager/system-connections/Hotspot
+		\end{verbatim}
+		\item Insert the admin password in the dialog window
+		\item Once gedit is opened, change the line \textbf{mode=infrastructure} to \textbf{mode=ap} and save the configuration file
+		\item The access point can now be activated by clicking on the \textit{Create New Wi-Fi Network} voice from the Network Indicator menu and setting the \textit{Connection} parameter to \textbf{Hotspot} from the corresponding drop-down menu; finally click on \textbf{Create}.
+		
+	\end{itemize}
+    The above steps have been successfully tested with NetworkManager version 0.9.8.8.\\ \\
+	On more recent versions of NetworkManager, the whole configuration can be automated using a bash script like the one here below.
 	\begin{lstlisting}[language=bash, caption=Example of bash script that creates a Wi-Fi access point using NetworkManager]
 	#!/bin/bash
 	# 
@@ -569,7 +589,7 @@
 	# Activate the connection
 	/usr/bin/nmcli con up $CONN_NAME
 	\end{lstlisting}
-	The next thing to do is to append the following lines at the end of the crontab file (the file can be opened by launching the command \textit{crontab -e} as root):
+	If we want to proceed with this alternative solution, the next thing to do is to append the following lines at the end of the crontab file (the file can be opened by launching the command \textit{crontab -e} as root):
 	\begin{verbatim}
 	# Run nmcli at boot
 	@reboot bash /home/<your_user>/<path_to_script>/network_settings 
@@ -597,8 +617,7 @@
         \item{Skip the registration phase}
         \item{Keep the default installation folder (for example \textit{/home/<your-user>/Qt5.13.1})}
         \item The only component you need to select for a basic installation is \textbf{"Desktop gcc 64 bit"}
-        \item{Confirm the default license}
-        \item{Proceed with the installation}
+        \item{Confirm the default license and proceed with the installation}
         \item{Once the installation has finished, add the following lines at the end of your\\ \textit{/home/<your-user>/.bashrc}}:
         \begin{verbatim}export PATH=$PATH:/home/<your_user>/Qt5.13.1/5.13.1/gcc_64/bin/\end{verbatim}
         and
