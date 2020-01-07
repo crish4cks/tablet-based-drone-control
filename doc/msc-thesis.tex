@@ -543,7 +543,7 @@
 		\item At this point NetworkManger will start an AdHoc hotspot, stop it
 		\item Open the \textit{Network Connections} window by clicking on \textbf{Edit Connections} from the Network Indicator menu located at the top right of the screen
 		\item Select the \textit{Hotspot} voice in the \textit{Wi-Fi} section and click on \textbf{Edit}
-		\item Here it is possible to change the SSID, if necessary
+		\item Here it's possible to change the SSID\footnote{Service set ID}, if necessary
 		\item If we need to add some security to the network, we can open the \textit{Edit Connections} window again and set a WPA2 password in the \textit{Wi-Fi Security} section, otherwise we can leave the \textit{Security} parameter set to \textbf{none}.
 		\item Turn on the \textit{Automatically connect to this network when it is available} voice in the \textit{General} section and save the settings
 		\item Open a terminal and launch the following command:
@@ -657,6 +657,40 @@
     \end{verbatim}
     
     \section{Scribbling Server}
+    The Scribbling Server source code can be compiled using CMake\footnote{https://cmake.org/}. The approach chosen for this section consists of integrating the server source code into the OSDK. Let's assume we have just downloaded and unpacked a copy of the source code of the OSDK.\\
+    First of all, we open a terminal window and create a directory for the project:
+    \begin{verbatim}
+    mkdir ~/Onboard-SDK-3.9.0/sample/platform/linux/scribbling_server
+    \end{verbatim}
+    Then, we must modify the CMakeLists.txt file located at the upper level with respect to our project directory. In particular we have to add the following line immediately after the already existing block of "add\_subdirectory(...)" lines:
+    \begin{verbatim}
+    add_subdirectory(scribbling_server)
+    \end{verbatim}
+    Now, assuming the current directory coincides with the one containing the source code of Scribbling Server and the related dependencies, we can copy all the needed files to the project directory:
+    \begin{verbatim}
+    # Headers
+    cp jsmn.h tcpsocketlib.h \ 
+    ~/Onboard-SDK-3.9.0/sample/platform/linux/scribbling_server/
+    
+    # Sources
+    cp tcpsocketlib.c scribbling_server.cpp \ 
+    ~/Onboard-SDK-3.9.0/sample/platform/linux/scribbling_server/
+    \end{verbatim}
+    At this point, we have to create a CMakeLists.txt, which content is shown in the listing below, and copy it to the same directory:
+    \begin{verbatim}
+    cp CMakeLists.txt \ 
+    ~/Onboard-SDK-3.9.0/sample/platform/linux/scribbling_server/
+    \end{verbatim}
+    At last, we must create a directory to build the sources and move ourselves into that directory:
+    \begin{verbatim}
+    mdkir ~/Onboard-SDK-3.9.0/build && cd ~/Onboard-SDK-3.9.0/build
+    \end{verbatim}
+    Now we can build the sources with:
+    \begin{verbatim}
+    cmake .. && make
+    \end{verbatim}
+    Once the building procedure has successfully terminated, a binary file called \textbf{scribbling\_server} will be created under $\sim$/Onboard-SDK-3.9.0/build/bin/, together with other binaries of the OSDK.
+    
     \begin{lstlisting}[language=bash, caption=Scribbling Server CMakeLists.txt file]
     cmake_minimum_required(VERSION 2.8)
     project(scribbling_server)
@@ -697,6 +731,8 @@
     add_executable(${PROJECT_NAME} ${SOURCE_FILES})
     target_link_libraries(${PROJECT_NAME} djiosdk-core tcpSocketLib)
     \end{lstlisting}
+    
+    
     
 	\section{Dummy Server}
 	\begin{lstlisting}[language=bash, caption=Dummy Server Makefile]
