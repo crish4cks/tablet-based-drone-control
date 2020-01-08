@@ -1,3 +1,15 @@
+/*
+ * Scribbling Server version 0.1
+ * 
+ * Author: Cristiano Urban (https://crish4cks.net)
+ * Mail: cristiano[dot]urban[dot]slack[at]gmail[dot]com,
+ *       urban[dot]cristiano[dot]1[at]spes[dot]uniud[dot]it
+ * 
+ * Usage: ./scribbling_server <config_file.txt> <ip_address> <tcp_port>
+ * 
+ * 
+ */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
