@@ -735,6 +735,15 @@
     
     
 	\section{Dummy Server}
+	The building procedure for the Dummy Server requires the same sources used with the Scribbling Server, since its binary is obtained by performing the conditional compilation on the \textbf{scribbling\_server.cpp} file.\\
+	The only difference from the previous section is that now we are going to use a simple Makefile to compile the sources. This means that all the operations can be done inside our project directory, without touching anything else.\\
+	The Makefile showed here below, allows to choose between three types of compilation:
+	\begin{itemize}
+		\item standard compilation, using the \emph{'make'} command
+		\item manual take off simulation, using the \emph{'make mtakeoff'} command
+		\item manual landing simulation, using the \emph{'make mlanding'} command.
+	\end{itemize}
+    Regardless of the choice, a binary file called \textbf{scribbling\_server} will be created at the end of the compilation procedure.
 	\begin{lstlisting}[language=bash, caption=Dummy Server Makefile]
     # C++ compiler
     CC = g++
