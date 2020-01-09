@@ -1,3 +1,16 @@
+/*
+ * scribblearea.cpp
+ * 
+ * This is a modified version of the ScribbleArea class
+ * (https://doc.qt.io/qt-5/qtwidgets-widgets-scribble-example.html)
+ * 
+ * Author: Cristiano Urban (https://crish4cks.net)
+ * Mail: cristiano[dot]urban[dot]slack[at]gmail[dot]com,
+ *       urban[dot]cristiano[dot]1[at]spes[dot]uniud[dot]it
+ * 
+ */
+
+
 /****************************************************************************
 **
 ** Copyright (C) 2016 The Qt Company Ltd.
@@ -47,6 +60,7 @@
 ** $QT_END_LICENSE$
 **
 ****************************************************************************/
+
 
 #include <iostream> 
 #include <cmath>
@@ -129,6 +143,14 @@ void ScribbleArea::mousePressEvent(QMouseEvent *event) {
     }
 }
 
+void ScribbleArea::mouseReleaseEvent(QMouseEvent *event) {
+    if (event->button() == Qt::LeftButton && scribbling && (onboardStatusCode == 1)) {
+        drawLineTo(event->pos());
+        scribbling = false;
+	sendMouseReleaseEvent();
+    }
+}   
+
 void ScribbleArea::mouseMoveEvent(QMouseEvent *event) {
     // Display mouse coordinates as tooltip
     if(flightMode) {    // y-z plane
@@ -146,15 +168,15 @@ void ScribbleArea::mouseMoveEvent(QMouseEvent *event) {
 
     if ((event->buttons() & Qt::LeftButton) && scribbling && (onboardStatusCode == 1)) {
         drawLineTo(event->pos()); 
-	
-	// Sample every 'cursorSamplingFactor' points and send data
-	if((mouseMoveEventCounter % cursorSamplingFactor) == 0)
-	    sendTcpData();
-	
-	// Reset counter if the maximum value is reached
-	if(mouseMoveEventCounter < numeric_limits<int>::max())
-	    mouseMoveEventCounter++;
-	else mouseMoveEventCounter = 0;
+
+        // Sample every 'cursorSamplingFactor' points and send data
+        if((mouseMoveEventCounter % cursorSamplingFactor) == 0)
+           sendTcpData();
+
+        // Reset counter if the maximum value is reached
+        if(mouseMoveEventCounter < numeric_limits<int>::max())
+            mouseMoveEventCounter++;
+        else mouseMoveEventCounter = 0;
     }
 }
 
@@ -219,12 +241,15 @@ void ScribbleArea::sendMouseReleaseEvent() {
     if(tcp_socket.state() == QTcpSocket::ConnectedState) {
         data.insert(QString("msgType"), QJsonValue("MOUSE_EVENT"));
         data.insert(QString("mouseLeftButton"), QJsonValue("RLSD"));
-	sendTcpData();
+        sendTcpData();
     }
 }
 
 // Sends data in compat JSON format over a previously established TCP connection
-// Example of payload: {"msgType":"POSITION","scaleFactor":8,"x":329,"y":56}
+//
+// Example of payload: 
+// {"flightMode":"VERTICAL","msgType":"POSITION","scaleFactor":100,"x":0,"y":212,"z":734}
+//
 void ScribbleArea::sendTcpData() {
     int x, y, z;
     
@@ -257,7 +282,7 @@ void ScribbleArea::sendTcpData() {
 	data.insert(QString("flightMode"), QJsonValue("HORIZONTAL"));
     }
     
-    // Check if the msgType has already been set by as others (i.e. MOUSE_EVENT, TAKE_OFF or LANDING)
+    // Check if the msgType param has already been set (i.e. MOUSE_EVENT, TAKE_OFF, LANDING or HANDSHAKE)
     // If not, it means thate we have to set it with the POSITION value 
     if(!data.contains(QString("msgType")))
        data.insert(QString("msgType"), QJsonValue("POSITION"));
@@ -305,11 +330,12 @@ void ScribbleArea::readTcpData() {
         onboardStatusCode = 2;
         emit onboardStatusChanged(onboardStatusCode);   
     }
-    else { // {"state":"ERROR"}
-        // Retrieve error code from JSON
+    else {    // {"status":"ERROR"}
         onboardStatusCode = 3;
         emit onboardStatusChanged(onboardStatusCode);
+	// Retrieve error code from JSON
         errorCode = responseObject.value("errorCode").toInt();
+	// Retrieve error message from JSON
 	QString errorMsg = responseObject.value("errorMsg").toString();
         QMessageBox errMsgBox;
         errMsgBox.setWindowTitle("Fatal error!");
@@ -347,14 +373,6 @@ bool ScribbleArea::pointIsValid(const int &x, const int &y) const {
         return false;
     else return true;
 }
-
-void ScribbleArea::mouseReleaseEvent(QMouseEvent *event) {
-    if (event->button() == Qt::LeftButton && scribbling && (onboardStatusCode == 1)) {
-        drawLineTo(event->pos());
-        scribbling = false;
-	sendMouseReleaseEvent();
-    }
-}   
 
 void ScribbleArea::paintEvent(QPaintEvent *event) 
 {

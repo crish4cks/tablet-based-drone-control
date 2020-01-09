@@ -1,3 +1,16 @@
+/*
+ * scribblearea.h
+ * 
+ * This is a modified version of the ScribbleArea class
+ * (https://doc.qt.io/qt-5/qtwidgets-widgets-scribble-example.html)
+ * 
+ * Author: Cristiano Urban (https://crish4cks.net)
+ * Mail: cristiano[dot]urban[dot]slack[at]gmail[dot]com,
+ *       urban[dot]cristiano[dot]1[at]spes[dot]uniud[dot]it
+ * 
+ */
+
+
 /****************************************************************************
 **
 ** Copyright (C) 2016 The Qt Company Ltd.
@@ -47,6 +60,7 @@
 ** $QT_END_LICENSE$
 **
 ****************************************************************************/
+
 
 #ifndef SCRIBBLEAREA_H
 #define SCRIBBLEAREA_H

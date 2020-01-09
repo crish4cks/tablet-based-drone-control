@@ -34,7 +34,7 @@ void NetworkSettings::createOnboardSettings() {
     scaleFactorLabel = new QLabel(tr("Scale factor [px/m]:"));
     
     ipLineEdit = new QLineEdit;
-    ipLineEdit->setInputMask(QString("000.000.000.000")); // TODO: IP address validation
+    ipLineEdit->setInputMask(QString("000.000.000.000"));
 
     portSpinBox = new QSpinBox;
     portSpinBox->setRange(1, 65535);
