@@ -971,7 +971,8 @@
 	    // Returns an integer representing the number of tokens 
 	    // of the JSON object
 	    r = 
-	    jsmn_parse(&p, payload, strlen(payload), t, sizeof(t) / sizeof(t[0]));
+	        jsmn_parse(&p, payload, strlen(payload), t, 
+	                   sizeof(t) / sizeof(t[0]));
 	
 	    for(i = 1; i < r; i++) {
 	        if(jsoneq(payload, &t[i], "msgType") == 0) {
@@ -1484,13 +1485,13 @@
 	\section{Dummy Server}
 	The building procedure for the Dummy Server requires the same sources used with the Scribbling Server, since its binary is obtained by performing the conditional compilation on the \textbf{scribbling\_server.cpp} file.\\
 	The only difference from the previous section is that now we are going to use a simple Makefile to compile the sources. This means that all the operations can be done inside our project directory, without touching anything else.\\
-	The Makefile showed here below, allows to choose between three types of compilation:
+	The Makefile showed here below\footnote{Don't forget the tabulation characters required by the Makefile syntax!}, allows to choose between three types of compilation:
 	\begin{itemize}
 		\item standard compilation, using the \emph{'make'} command
 		\item manual take off simulation, using the \emph{'make mtakeoff'} command
 		\item manual landing simulation, using the \emph{'make mlanding'} command.
 	\end{itemize}
-    Regardless of the choice, a binary file called \textbf{scribbling\_server} will be created at the end of the compilation procedure.
+    Regardless of the choice, a binary file called \textbf{scribbling\_server} will be created at the end of the compilation procedure. That file is the Dummy Server executable.
 	\begin{lstlisting}[language=bash, caption=Dummy Server Makefile]
     # C++ compiler
     CC = g++
