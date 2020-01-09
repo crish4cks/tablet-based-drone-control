@@ -498,8 +498,8 @@
 	    dataRcvd.takeOffFlag = 0;
 	
 	    // Check the number of cli input args
-	    if (argc != 4) {
-	        fprintf (stderr, 
+	    if(argc != 4) {
+	        fprintf(stderr, 
 	                "Required arguments: 
 	                [dji_user_config.txt] [manifold_ip_address] [tcp_port]\n");
 	        exit(EXIT_FAILURE);
