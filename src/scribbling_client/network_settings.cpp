@@ -1,3 +1,13 @@
+/*
+ * network_settings.cpp
+ * 
+ * Author: Cristiano Urban (https://crish4cks.net)
+ * Mail: cristiano[dot]urban[dot]slack[at]gmail[dot]com,
+ *       urban[dot]cristiano[dot]1[at]spes[dot]uniud[dot]it
+ * 
+ */
+
+
 #include "network_settings.h"
 
 

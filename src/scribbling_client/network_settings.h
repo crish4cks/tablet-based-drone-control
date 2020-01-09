@@ -1,3 +1,13 @@
+/*
+ * network_settings.h
+ * 
+ * Author: Cristiano Urban (https://crish4cks.net)
+ * Mail: cristiano[dot]urban[dot]slack[at]gmail[dot]com,
+ *       urban[dot]cristiano[dot]1[at]spes[dot]uniud[dot]it
+ * 
+ */
+
+
 #ifndef NETWORK_SETTINGS_H
 #define NETWORK_SETTINGS_H
 
