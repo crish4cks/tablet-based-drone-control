@@ -420,7 +420,9 @@
 	// Auxiliary function used into the JSON parsing section.
 	// For more information refer to https://github.com/zserge/jsmn
 	static int jsoneq(const char *json, jsmntok_t *tok, const char *s) {
-	    if (tok->type == JSMN_STRING && (int)strlen(s) == tok->end - tok->start && strncmp(json + tok->start, s, tok->end - tok->start) == 0) {
+	    if(tok->type == JSMN_STRING && 
+	       (int) strlen(s) == tok->end - tok->start && 
+	       strncmp(json + tok->start, s, tok->end - tok->start) == 0) {
 	        return 0;
 	    }
 	    return -1;
@@ -497,7 +499,9 @@
 	
 	    // Check the number of cli input args
 	    if (argc != 4) {
-	        fprintf (stderr, "Required arguments: [dji_user_config.txt] [manifold_ip_address] [tcp_port]\n");
+	        fprintf (stderr, 
+	                "Required arguments: 
+	                [dji_user_config.txt] [manifold_ip_address] [tcp_port]\n");
 	        exit(EXIT_FAILURE);
 	    }
 	
@@ -516,7 +520,8 @@
 	    #endif
 	
 	    // Start the TCP server
-	    printf("\n============================== Scribbling Server ==============================\n");  
+	    printf("\n============================== Scribbling Server 
+	            ==============================\n");  
 	    logger("Starting TCP server...", 1);
 	    if(create_tcp_server(argv[2], atoi (argv[3])) < 0) {
 	        logger("Error creating TCP server", 0);
@@ -568,7 +573,9 @@
 	        #ifndef DUMMY_SERVER
 	            // If the aircraft is currently in air and the current state 
 	            // is INIT, it means that a manual take off has occured
-	            if(vehicle->broadcast->getStatus().flight >= DJI::OSDK::VehicleStatus::M100FlightStatus::TAKEOFF && onboardState == INIT) {
+	            if(vehicle->broadcast->getStatus().flight >= 
+	               DJI::OSDK::VehicleStatus::M100FlightStatus::TAKEOFF && 
+	               onboardState == INIT) {
 	                // Get the height value immediately after take off and 
 	                // store it in dataRcvd.previousCoords.z
 	                currentBroadcastGP = 
@@ -577,9 +584,10 @@
 	                dataRcvd.previousCoords.z = 
 	                currentBroadcastGP.height * dataRcvd.scaleFactor;
 	                onboardState = READY;
-	                logger("Manual TAKE OFF detected. Server status changed to READY", 1);
+	                logger("Manual TAKE OFF detected. 
+	                        Server status changed to READY", 1);
 	                sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                state[onboardState]);
+	                        state[onboardState]);
 	                logger("Sending server status to Scribbling Client...", 1);
 	                if(tcp_send(csk, cmdRequest))
 	                    logger("Server status sent successfully!", 1);
@@ -587,16 +595,19 @@
 	            }
 	            // If the aircraft is currently on ground and the current state 
 	            // is READY, it means that a manual landing has occured
-	            else if(vehicle->broadcast->getStatus().flight < DJI::OSDK::VehicleStatus::M100FlightStatus::TAKEOFF && onboardState == READY) {
+	            else if(vehicle->broadcast->getStatus().flight < 
+	            DJI::OSDK::VehicleStatus::M100FlightStatus::TAKEOFF && 
+	            onboardState == READY) {
 	                sleep(1);
 	                // Reset all the coordinates
 	                dataRcvd.previousCoords.x = 0.0;
 	                dataRcvd.previousCoords.y = 0.0;
 	                dataRcvd.previousCoords.z = 0.0;
 	                onboardState = INIT;
-	                logger("Manual LANDING detected. Server status changed to INIT", 1);
+	                logger("Manual LANDING detected. 
+	                        Server status changed to INIT", 1);
 	                sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                state[onboardState]);
+	                        state[onboardState]);
 	                logger("Sending server status to Scribbling Client...", 1);
 	                if(tcp_send(csk, cmdRequest))
 	                    logger("Server status sent successfully!", 1);
@@ -604,10 +615,10 @@
 	            }
 	            else {
 	                sprintf(logData, "Current server status: %s", 
-	                state[onboardState]);
+	                        state[onboardState]);
 	                logger(logData, 1);
 	                sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                state[onboardState]);
+	                        state[onboardState]);
 	                logger("Sending server status to Scribbling Client...", 1);
 	                if(tcp_send(csk, cmdRequest))
 	                    logger("Server status sent successfully!", 1);
@@ -621,9 +632,10 @@
 	            // the Scribbling Server with 'make mtakeoff'
 	            if(dataRcvd.previousCoords.z > 0.3 && onboardState == INIT) {
 	                onboardState = READY;
-	                logger("Manual TAKE OFF detected. Server status changed to READY", 1);
+	                logger("Manual TAKE OFF detected. 
+	                        Server status changed to READY", 1);
 	                sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                state[onboardState]);
+	                        state[onboardState]);
 	                logger("Sending server status to Scribbling Client...", 1);
 	                if(tcp_send(csk, cmdRequest))
 	                    logger("Server status sent successfully!", 1);
@@ -634,11 +646,13 @@
 	            // any scaleFactor.
 	            // In order to simulate a manual landing you have to build 
 	            // the Scribbling Server with 'make mlanding'
-	            else if(dataRcvd.previousCoords.z < 0.1 && onboardState == READY) {
+	            else if(dataRcvd.previousCoords.z < 0.1 && 
+	                    onboardState == READY) {
 	                onboardState = INIT;
-	                logger("Manual LANDING detected. Server status changed to INIT", 1);
+	                logger("Manual LANDING detected. 
+	                        Server status changed to INIT", 1);
 	                sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                state[onboardState]);
+	                        state[onboardState]);
 	                logger("Sending server status to Scribbling Client...", 1);
 	                if(tcp_send(csk, cmdRequest))
 	                    logger("Server status sent successfully!", 1);
@@ -646,10 +660,10 @@
 	            }
 	            else {
 	                sprintf(logData, "Current server status: %s", 
-	                state[onboardState]);
+	                        state[onboardState]);
 	                logger(logData, 1);
 	                sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                state[onboardState]);
+	                        state[onboardState]);
 	                logger("Sending server status to Scribbling Client...", 1);
 	                if(tcp_send(csk, cmdRequest))
 	                    logger("Server status sent successfully!", 1);
@@ -676,15 +690,19 @@
 	        if(strcmp(dataRcvd.flightMode, "VERTICAL") == 0) {    // y-z plane
 	            x_offset = 0.0;
 	            y_offset = 
-	            (dataRcvd.currentCoords.y - dataRcvd.previousCoords.y) / dataRcvd.scaleFactor;
+	                (dataRcvd.currentCoords.y - dataRcvd.previousCoords.y) / 
+	                dataRcvd.scaleFactor;
 	            z_offset = 
-	            (dataRcvd.currentCoords.z - dataRcvd.previousCoords.z) / dataRcvd.scaleFactor;
+	                (dataRcvd.currentCoords.z - dataRcvd.previousCoords.z) / 
+	                dataRcvd.scaleFactor;
 	        }  
 	        else {                                                // x-y plane
 	            x_offset = 
-	            (-dataRcvd.currentCoords.y + dataRcvd.previousCoords.y) / dataRcvd.scaleFactor;
+	                (-dataRcvd.currentCoords.y + dataRcvd.previousCoords.y) / 
+	                dataRcvd.scaleFactor;
 	            y_offset = 
-	            (dataRcvd.currentCoords.x - dataRcvd.previousCoords.x) / dataRcvd.scaleFactor;
+	                (dataRcvd.currentCoords.x - dataRcvd.previousCoords.x) / 
+	                dataRcvd.scaleFactor;
 	            z_offset = 0.0;
 	        }
 	
@@ -693,15 +711,17 @@
 	                onboardState = BUSY;
 	                logger("Server status changed to BUSY", 1);
 	                sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                state[onboardState]);
+	                        state[onboardState]);
 	                logger("Sending server status to Scribbling Client...", 1);
 	                if(tcp_send(csk, cmdRequest))
 	                    logger("Server status sent successfully!", 1);
 	                else logger("Cannot send server status", 0);
-	                sprintf(logData, "Starting MOVE action (POSITION): x_offset = %.3f, y_offset = %.3f, z_offset = %.3f", 
-	                x_offset, y_offset, z_offset);
+	                sprintf(logData, "Starting MOVE action (POSITION): x_offset 
+	                        = %.3f, y_offset = %.3f, z_offset = %.3f", 
+	                        x_offset, y_offset, z_offset);
 	                logger(logData, 1);
-	                if(moveByPositionOffset(vehicle, x_offset, y_offset, z_offset, 0)) {  // Error
+	                if(moveByPositionOffset(vehicle, x_offset, y_offset,
+	                   z_offset, 0)) {  // Error
 	                    logger("MOVE action cannot be done", 0);
 	                    sendErrorMsg(csk, MOVE_ERR);
 	                }
@@ -711,8 +731,9 @@
 	                    logger("MOVE action done successfully!", 1);
 	                    logger("Server status changed to READY", 1);
 	                    sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                    state[onboardState]);
-	                    logger("Sending server status to Scribbling Client...", 1);
+	                            state[onboardState]);
+	                    logger("Sending server status to 
+	                            Scribbling Client...", 1);
 	                    if(tcp_send(csk, cmdRequest))
 	                        logger("Server status sent successfully!", 1);
 	                     else logger("Cannot send server status", 0);
@@ -722,15 +743,19 @@
 	                onboardState = BUSY;
 	                logger("Server status changed to BUSY", 1);
 	                sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                state[onboardState]);
+	                        state[onboardState]);
 	                logger("Sending server status to Scribbling Client...", 1);
 	                if(tcp_send(csk, cmdRequest))
 	                    logger("Server status sent successfully!", 1);
 	                else logger("Cannot send server status", 0);
 	                if(strcmp(dataRcvd.mouseLeftButton, "PRSD") == 0) {
-	                    sprintf(logData, "Starting MOVE action (MOUSE_EVENT_PRESSED): x_offset = %.3f, y_offset = %.3f, z_offset = %.3f", x_offset, y_offset, z_offset);
+	                    sprintf(logData, 
+	                            "Starting MOVE action (MOUSE_EVENT_PRESSED): 
+	                             x_offset = %.3f, y_offset = %.3f, z_offset = 
+	                             %.3f", x_offset, y_offset, z_offset);
 	                    logger(logData, 1);
-	                    if(moveByPositionOffset(vehicle, x_offset, y_offset, z_offset, 0)) {  // Error
+	                    if(moveByPositionOffset(vehicle, x_offset, y_offset, 
+	                       z_offset, 0)) {  // Error
 	                        logger("MOVE action cannot be done", 0);
 	                        sendErrorMsg(csk, MOVE_ERR);
 	                    }
@@ -741,7 +766,8 @@
 	                        logger("Server status changed to READY", 1);
 	                        sprintf(cmdRequest, "{\"status\":\"%s\"}", 
 	                        state[onboardState]);
-	                        logger("Sending server status to Scribbling Client...", 1);
+	                        logger("Sending server status to 
+	                                Scribbling Client...", 1);
 	                        if(tcp_send(csk, cmdRequest))
 	                            logger("Server status sent successfully!", 1);
 	                        else logger("Cannot send server status", 0);
@@ -754,9 +780,12 @@
 	                }
 	                else if(strcmp(dataRcvd.mouseLeftButton, "RLSD") == 0) {
 	                    sprintf(logData, 
-	                    "Starting MOVE action (MOUSE_EVENT_RELEASED): x_offset = %.3f, y_offset = %.3f, z_offset = %.3f", x_offset, y_offset, z_offset);
+	                            "Starting MOVE action (MOUSE_EVENT_RELEASED): 
+	                            x_offset = %.3f, y_offset = %.3f, z_offset = 
+	                            %.3f", x_offset, y_offset, z_offset);
 	                    logger(logData, 1);
-	                    if(moveByPositionOffset(vehicle, x_offset, y_offset, z_offset, 0)) {  // Error
+	                    if(moveByPositionOffset(vehicle, x_offset, y_offset, 
+	                       z_offset, 0)) {  // Error
 	                        logger("MOVE action cannot be done", 0);
 	                        sendErrorMsg(csk, MOVE_ERR);
 	                    }
@@ -766,8 +795,9 @@
 	                        logger("MOVE action done successfully!", 1);
 	                        logger("Server status changed to READY", 1);
 	                        sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                        state[onboardState]);
-	                        logger("Sending server status to Scribbling Client...", 1);
+	                                state[onboardState]);
+	                        logger("Sending server status to 
+	                                Scribbling Client...", 1);
 	                        if(tcp_send(csk, cmdRequest))
 	                            logger("Server status sent successfully!", 1);
 	                        else logger("Cannot send server status", 0);
@@ -787,7 +817,7 @@
 	                onboardState = BUSY;
 	                logger("Server status changed to BUSY", 1);
 	                sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                state[onboardState]);
+	                        state[onboardState]);
 	                logger("Sending server status to Scribbling Client...", 1);
 	                if(tcp_send(csk, cmdRequest))
 	                    logger("Server status sent successfully!", 1);
@@ -806,8 +836,9 @@
 	                    logger("LANDING done successfully!", 1);
 	                    logger("Server status changed to INIT", 1);
 	                    sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                    state[onboardState]);
-	                    logger("Sending server status to Scribbling Client...", 1);
+	                            state[onboardState]);
+	                    logger("Sending server status to 
+	                            Scribbling Client...", 1);
 	                    if(tcp_send(csk, cmdRequest))
 	                        logger("Server status sent successfully!", 1);
 	                    else logger("Cannot send server status", 0);
@@ -823,12 +854,14 @@
 	                onboardState = BUSY;
 	                logger("Server status changed to BUSY", 1);
 	                sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                state[onboardState]);
+	                        state[onboardState]);
 	                logger("Sending server status to Scribbling Client...", 1);
 	                if(tcp_send(csk, cmdRequest))
 	                    logger("Server status sent successfully!", 1);
 	                else logger("Cannot send server status", 0); 
-	                sleep(3);    // needed to avoid simulation error L752 with DJI Assistant 2 after landing
+	                // delay needed to avoid simulation error L752 
+	                // with DJI Assistant 2 after landing
+	                sleep(3);
 	                logger("Starting TAKE OFF...", 1);
 	                if(!monitoredTakeoff(vehicle)) {  // Error
 	                    logger("Cannot start TAKE OFF", 0);
@@ -839,23 +872,31 @@
 	                    //and store it in dataRcvd.previousCoords.z
 	                    #ifndef DUMMY_SERVER
 	                        currentBroadcastGP = 
-	                        vehicle->broadcast->getGlobalPosition();
+	                           vehicle->broadcast->getGlobalPosition();
 	                        sleep(1);
 	                        dataRcvd.previousCoords.z = 
-	                        currentBroadcastGP.height * dataRcvd.scaleFactor;
+	                            currentBroadcastGP.height * 
+	                            dataRcvd.scaleFactor;
 	                    #else
 	                        sleep(1);
 	                        dataRcvd.previousCoords.z = 110;
 	                    #endif
 	                    logger("TAKE OFF done successfully!", 1);
 	                    dataRcvd.takeOffFlag = 1;
-	                    if(dataRcvd.currentCoords.z > dataRcvd.previousCoords.z) {
+	                    if(dataRcvd.currentCoords.z > 
+	                       dataRcvd.previousCoords.z) {
 	                        z_offset = 
-	                        (dataRcvd.currentCoords.z - dataRcvd.previousCoords.z) / dataRcvd.scaleFactor;
-	                        sprintf(logData, "Starting MOVE action (INITIAL_HEIGHT): x_offset = %.3f, y_offset = %.3f, z_offset = %.3f", 
-	                        x_offset, y_offset, z_offset);
+	                            (dataRcvd.currentCoords.z - 
+	                            dataRcvd.previousCoords.z) / 
+	                            dataRcvd.scaleFactor;
+	                        sprintf(logData, 
+	                                "Starting MOVE action (INITIAL_HEIGHT): 
+	                                x_offset = %.3f, y_offset = %.3f, 
+	                                z_offset = %.3f", x_offset, y_offset, 
+	                                z_offset);
 	                        logger(logData, 1);
-	                        if(moveByPositionOffset(vehicle, 0, 0, z_offset, 0)) {  // Error
+	                        if(moveByPositionOffset(vehicle, 0, 0, 
+	                           z_offset, 0)) {  // Error
 	                            logger("MOVE action cannot be done", 0);
 	                            sendErrorMsg(csk, MOVE_ERR);
 	                            dataRcvd.takeOffFlag = 0;
@@ -867,10 +908,11 @@
 	                            // dataRcvd.previousCoords.z
 	                            #ifndef DUMMY_SERVER
 	                                currentBroadcastGP = 
-	                                vehicle->broadcast->getGlobalPosition();
+	                                   vehicle->broadcast->getGlobalPosition();
 	                                sleep(1);
 	                                dataRcvd.previousCoords.z = 
-	                                currentBroadcastGP.height * dataRcvd.scaleFactor;
+	                                    currentBroadcastGP.height * 
+	                                    dataRcvd.scaleFactor;
 	                            #else
 	                                sleep(1);
 	                                dataRcvd.previousCoords.z = 400;
@@ -882,8 +924,9 @@
 	                        onboardState = READY;
 	                        logger("Server status changed to READY", 1);
 	                        sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                        state[onboardState]);
-	                        logger("Sending server status to Scribbling Client...", 1);
+	                                state[onboardState]);
+	                        logger("Sending server status to 
+	                                Scribbling Client...", 1);
 	                        if(tcp_send(csk, cmdRequest))
 	                            logger("Server status sent successfully!", 1);
 	                        else logger("Cannot send server status", 0);
@@ -901,7 +944,8 @@
 	        }
 	        else {
 	            // BUSY: do nothing until the state changes to READY or INIT
-	            logger("Server is BUSY, wait until the state changes to READY or INIT...", 1);
+	            logger("Server is BUSY, wait until the state changes to READY 
+	                    or INIT...", 1);
 	        }
 	    }
 	
@@ -932,41 +976,41 @@
 	    for(i = 1; i < r; i++) {
 	        if(jsoneq(payload, &t[i], "msgType") == 0) {
 	            dataRcvd.msgType = 
-	            strndup(payload + t[i+1].start, t[i+1].end - t[i+1].start);
+	                strndup(payload + t[i+1].start, t[i+1].end - t[i+1].start);
 	            i++;
 	        }
 	        else if(jsoneq(payload, &t[i], "flightMode") == 0) {
 	            dataRcvd.flightMode = 
-	            strndup(payload + t[i+1].start, t[i+1].end - t[i+1].start);
+	                strndup(payload + t[i+1].start, t[i+1].end - t[i+1].start);
 	            i++;
 	        }
 	        else if(jsoneq(payload, &t[i], "mouseLeftButton") == 0) {
 	            dataRcvd.mouseLeftButton = 
-	            strndup(payload + t[i+1].start, t[i+1].end - t[i+1].start);
+	                strndup(payload + t[i+1].start, t[i+1].end - t[i+1].start);
 	            i++;
 	        } 
 	        else if(jsoneq(payload, &t[i], "scaleFactor") == 0) {
 	            dataRcvd.scaleFactor = 
-	            atof(strndup(payload + t[i+1].start, 
-	            t[i+1].end - t[i+1].start));
+	                atof(strndup(payload + t[i+1].start, 
+	                t[i+1].end - t[i+1].start));
 	            i++;
 	        }
 	        else if(jsoneq(payload, &t[i], "x") == 0) {
 	            dataRcvd.currentCoords.x = 
-	            atof(strndup(payload + t[i+1].start, 
-	            t[i+1].end - t[i+1].start));
+	                atof(strndup(payload + t[i+1].start, 
+	                t[i+1].end - t[i+1].start));
 	            i++;  
 	        }
 	        else if(jsoneq(payload, &t[i], "y") == 0) {
 	            dataRcvd.currentCoords.y = 
-	            atof(strndup(payload + t[i+1].start, 
-	            t[i+1].end - t[i+1].start));
+	                atof(strndup(payload + t[i+1].start, 
+	                t[i+1].end - t[i+1].start));
 	            i++;
 	        }
 	        else if(jsoneq(payload, &t[i], "z") == 0) {
 	            dataRcvd.currentCoords.z = 
-	            atof(strndup(payload + t[i+1].start, 
-	            t[i+1].end - t[i+1].start));
+	                atof(strndup(payload + t[i+1].start, 
+	                t[i+1].end - t[i+1].start));
 	            i++;
 	        }
 	        else {
@@ -1027,18 +1071,18 @@
 	
 	    if(success) {
 	        printf("[ %02d/%02d/%d %02d:%02d:%02d ]   %s\n", 
-	        day, month, year, hh, mm, ss, msg);
+	               day, month, year, hh, mm, ss, msg);
 	        fprintf(fp, "[ %02d/%02d/%d %02d:%02d:%02d ]   %s\n", 
-	        day, month, year, hh, mm, ss, msg);
+	                day, month, year, hh, mm, ss, msg);
 	    }
 	    else {
 	        printf("\033[1;31m");
 	        printf("[ %02d/%02d/%d %02d:%02d:%02d ]   %s  --->  [FAILURE]\n", 
-	        day, month, year, hh, mm, ss, msg);
+	               day, month, year, hh, mm, ss, msg);
 	        printf("\033[0m"); 
 	        fprintf(fp, 
-	        "[ %02d/%02d/%d %02d:%02d:%02d ]   %s  --->  [FAILURE]\n", 
-	        day, month, year, hh, mm, ss, msg);
+	                "[ %02d/%02d/%d %02d:%02d:%02d ]   %s  --->  [FAILURE]\n", 
+	                day, month, year, hh, mm, ss, msg);
 	    }
 	
 	    fclose(fp);
@@ -1051,13 +1095,15 @@
 	    logger("Server status changed to ERROR", 0);
 	    errorCode = error; 
 	    sprintf(errorStr, 
-	    "{\"status\":\"%s\",\"errorCode\":%d,\"errorMsg\":\"%s\"}", 
-	    state[onboardState], errorCode, errorState[errorCode]);
+	            "{\"status\":\"%s\",\"errorCode\":%d,\"errorMsg\":\"%s\"}", 
+	            state[onboardState], errorCode, errorState[errorCode]);
 	    logger(errorStr, 0);
-	    logger("Sending server status and error code to Scribbling Client...", 1);
+	    logger("Sending server status and error code 
+	            to Scribbling Client...", 1);
 	    if(tcp_send(csk, errorStr))
 	        logger("Server status and error code sent successfully!", 1);
-	    else logger("Cannot send server status and error code to Scribbling Client", 0);
+	    else logger("Cannot send server status and error code 
+	                 to Scribbling Client", 0);
 	}
 	
 	// Fatal error: kills the program
@@ -1252,7 +1298,7 @@
 		pkexec env DISPLAY=$DISPLAY XAUTHORITY=$XAUTHORITY gedit \
 		/etc/NetworkManager/system-connections/Hotspot
 		\end{verbatim}
-		\item Insert the admin password in the dialog window
+		\item Insert the admin password into the dialog window
 		\item Once gedit is opened, change the line \textbf{mode=infrastructure} to \textbf{mode=ap} and save the configuration file
 		\item The access point can now be activated by clicking on the \textit{Create New Wi-Fi Network} voice from the Network Indicator menu and setting the \textit{Connection} parameter to \textbf{Hotspot} from the corresponding drop-down menu; finally click on \textbf{Create}.
 		
@@ -1363,7 +1409,7 @@
     \begin{verbatim}
     mkdir ~/Onboard-SDK-3.9.0/sample/platform/linux/scribbling_server
     \end{verbatim}
-    Then, we must modify the CMakeLists.txt file located at the upper level with respect to our project directory. In particular we have to add the following line immediately after the already existing block of "add\_subdirectory(...)" lines:
+    Then, we must modify the CMakeLists.txt file located at the upper level with respect to our project directory. In particular we have to add the following line immediately after the already existing block of \emph{"add\_subdirectory(...)"} lines:
     \begin{verbatim}
     add_subdirectory(scribbling_server)
     \end{verbatim}
@@ -1377,7 +1423,7 @@
     cp tcpsocketlib.c scribbling_server.cpp \ 
     ~/Onboard-SDK-3.9.0/sample/platform/linux/scribbling_server/
     \end{verbatim}
-    At this point, we have to create a CMakeLists.txt, which content is shown in the listing below, and copy it to the same directory:
+    At this point, we have to create a CMakeLists.txt file, fill it with the content shown in the listing below and copy it to the same directory:
     \begin{verbatim}
     cp CMakeLists.txt \ 
     ~/Onboard-SDK-3.9.0/sample/platform/linux/scribbling_server/
