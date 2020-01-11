@@ -1,3 +1,16 @@
+/*
+ * scribblearea.h
+ * 
+ * This is a modified version of the MainWindow class
+ * (https://doc.qt.io/qt-5/qtwidgets-widgets-scribble-example.html)
+ * 
+ * Author: Cristiano Urban (https://crish4cks.net)
+ * Mail: cristiano[dot]urban[dot]slack[at]gmail[dot]com,
+ *       urban[dot]cristiano[dot]1[at]spes[dot]uniud[dot]it
+ * 
+ */
+
+
 /****************************************************************************
 **
 ** Copyright (C) 2016 The Qt Company Ltd.
@@ -138,8 +151,8 @@ private:
     int sampling_factor;
     
     bool blinkFlag = false;
-    
     bool flightMode = false;
+    
     float initialHeight = 1.1;
     
     QTimer *updateConnStateTimer;

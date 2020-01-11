@@ -1,3 +1,16 @@
+/*
+ * mainwindow.cpp
+ * 
+ * This is a modified version of the MainWindow class
+ * (https://doc.qt.io/qt-5/qtwidgets-widgets-scribble-example.html)
+ * 
+ * Author: Cristiano Urban (https://crish4cks.net)
+ * Mail: cristiano[dot]urban[dot]slack[at]gmail[dot]com,
+ *       urban[dot]cristiano[dot]1[at]spes[dot]uniud[dot]it
+ * 
+ */
+
+
 /****************************************************************************
 **
 ** Copyright (C) 2016 The Qt Company Ltd.
@@ -109,7 +122,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     connect(updateConnStateTimer, &QTimer::timeout, this, &MainWindow::updateConnState);    
     updateConnStateTimer->start(500);
     
-    // Receive signal to update the onboard computer status led on the gui
+    // Receive signal to update the onboard computer status led on the GUI
     connect(scribbleArea, SIGNAL(onboardStatusChanged(int)), this, SLOT(updateOnboardStatusLed(int)));
     
     // Receive signal to update aircraft actions menu
@@ -242,7 +255,7 @@ void MainWindow::updateFlightModeLabel() {
 }
 
 void MainWindow::enableAircraftActions(int statusCode) {
-    if(statusCode == 0) {    // INIT
+    if(statusCode == 0) {         // INIT
         takeOffAct->setEnabled(true);
         landingAct->setEnabled(false);
     }
@@ -254,8 +267,8 @@ void MainWindow::enableAircraftActions(int statusCode) {
          takeOffAct->setEnabled(false);
          landingAct->setEnabled(false);      
     }
-    else {    // ERROR
-        // do something depending on the error code received by the onboard TCP server [TODO]
+    else {                        // ERROR
+        // do nothing...
     }
 }
 
@@ -379,7 +392,6 @@ void MainWindow::createMenus() {
         takeOffandLandingMenu->addAction(action);
     
     fileMenu = new QMenu(tr("&File"), this);
-    //fileMenu->addAction(openAct);
     fileMenu->addMenu(saveAsMenu);
     fileMenu->addAction(printAct);
     fileMenu->addSeparator();
@@ -441,7 +453,8 @@ bool MainWindow::saveFile(const QByteArray &fileFormat)
     return scribbleArea->saveImage(fileName, fileFormat.constData());
 }
 
-// On Linux the settings will be saved in $HOME/.config/uniud.it/scribbling_client.conf
+// On Linux the settings will be saved in 
+// $HOME/.config/uniud.it/scribbling_client.conf
 void MainWindow::saveSettings() const {
     QSettings settings("uniud.it", "scribbling_client");
 
@@ -461,9 +474,9 @@ void MainWindow::saveSettings() const {
     settings.endGroup();
 }
 
-// Loads previously saved settings.
-// If a setting is not found or the config file doesn't exist yet,
-// default values will be asssigned.
+// Loads previously saved settings. If a setting is 
+// not found or the config file doesn't exist yet,
+// default values will be assigned.
 void MainWindow::loadSettings() {
     QSettings settings("uniud.it", "scribbling_client");
     
@@ -481,7 +494,6 @@ void MainWindow::loadSettings() {
     settings.beginGroup("Client");
     sampling_factor = settings.value("sampling_factor", 3).toInt();
     settings.endGroup();
-    //qDebug() << ip_addr << " " << tcp_port << " " << scale_factor << endl;
     
     netSettings->setOnboardIPAddress(ip_addr);
     netSettings->setOnboardTcpPort(tcp_port);
