@@ -375,7 +375,7 @@
 	\appendix
 	\chapter{Scribbling Client source code listings}
 	\begin{lstlisting}[language=C++, caption=aircraft\_settings.h]
-	/*
+ /*
 	* aircraft_settings.h
 	* 
 	* Author: Cristiano Urban (https://crish4cks.net)
@@ -2421,7 +2421,7 @@
 	                        logger("MOVE action done successfully!", 1);
 	                        logger("Server status changed to READY", 1);
 	                        sprintf(cmdRequest, "{\"status\":\"%s\"}", 
-	                        state[onboardState]);
+	                                state[onboardState]);
 	                        logger("Sending server status to 
 	                                Scribbling Client...", 1);
 	                        if(tcp_send(csk, cmdRequest))
