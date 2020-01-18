@@ -3157,8 +3157,20 @@
     add_executable(${PROJECT_NAME} ${SOURCE_FILES})
     target_link_libraries(${PROJECT_NAME} djiosdk-core tcpSocketLib)
     \end{lstlisting}
-    
-    
+    The Scribbling Server can now be launched on the onboard computer using the following syntax:
+    \begin{verbatim}
+    ./scribbling_server [config_file.txt] [ip_address] [tcp_port]
+    \end{verbatim}
+    Here is an example:
+    \begin{verbatim}
+    ./scribbling_server UserConfig.txt 0.0.0.0 5000
+    \end{verbatim}
+    where
+    \begin{itemize}
+    	\item \textbf{UserConfig.txt} is the OSDK configuration file and must be placed into the same directory of the binary. It contains four parameters: \textit{app\_id}, \textit{app\_key}, \textit{device} (the serial device node) and \textit{baudrate}
+    	\item \textbf{0.0.0.0} represents the current local IP address of the onboard computer on which the server is going to run
+    	\item \textbf{5000} is the TCP port used to communicate with the server.
+    \end{itemize}
     
 	\section{Dummy Server}
 	The building procedure for the Dummy Server requires the same sources used with the Scribbling Server, since its binary is obtained by performing the conditional compilation on the \textbf{scribbling\_server.cpp} file.\\
@@ -3200,8 +3212,13 @@
     clean:
     	$(RM) $(TARGET)
 	\end{lstlisting}
+	The Dummy Server can be executed with the same command used for the Scribbling Server, but in this specific case no configuration file is required.\\
+	To be more precise, the execution command requires a configuration file name, but you can put a fake string, for example:
+	\begin{verbatim}
+	./scribbling_server foo.txt 0.0.0.0 5000
+	\end{verbatim}
 	
-	
+		
 	% Bibliografia
 	\cleardoublepage
 	\addcontentsline{toc}{chapter}{Bibliography}
