@@ -209,8 +209,8 @@
 			\caption{DJI Manifold}
 			\label{figure:manifold}
 	\end{figure}
-    The onboard computer is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04.\\
-    Here below there is a summary of the hardware specifications:
+    The onboard computer is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04. The OSDK allows the onboard computer to exchange data with the drone through a serial link.\\
+    Here below there is a summary of the hardware specifications \autocite{manifoldMan}:
     \begin{itemize}
     	\item \textbf{Processors}: ARM Cortex-A15\footnote{32-bit quad-core processor with CPU clock rate up to 2.5 GHz}, low-power NVIDIA Kepler-based GeForce graphics processor, image-signal processor, ultra low-power audio processor 
     	\item \textbf{RAM}: 2GB of DDR3L\footnote{The 'L' refers to the low-voltage standard of 1.35 V} memory
@@ -221,13 +221,15 @@
     	\item \textbf{Input voltage}: 14V $\sim$ 26V
     	\item \textbf{Power consumption}: 5W $\sim$ 15W.
     \end{itemize}
+    The DJI Manifold doesn't provide wireless connectivity out of the box, so it has been necessary to buy a Wi-Fi module separately. 
+    The module has been mounted by inserting it into the mini-PCIe slot. The two antennas connected to the module have been passed through the holes situated on one side of the computer case.
     \begin{figure}[h]
     	\centering
     	\includegraphics[scale=0.2]{./figures/intel_7260HMW.jpg}
     	\caption{Intel 7260 HMW mini-PCIe Wi-Fi module}
-    	\label{figure:manifold}
+    	\label{figure:intel_7260_hmw}
     \end{figure}
-     Wifi.
+
     \section{Simulator}
 	
 	\newpage
@@ -3168,7 +3170,7 @@
     \end{verbatim}
     where
     \begin{itemize}
-    	\item \textbf{UserConfig.txt} is the OSDK configuration file and must be placed into the same directory of the binary. It contains four parameters: \textit{app\_id}, \textit{app\_key}, \textit{device} (the serial device node) and \textit{baudrate}\footnote{1 Bd = $\frac{1 symbol}{1 s}$}
+    	\item \textbf{UserConfig.txt} is the OSDK configuration file and must be placed into the same directory of the binary. It contains four parameters: \textit{app\_id}, \textit{app\_key}, \textit{device} (the serial device node) and \textit{baudrate}\footnote{1 Baud = $\frac{1 symbol}{1 s}$}
     	\item \textbf{0.0.0.0} represents the current local IP address of the onboard computer on which the server is going to run
     	\item \textbf{5000} is the TCP port used to communicate with the server.
     \end{itemize}
