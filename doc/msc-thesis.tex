@@ -343,6 +343,7 @@
 	\subsection{External libraries}
 	Apart from the OSDK, I used two other libraries.
 	\subsubsection{TCP socket library}
+	Socketlib\footnote{http://web.diegm.uniud.it/pierluca/public\_html/teaching/reti\_di\_calcolatori/strumenti/socketlib\_v2.zip} is an open source library, written by Professor Pier Luca Montessoro, which aims to provide some C functions to simplify the use of Unix sockets. The library allows to write simple client/server applications with a minimal code footprint.
 	\subsubsection{JSON parser}
 	\subsection{Initialization}
 	\subsection{Connection handshake}
@@ -3167,7 +3168,7 @@
     \end{verbatim}
     where
     \begin{itemize}
-    	\item \textbf{UserConfig.txt} is the OSDK configuration file and must be placed into the same directory of the binary. It contains four parameters: \textit{app\_id}, \textit{app\_key}, \textit{device} (the serial device node) and \textit{baudrate}
+    	\item \textbf{UserConfig.txt} is the OSDK configuration file and must be placed into the same directory of the binary. It contains four parameters: \textit{app\_id}, \textit{app\_key}, \textit{device} (the serial device node) and \textit{baudrate}\footnote{1 Bd = $\frac{1 symbol}{1 s}$}
     	\item \textbf{0.0.0.0} represents the current local IP address of the onboard computer on which the server is going to run
     	\item \textbf{5000} is the TCP port used to communicate with the server.
     \end{itemize}
