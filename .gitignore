@@ -12,6 +12,7 @@ doc/msc-thesis.bbl
 doc/msc-thesis.bcf
 doc/msc-thesis.blg
 doc/msc-thesis.run.xml
+doc/pdfa.xmpi
 
 src/scribbling_client/.qmake.stash
 src/scribbling_client/Makefile
