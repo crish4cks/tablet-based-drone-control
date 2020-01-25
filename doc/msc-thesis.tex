@@ -128,7 +128,7 @@
 	\chapter*{\centering Abstract}
 	This thesis describes in detail the development of a software application for a tablet-based drone control. The main purpose is the aerial writing, namely the possibility for the user to drive a drone in order to reproduce on a plain surface the gestures done by the user himself.\\
 	The whole application consists essentially of two different pieces of software, a client-side part and a server-side part.\\
-	The client is a simple and intuitive GUI\footnote{Graphical User Interface}, equipped with a drawing area, from which the user can easily control the drone. \\ 
+	The client is a simple and intuitive GUI \footnote{Graphical User Interface}, equipped with a drawing area, from which the user can easily control the drone. \\ 
 	The server is a background process running on the drone onboard computer. It exchanges data with the client and sends the appropriate commands to drive the drone.\\
 	Although the goal of this project is mainly the aerial writing, I can state that the code can be easily extended to support other applications.\\
 	For example, think about a drone equipped with a robotic arm used for bringing an object from one point to another. The drone has to be moved close to the object, it has to recognize the object and catch it using the arm.\\
@@ -141,14 +141,14 @@
 	I believe that everyone, at least once in a lifetime, has dreamt to fly. The Greek mythology testifies to us the legend of Icarus, who tried in vain to escape from Crete by wearing a pair of wings that his father built from feathers and wax.\\
 	In the past, human beings have continually tried to pursue this goal. We've all read about the historical feat accomplished by the Wright brothers in 1900.\\
 	After the first flight, the bar was raised again, and the next step was to invent an unmanned aircraft.\\
-	UAV\footnote{Unmanned Aerial Vehicle, commonly known as drone} technology, like several other invenctions, started its evolution in the military field. Drones were mainly used on missions whose target was located in places difficult to reach and, more in general, to avoid situations that could be dangerous for humans.\\
+	UAV \footnote{Unmanned Aerial Vehicle, commonly known as drone} technology, like several other invenctions, started its evolution in the military field. Drones were mainly used on missions whose target was located in places difficult to reach and, more in general, to avoid situations that could be dangerous for humans.\\
 	In the last decade we have observed a proliferation of drones also in civil applications, such as real-time monitoring, precision agriculture, delivery of goods and so on, and so forth.\\
 	Several people claim that one of the possible evolutions of the drone technology is the one that will bring to a revolution of the vehicles traffic, introducing unpiloted aircrafts able to carry people.\\
     Generally speaking, a modern drone is composed by different parts:
     \begin{itemize}
     	\item a frame: the skeleton, the bearing structure of the aircraft
     	\item a flight controller: the brain of the drone, it usually runs a firmware which controls the various functionalities of the vehicle and, in some cases, it can be used in pair with an onboard computer
-    	\item an ESC\footnote{Electronic Speed Controller}: an electronic circuit responsible to monitor and regulate the speed of the drone during the flight phase
+    	\item an ESC \footnote{Electronic Speed Controller}: an electronic circuit responsible to monitor and regulate the speed of the drone during the flight phase
     	\item a certain number of motors and propellers (usually four)
     	\item a transceiver used for receiving commands from a remote controller and sending back some data to the user
     	\item various sensors, such as a GPS module, a gyroscope or a camera
@@ -157,12 +157,12 @@
 	On the first part of this thesis I will briefly talk about the current drone applications and the possible future developments (ch. 1).\\
 	Subsequently, I will dedicate a chapter to show some details on the hardware development platform used during the thesis work (ch. 2).\\
 	The third chapter will cover the software architecture of the project with an high level of abstraction.\\
-	The fourth chapter will describe the subset of the DJI\footnote{https://www.dji.com} Onboard SDK APIs used in this project.\\
+	The fourth chapter will describe the subset of the DJI \footnote{https://www.dji.com} Onboard SDK APIs used in this project.\\
 	The fifth and sixth chapters will try to go in more detail, analyzing the functionalities and the internal structure of client and server, as well as the most relevant portions of their source code.\\
 	Eventually, the seventh chapter will be dedicated to discuss the experimental results obtained from simulations and flight tests.\\ \\
 	All the material concerning the thesis work can be found on the following git repository: 
 	\begin{verbatim}
-	https://bitbucket.org/crish4cks/tablet-based-drone-control/src/master/
+	https://bitbucket.org/crish4cks/tablet-based-drone-control/
 	\end{verbatim}
 	
 	\chapter{What are drones used for?} \label{chapter:drone_use_chapter}
@@ -183,7 +183,7 @@
     	\item [real-time monitoring:] another important application field is the real-time monitoring which comprises infrastructure inspection applications like construction project sites monitoring, but even surveillance applications
     	\item [remote sensing:] drones can be used to collect data from ground sensors and send them to a ground base station; groups of drones equipped with sensors can also be used as aerial sensor networks for monitoring purposes
     	\item [wireless coverage:] when emergency situations occur, drones can be used to temporary provide wireless coverage acting as aerial wireless base stations; they can also be used to support a ground base station in overloading condition, in order to guarantee better coverage and higher data rates for users
-    	\item [entertainment:] finally, a further application field is the one concerning the entertainment; for example, drones can be used to perform acrobatic flights or to fly on first person view racings.
+    	\item [entertainment:] finally, a further application field is the one concerning the entertainment; for example, drones can be used to perform light shows, acrobatic flights or to fly on first person view racings.
     \end{description}
 
     \section{Future challenges} 
@@ -192,7 +192,7 @@
     In this context, several alternatives are being studied. Two of these are wireless charging and solar energy power supply.\\
     Another aspect to consider is related to collision avoidance, either with static obstacles or with moving objects.
     Even in this case there are several techniques which aim to solve the problem. The most effective one seems to be the vision-based solution, which uses images provided in real time by small cameras mounted on the drone, in combination with computer vision algorithms. This kind of approach seems to work fine even indoors.\\
-    A third relevant point is the one related to the so-called FANETs\footnote{Flying Ad-Hoc Networks}, namely, networks whose nodes are drones. As you can imagine, these networks are characterized by a rapid variation of the communication links quality, since the nodes are in constant movement at relatively high speeds. Therefore, it is necessary to implement new protocols to fix these issues.\\
+    A third relevant point is the one related to the so-called FANETs \footnote{Flying Ad-Hoc Networks}, namely, networks whose nodes are drones. As you can imagine, these networks are characterized by a rapid variation of the communication links quality, since the nodes are in constant movement at relatively high speeds. Therefore, it is necessary to implement new protocols to fix these issues.\\
     The last crucial point is the security of these networks. There is the need to develop a set of strategies to prevent issues deriving from cyber attacks.
  	
 	
@@ -215,8 +215,8 @@
     The onboard computer is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04. The OSDK allows the onboard computer to exchange data with the drone through a serial link.\\
     Here below there is a summary of the hardware specifications \autocite{manifoldMan}:
     \begin{itemize}
-    	\item \textbf{Processors}: ARM Cortex-A15\footnote{32-bit quad-core processor with CPU clock rate up to 2.5 GHz}, low-power NVIDIA Kepler-based GeForce graphics processor, image-signal processor, ultra low-power audio processor 
-    	\item \textbf{RAM}: 2GB of DDR3L\footnote{The 'L' refers to the low-voltage standard of 1.35 V} memory
+    	\item \textbf{Processors}: ARM Cortex-A15 \footnote{32-bit quad-core processor with CPU clock rate up to 2.5 GHz}, low-power NVIDIA Kepler-based GeForce graphics processor, image-signal processor, ultra low-power audio processor 
+    	\item \textbf{RAM}: 2GB of DDR3L \footnote{The 'L' refers to the low-voltage standard of 1.35 V} memory
     	\item \textbf{Storage}: 16GB eMMC 4.51
     	\item \textbf{Network}: 10/100/1000 BASE-T Ethernet controller
     	\item \textbf{Audio}: combo audio jack (mic/headphone)
@@ -353,7 +353,7 @@
 	\subsection{External libraries}
 	Apart from the OSDK, I used two other libraries.
 	\subsubsection{TCP socket library}
-	Socketlib \autocite{socketlib} is an open source library, written by Professor Pier Luca Montessoro\footnote{http://www.montessoro.it/}, which aims to provide some C functions to simplify the use of Unix sockets. The library allows to write simple client/server applications with a minimal code footprint.
+	Socketlib \autocite{socketlib} is an open source library, written by Professor Pier Luca Montessoro \footnote{http://www.montessoro.it/}, which aims to provide some C functions to simplify the use of Unix sockets. The library allows to write simple client/server applications with a minimal code footprint.
 	\subsubsection{JSON parser}
 	\subsection{Initialization}
 	\subsection{Connection handshake}
@@ -2975,12 +2975,12 @@
 	\chapter{How to create a wireless access point with NetworkManager}
 	The configuration of a Wi-Fi access point on GNU/linux Ubuntu 14.04 requires the following steps \autocite{wifiAP}:
 	\begin{itemize}
-		\item Open the Dash\footnote{The start menu on the Unity desktop environment}, search for the \textit{Network} item and open it
+		\item Open the Dash \footnote{The start menu on the Unity desktop environment}, search for the \textit{Network} item and open it
 		\item Select the \textit{Wireless} voice and press on \textbf{Use as Hotspot}
 		\item At this point NetworkManger will start an AdHoc hotspot, stop it
 		\item Open the \textit{Network Connections} window by clicking on \textbf{Edit Connections} from the Network Indicator menu located at the top right of the screen
 		\item Select the \textit{Hotspot} voice in the \textit{Wi-Fi} section and click on \textbf{Edit}
-		\item Here it's possible to change the SSID\footnote{Service set ID}, if necessary
+		\item Here it's possible to change the SSID \footnote{Service set ID}, if necessary
 		\item If we need to add some security to the network, we can open the \textit{Edit Connections} window again and set a WPA2 password in the \textit{Wi-Fi Security} section, otherwise we can leave the \textit{Security} parameter set to \textbf{none}.
 		\item Turn on the \textit{Automatically connect to this network when it is available} voice in the \textit{General} section and save the settings
 		\item Open a terminal and launch the following command:
@@ -3094,7 +3094,7 @@
     \end{verbatim}
     
     \section{Scribbling Server}
-    The Scribbling Server source code can be compiled using CMake\footnote{https://cmake.org/}. The approach chosen for this section consists of integrating the server source code into the OSDK. Let's assume we have just downloaded and unpacked a copy of the source code of the OSDK.\\
+    The Scribbling Server source code can be compiled using CMake \footnote{https://cmake.org/}. The approach chosen for this section consists of integrating the server source code into the OSDK. Let's assume we have just downloaded and unpacked a copy of the source code of the OSDK.\\
     First of all, we open a terminal window and create a directory for the project:
     \begin{verbatim}
     mkdir ~/Onboard-SDK-3.9.0/sample/platform/linux/scribbling_server
@@ -3178,7 +3178,7 @@
     \end{verbatim}
     where
     \begin{itemize}
-    	\item \textbf{UserConfig.txt} is the OSDK configuration file and must be placed into the same directory of the binary. It contains four parameters: \textit{app\_id}, \textit{app\_key}, \textit{device} (the serial device node) and \textit{baudrate}\footnote{1 Baud = $\frac{1 symbol}{1 s}$}
+    	\item \textbf{UserConfig.txt} is the OSDK configuration file and must be placed into the same directory of the binary. It contains four parameters: \textit{app\_id}, \textit{app\_key}, \textit{device} (the serial device node) and \textit{baudrate} \footnote{1 Baud = $\frac{1 symbol}{1 s}$}
     	\item \textbf{0.0.0.0} represents the current local IP address of the onboard computer on which the server is going to run
     	\item \textbf{5000} is the TCP port used to communicate with the server.
     \end{itemize}
@@ -3186,7 +3186,7 @@
 	\section{Dummy Server}
 	The building procedure for the Dummy Server requires the same sources used with the Scribbling Server, since its binary is obtained by performing the conditional compilation on the \textbf{scribbling\_server.cpp} file.\\
 	The only difference from the previous section is that now we are going to use a simple Makefile to compile the sources. This means that all the operations can be done inside our project directory, without touching anything else.\\
-	The Makefile showed here below\footnote{Don't forget the tabulation characters required by the Makefile syntax!}, allows to choose between three types of compilation:
+	The Makefile showed here below \footnote{Don't forget the tabulation characters required by the Makefile syntax!}, allows to choose between three types of compilation:
 	\begin{itemize}
 		\item standard compilation, using the \emph{'make'} command
 		\item manual take off simulation, using the \emph{'make mtakeoff'} command
