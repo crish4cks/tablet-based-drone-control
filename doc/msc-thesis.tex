@@ -198,13 +198,16 @@
  	
 	
 	\chapter{Hardware development platform} \label{chapter:hw_platform_chapter}
+	The hardware components used to develop the project of this thesis are those shown in figure \ref{figure:hw_dev_platform}, namely a drone equipped with an onboard computer, a remote controller and two laptops.\\
+	The simplest way to perform a flight simulation is to use only the laptop assigned for simulations, together with the drone and the remote controller. In this way it is possible to observe, on the screen, the movements performed by the drone when this one is piloted manually.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.4]{./figures/hw_dev_platform.png}
 		\caption{Hardware development platform}
 		\label{figure:hw_dev_platform}
 	\end{figure}
-	
+    However, the goal is to use the drone to reproduce, in real time, well-defined trajectories which are drawn on a graphical interface.\\
+	Descrivere procedura per rendere utilizzabile la piattaforma.
 	
 	\section{Drone}
 	\begin{figure}[h]
@@ -227,7 +230,7 @@
 			\caption{DJI Manifold}
 			\label{figure:manifold}
 	\end{figure}
-    The onboard computer is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04. The OSDK allows the onboard computer to exchange data with the drone through a serial link.\\
+    The onboard computer is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04. The OSDK allows the onboard computer to exchange data with the drone through a serial interface.\\
     Here below there is a summary of the hardware specifications \autocite{manifoldMan}:
     \begin{itemize}
     	\item \textbf{Processors}: ARM Cortex-A15 \footnote{32-bit quad-core processor with CPU clock rate up to 2.5 GHz}, low-power NVIDIA Kepler-based GeForce graphics processor, image-signal processor, ultra low-power audio processor 
