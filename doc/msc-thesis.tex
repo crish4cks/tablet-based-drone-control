@@ -17,6 +17,7 @@
 \newcommand{\head}[1]{%
 	\textcolor{white}{\textbf{#1}}}
 \renewcommand{\arraystretch}{1.5}
+\definecolor{capri}{rgb}{0.0, 0.75, 1.0}
 
 % Diagrammi
 \usepackage{tikz}
@@ -197,6 +198,14 @@
  	
 	
 	\chapter{Hardware development platform} \label{chapter:hw_platform_chapter}
+	\begin{figure}[h]
+		\centering
+		\includegraphics[scale=0.4]{./figures/hw_dev_platform.png}
+		\caption{Hardware development platform}
+		\label{figure:hw_dev_platform}
+	\end{figure}
+	
+	
 	\section{Drone}
 	\begin{figure}[h]
 		\centering
@@ -205,9 +214,15 @@
 		\label{figure:dji_m100}
 	\end{figure}
 	\section{Remote controller}
-	\section{Onboard computer}
-	 \begin{figure}[h]
+	\begin{figure}[h]
 		\centering
+		\includegraphics[scale=0.2]{./figures/remote_controller.png}
+		\caption{Remote controller}
+		\label{figure:remote_controller}
+	\end{figure}
+	\section{Onboard computer}
+	\begin{figure}[h]
+        \centering
 			\includegraphics[scale=0.33]{./figures/manifold.jpg}
 			\caption{DJI Manifold}
 			\label{figure:manifold}
@@ -340,7 +355,7 @@
 		\centering
 		\sffamily
 		\begin{tabular}{cc}
-			\rowcolor{cyan}
+			\rowcolor{capri}
 			\head{State} & \head{Short description} \\
 			INIT & Initial state, drone on ground \\
 			BUSY & Drone performing a task \\
