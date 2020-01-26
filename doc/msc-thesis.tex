@@ -207,9 +207,12 @@
 		\label{figure:hw_dev_platform}
 	\end{figure}\\
     However, the main goal is to use the drone to reproduce, in real time, well-defined trajectories which are drawn on a graphical interface. This kind of approach requires to introduce another laptop equipped with touch screen, allowing the user to draw the desired trajectory and send the respective data to the drone. On the other side we need the onboard computer to run a software whose job is to receive the data from the client and send the right instructions to the drone. Client and onboard computer communicate via an Ad-Hoc wireless network, as shown in figure \ref{figure:hw_dev_platform}. The steps required to create an Ad-Hoc wireless network are described in detail in Appendix \ref{appendix:ad_hoc_network}.\\
-    Up to now we have explored two possible simulation approaches: manual piloting and through graphical interface. There is also a third possibility which consists of switching from manual to graphical interface mode and vice versa.\\
+    Up to now we have explored two possible simulation approaches: manual piloting and through graphical interface. There is also a third possibility which consists of switching from manual to graphical interface mode and vice versa during a flight simulation. This can be convenient, for example, when there is the need to perform an initial set of manual actions on the drone, such as a take off and an initial positioning, followed by a mode change to use the graphical interface. \\
     The next sections will briefly describe the most important components of the hardware development platform, namely the drone, the onboard computer, the remote controller and the flight simulator.
 	\section{Drone}
+	The DJI Matrice 100 (figure \ref{figure:dji_m100}), also known as M100, is essentially a quadcopter thought for developers. The drone has a good level of customization and is suitable for a wide range of applications.\\
+	Gimbal and camera, not shown in figure.
+	
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.5]{./figures/dji_m100.jpg}
@@ -217,7 +220,7 @@
 		\label{figure:dji_m100}
 	\end{figure}
 	\section{Onboard computer}
-	The onboard computer is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04. The OSDK APIs \footnote{DJI Onboard SDK, it will be deepened later} allow the onboard computer to exchange data with the drone through a serial interface.
+	The onboard computer is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04. The OSDK APIs \footnote{DJI Onboard SDK, it will be discussed later} allow the onboard computer to exchange data with the drone through a serial interface.
 	\begin{figure}[h]
         \centering
 			\includegraphics[scale=0.34]{./figures/manifold.jpg}
@@ -252,6 +255,18 @@
     \end{figure}
     \section{Simulator}
 	Bla bla bla.
+	\begin{figure}[h]
+		\centering
+		\includegraphics[scale=0.55]{./figures/dji-assistant-2_01.PNG}
+		\caption{DJI Assistant 2 basic settings: GPS module installation position}
+		\label{figure:dji_assistant_2_1}
+	\end{figure}
+    \begin{figure}[h]
+    	\centering
+    	\includegraphics[scale=0.55]{./figures/dji-assistant-2_02.PNG}
+    	\caption{DJI Assistant 2 basic settings: ESC settings}
+    	\label{figure:dji_assistant_2_2}
+    \end{figure}
 	\chapter{Software architecture}
 	This chapter covers the software development at the highest level of abstraction.
 	Write an introduction to explain more in detail the meaning of aerial writing.
@@ -3049,7 +3064,7 @@
 	@reboot bash /home/<your_user>/<path_to_script>/network_settings 
 	<connection_name> <wifi_interface>
 	\end{verbatim}
-	This kind of solution has been successfully tested on GNU/Linux Slackware 14.2 x86\_64 with NetworkManager version 1.8.4.
+	This kind of solution has been successfully tested on GNU/Linux Slackware 14.2 x86\_64 with NetworkManager version 1.8.4. The script may come in handy in case DJI decides to release a more recent image of the operating system running on the Manifold. 
 	\chapter{How to install the Qt 5 library on GNU/Linux Ubuntu}
 	The Qt 5 library can be installed with the following steps:\\
 	\begin{itemize}
@@ -3241,7 +3256,7 @@
     	$(RM) $(TARGET)
 	\end{lstlisting}
 	The Dummy Server can be executed with the same command used for the Scribbling Server, but in this specific case no configuration file is required.\\
-	To be more precise, the execution command requires a configuration file name, but you can put a fake string, for example:
+	To be more precise, the execution command requires a configuration file name as input argument, but you can put a fake string, for example:
 	\begin{verbatim}
 	./scribbling_server foo.txt 0.0.0.0 5000
 	\end{verbatim}
