@@ -144,7 +144,7 @@
 	After the first flight, the bar was raised again, and the next step was to invent an unmanned aircraft.\\
 	UAV \footnote{Unmanned Aerial Vehicle, commonly known as drone} technology, like several other invenctions, started its evolution in the military field. Drones were mainly used on missions whose target was located in places difficult to reach and, more in general, to avoid situations that could be dangerous for humans.\\
 	In the last decade we have observed a proliferation of drones also in civil applications, such as real-time monitoring, precision agriculture, delivery of goods and so on, and so forth.\\
-	Several people claim that one of the possible evolutions of the drone technology is the one that will bring to a revolution of the vehicles traffic, introducing unpiloted aircrafts able to carry people.\\
+	Several people claim that one of the possible evolutions of the drone technology is the one that will bring to a revolution of the vehicles traffic, introducing unpiloted aircrafts able to carry people.\\ \\
     Generally speaking, a modern drone is composed by different parts:
     \begin{itemize}
     	\item a frame: the skeleton, the bearing structure of the aircraft
@@ -193,22 +193,22 @@
     In this context, several alternatives are being studied. Two of these are wireless charging and solar energy power supply.\\
     Another aspect to consider is related to collision avoidance, either with static obstacles or with moving objects.
     Even in this case there are several techniques which aim to solve the problem. The most effective one seems to be the vision-based solution, which uses images provided in real time by small cameras mounted on the drone, in combination with computer vision algorithms. This kind of approach seems to work fine even indoors.\\
-    A third relevant point is the one related to the so-called FANETs \footnote{Flying Ad-Hoc Networks}, namely, networks whose nodes are drones. As you can imagine, these networks are characterized by a rapid variation of the communication links quality, since the nodes are in constant movement at relatively high speeds. Therefore, it is necessary to implement new protocols to fix these issues.\\
+    A third relevant point is the one related to the so-called FANETs \footnote{Flying Ad-Hoc Networks}, namely networks whose nodes are drones. As you can imagine, these networks are characterized by a rapid variation of the communication links quality, since the nodes are in constant movement at relatively high speeds. Therefore, it is necessary to implement new protocols to fix these issues.\\
     The last crucial point is the security of these networks. There is the need to develop a set of strategies to prevent issues deriving from cyber attacks.
  	
 	
 	\chapter{Hardware development platform} \label{chapter:hw_platform_chapter}
 	The hardware components used to develop the project of this thesis are those shown in figure \ref{figure:hw_dev_platform}, namely a drone equipped with an onboard computer, a remote controller and two laptops.\\
-	The simplest way to perform a flight simulation is to use only the laptop assigned for simulations, together with the drone and the remote controller. In this way it is possible to observe, on the screen, the movements performed by the drone when this one is piloted manually.
+	The simplest way to perform a flight simulation is to use only the laptop assigned for simulations, together with the drone and the remote controller. In this way it is possible to observe on the screen the movements performed by the drone when this one is piloted manually.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.4]{./figures/hw_dev_platform.png}
 		\caption{Hardware development platform}
 		\label{figure:hw_dev_platform}
-	\end{figure}
-    However, the goal is to use the drone to reproduce, in real time, well-defined trajectories which are drawn on a graphical interface.\\
-	Descrivere procedura per rendere utilizzabile la piattaforma.
-	
+	\end{figure}\\
+    However, the main goal is to use the drone to reproduce, in real time, well-defined trajectories which are drawn on a graphical interface. This kind of approach requires to introduce another laptop equipped with touch screen, allowing the user to draw the desired trajectory and send the respective data to the drone. On the other side we need the onboard computer to run a software whose job is to receive the data from the client and send the right instructions to the drone. Client and onboard computer communicate via an Ad-Hoc wireless network, as shown in figure \ref{figure:hw_dev_platform}. The steps required to create an Ad-Hoc wireless network are described in detail in Appendix \ref{appendix:ad_hoc_network}.\\
+    Up to now we have explored two possible simulation approaches: manual piloting and through graphical interface. There is also a third possibility which consists of switching from manual to graphical interface mode and vice versa.\\
+    The next sections will briefly describe the most important components of the hardware development platform, namely the drone, the onboard computer, the remote controller and the flight simulator.
 	\section{Drone}
 	\begin{figure}[h]
 		\centering
@@ -216,21 +216,14 @@
 		\caption{DJI Matrice 100}
 		\label{figure:dji_m100}
 	\end{figure}
-	\section{Remote controller}
-	\begin{figure}[h]
-		\centering
-		\includegraphics[scale=0.2]{./figures/remote_controller.png}
-		\caption{Remote controller}
-		\label{figure:remote_controller}
-	\end{figure}
 	\section{Onboard computer}
+	The onboard computer is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04. The OSDK APIs \footnote{DJI Onboard SDK, it will be deepened later} allow the onboard computer to exchange data with the drone through a serial interface.
 	\begin{figure}[h]
         \centering
-			\includegraphics[scale=0.33]{./figures/manifold.jpg}
+			\includegraphics[scale=0.34]{./figures/manifold.jpg}
 			\caption{DJI Manifold}
 			\label{figure:manifold}
-	\end{figure}
-    The onboard computer is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04. The OSDK allows the onboard computer to exchange data with the drone through a serial interface.\\
+	\end{figure}\\
     Here below there is a summary of the hardware specifications \autocite{manifoldMan}:
     \begin{itemize}
     	\item \textbf{Processors}: ARM Cortex-A15 \footnote{32-bit quad-core processor with CPU clock rate up to 2.5 GHz}, low-power NVIDIA Kepler-based GeForce graphics processor, image-signal processor, ultra low-power audio processor 
@@ -243,17 +236,22 @@
     	\item \textbf{Power consumption}: 5W $\sim$ 15W.
     \end{itemize}
     The DJI Manifold doesn't provide wireless connectivity out of the box, so it has been necessary to buy a Wi-Fi module separately. 
-    The module has been mounted by inserting it into the mini-PCIe slot. The two antennas connected to the module have been passed through the holes situated on one side of the computer case.
+    The module, shown in figure \ref{figure:intel_7260_hmw}, has been mounted by inserting it into the mini-PCIe slot. The two antennas connected to the module have been passed through the holes situated on one side of the computer case.
     \begin{figure}[h]
     	\centering
     	\includegraphics[scale=0.2]{./figures/intel_7260HMW.jpg}
     	\caption{Intel 7260 HMW mini-PCIe Wi-Fi module}
     	\label{figure:intel_7260_hmw}
     \end{figure}
-
+    \section{Remote controller}
+    \begin{figure}[h]
+    	\centering
+    	\includegraphics[scale=0.2]{./figures/remote_controller.png}
+    	\caption{Remote controller}
+    	\label{figure:remote_controller}
+    \end{figure}
     \section{Simulator}
-	
-	\newpage
+	Bla bla bla.
 	\chapter{Software architecture}
 	This chapter covers the software development at the highest level of abstraction.
 	Write an introduction to explain more in detail the meaning of aerial writing.
@@ -402,6 +400,7 @@
 	\chapter*{\centering Acknowledgments}
 	
 	\appendix
+	
 	\chapter{Scribbling Client source code listings}
 	\begin{lstlisting}[language=C++, caption=aircraft\_settings.h]
  /*
@@ -2990,7 +2989,7 @@
 	}
 	\end{lstlisting}
 	
-	\chapter{How to create a wireless access point with NetworkManager}
+	\chapter{How to create a wireless access point with NetworkManager} \label{appendix:ad_hoc_network}
 	The configuration of a Wi-Fi access point on GNU/linux Ubuntu 14.04 requires the following steps \autocite{wifiAP}:
 	\begin{itemize}
 		\item Open the Dash \footnote{The start menu on the Unity desktop environment}, search for the \textit{Network} item and open it
@@ -3246,7 +3245,6 @@
 	\begin{verbatim}
 	./scribbling_server foo.txt 0.0.0.0 5000
 	\end{verbatim}
-	
 		
 	% Bibliografia
 	\cleardoublepage
