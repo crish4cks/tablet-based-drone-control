@@ -209,6 +209,7 @@
     However, the main goal is to use the drone to reproduce, in real time, well-defined trajectories which are drawn on a graphical interface. This kind of approach requires to introduce another laptop equipped with touch screen, allowing the user to draw the desired trajectory and send the respective data to the drone. On the other side we need the onboard computer to run a software whose job is to receive the data from the client and send the right instructions to the drone. Client and onboard computer communicate via an Ad-Hoc wireless network, as shown in figure \ref{figure:hw_dev_platform}. The steps required to create an Ad-Hoc wireless network are described in detail in Appendix \ref{appendix:ad_hoc_network}.\\
     Up to now we have explored two possible simulation approaches: manual piloting and through graphical interface. There is also a third possibility which consists of switching from manual to graphical interface mode and vice versa during a flight simulation. This can be convenient, for example, when there is the need to perform an initial set of manual actions on the drone, such as a take off and an initial positioning, followed by a mode change to use the graphical interface. \\
     The next sections will briefly describe the most important components of the hardware development platform, namely the drone, the onboard computer, the remote controller and the flight simulator.
+    
 	\section{Drone}
 	The DJI Matrice 100 (figure \ref{figure:dji_m100}), also known as M100, is essentially a quadcopter thought for developers which has a good level of customization and is suitable for a wide range of applications. The drone comes with a propulsion system, a flight controller, a battery, a GPS module and a remote controller.\\
 	The onboard computer has been placed on the top of the drone (figure \ref{figure:dji_m100}), while a gimbal and a camera have been attached on the bottom (not shown in figure).
@@ -223,7 +224,7 @@
     Performances can be improved using batteries with a greater charge capacity \footnote{for example the TB48D has a capacity of 5700 mAh}.
     
     \section{Onboard computer}
-	The onboard computer is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04. The OSDK APIs \footnote{DJI Onboard SDK, it will be discussed later} allow the onboard computer to exchange data with the drone through a serial interface.
+	The onboard computer (figure \ref{figure:manifold}) is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04. The OSDK APIs \footnote{DJI Onboard SDK, it will be discussed later} allow the onboard computer to exchange data with the drone through a serial interface.
 	\begin{figure}[h]
         \centering
 			\includegraphics[scale=0.34]{./figures/manifold.jpg}
@@ -242,20 +243,24 @@
     	\item \textbf{Power consumption}: 5W $\sim$ 15W.
     \end{itemize}
     The DJI Manifold doesn't provide wireless connectivity out of the box, so it has been necessary to buy a Wi-Fi module separately. 
-    The module, shown in figure \ref{figure:intel_7260_hmw}, has been mounted by inserting it into the mini-PCIe slot. The two antennas connected to the module have been passed through the holes situated on one side of the computer case.
+    The module, shown in figure \ref{figure:intel_7260_hmw}, has been mounted by inserting it into the mini-PCIe slot. Two antennas connected to the module have been passed through the holes situated on one side of the computer case.
     \begin{figure}[h]
     	\centering
     	\includegraphics[scale=0.2]{./figures/intel_7260HMW.jpg}
     	\caption{Intel 7260 HMW mini-PCIe Wi-Fi module}
     	\label{figure:intel_7260_hmw}
     \end{figure}
+
     \section{Remote controller}
+    The remote controller allows to control the drone manually and integrates also a video downlink. In fact it can be connected to a tablet.\\
+    Flight modes, ci interessa solo lo switch su F. Sticks in basso a dx e a sx per armare i motori. Stick sx per muovere su e giu. Stick a dx per muovere nelle varie direzioni.
     \begin{figure}[h]
     	\centering
     	\includegraphics[scale=0.2]{./figures/remote_controller.png}
     	\caption{Remote controller}
     	\label{figure:remote_controller}
     \end{figure}
+
     \section{Simulator}
 	Bla bla bla.
 	\begin{figure}[h]
@@ -279,7 +284,7 @@
 		\centering
 		\includegraphics[scale=0.39]{./figures/SDK_architecture.png}
 		\caption{DJI SDK architecture}
-		\label{figure:manifold}
+		\label{figure:sdk_arch}
 	\end{figure}
 	
 	\section{The client/server protocol}
