@@ -210,16 +210,19 @@
     Up to now we have explored two possible simulation approaches: manual piloting and through graphical interface. There is also a third possibility which consists of switching from manual to graphical interface mode and vice versa during a flight simulation. This can be convenient, for example, when there is the need to perform an initial set of manual actions on the drone, such as a take off and an initial positioning, followed by a mode change to use the graphical interface. \\
     The next sections will briefly describe the most important components of the hardware development platform, namely the drone, the onboard computer, the remote controller and the flight simulator.
 	\section{Drone}
-	The DJI Matrice 100 (figure \ref{figure:dji_m100}), also known as M100, is essentially a quadcopter thought for developers. The drone has a good level of customization and is suitable for a wide range of applications.\\
-	Gimbal and camera, not shown in figure.
-	
+	The DJI Matrice 100 (figure \ref{figure:dji_m100}), also known as M100, is essentially a quadcopter thought for developers which has a good level of customization and is suitable for a wide range of applications. The drone comes with a propulsion system, a flight controller, a battery, a GPS module and a remote controller.\\
+	The onboard computer has been placed on the top of the drone (figure \ref{figure:dji_m100}), while a gimbal and a camera have been attached on the bottom (not shown in figure).
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.5]{./figures/dji_m100.jpg}
 		\caption{DJI Matrice 100}
 		\label{figure:dji_m100}
-	\end{figure}
-	\section{Onboard computer}
+	\end{figure}\\
+    According to technical specifications \autocite{m100Man}, the M100 can reach a maximum speed of 17 m/s in GPS mode, without any payload and in absence of wind. The maximum speeds of ascent and descent are set respectively to 5 m/s and 4 m/s.\\
+    The estimated hovering time with one standard battery \footnote{model TB47D with a capacity of 4500 mAh} varies from 22 minutes without any payload, to 13 minutes with a payload of 1 Kg. The hovering time with two standard batteries increases up to about 33 minutes without payload.\\
+    Performances can be improved using batteries with a greater charge capacity \footnote{for example the TB48D has a capacity of 5700 mAh}.
+    
+    \section{Onboard computer}
 	The onboard computer is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04. The OSDK APIs \footnote{DJI Onboard SDK, it will be discussed later} allow the onboard computer to exchange data with the drone through a serial interface.
 	\begin{figure}[h]
         \centering
