@@ -107,25 +107,26 @@
 \usepackage[pdfa]{hyperref}
 
 \begin{document}
+	\frontmatter
 	\include{titlepage}
-	
 	\cleardoublepage
-	\pagenumbering{roman}
+	
 	\maketitle
 
+    % Dedica
     \begin{flushright}
-    	\newpage
+        \newpage
     	\emph{Ai miei genitori}
     \end{flushright}
-
+    
     % Indice, lista tabelle e lista figure
 	\tableofcontents
 	\listoftables
 	\listoffigures
-	
+	\cleardoublepage
 	
 	\addcontentsline{toc}{chapter}{Abstract}
-	\pagenumbering{arabic}
+    \markboth{Abstract}{Abstract}
 	\chapter*{\centering Abstract}
 	This thesis describes in detail the development of a software application for a tablet-based drone control. The main purpose is the aerial writing, namely the possibility for the user to drive a drone in order to reproduce on a plain surface the gestures done by the user himself.\\
 	The whole application consists essentially of two different pieces of software, a client-side part and a server-side part.\\
@@ -135,7 +136,7 @@
 	For example, think about a drone equipped with a robotic arm used for bringing an object from one point to another. The drone has to be moved close to the object, it has to recognize the object and catch it using the arm.\\
 	Thus, the software layer of this project can constitute an enabling framework for several complex tasks performed by a drone with the help of some sensors, actuators and a feedback control.
 	
-	
+	\mainmatter
 	\addcontentsline{toc}{chapter}{Introduction}
 	\markboth{Introduction}{Introduction}
 	\chapter*{Introduction}
