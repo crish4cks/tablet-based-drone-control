@@ -263,7 +263,11 @@
     \end{figure}
 
     \section{Simulator}
-	DJI Assistant 2 is a graphical interface including several features, such as motors test, firmware update, SDK settings and flight data collection. Here below are shown some screenshots.
+	DJI Assistant 2 is a graphical interface including several features, such as motors test, firmware update, SDK settings and flight data collection. Here below are shown some screenshots.\\
+	The \textit{Enable API Control} checkbox (figure \ref{figure:dji_assistant_2_6}) must be enabled in order to allow the drone to communicate with the onboard computer. We can take advantage of this setting only when the flight mode switch of the remote controller is set to \emph{F-Mode}.\\
+	The PC Assistant also includes a 3D flight simulator. It can be launched through the \textit{Simulator} section by clicking on \textit{Open} and \textit{Start Simulating} buttons (see figures \ref{figure:dji_assistant_2_3} and \ref{figure:dji_assistant_2_4}).\\
+	Once the simulator window has been opened, we should be able to move the drone and, at the same time, to observe some useful physical quantities displayed on the light green rectangular box located at the bottom left of the window (figure \ref{figure:dji_assistant_2_5}).\\
+	A list of the required steps to run a simulation is shown in Appendix \ref{appendix:pre_simulation_steps}.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.55]{./figures/dji-assistant-2_01.PNG}
@@ -288,7 +292,6 @@
     	\caption{Flight data collection window}
     	\label{figure:dji_assistant_2_7}
     \end{figure}
-    The PC Assistant also includes a 3D flight simulator. It can be launched through the \textit{Simulator} section by clicking on \textit{Open} and \textit{Start Simulating} buttons.
     \begin{figure}[h]
     	\centering
     	\includegraphics[scale=0.55]{./figures/dji-assistant-2_03.PNG}
@@ -3300,6 +3303,21 @@
 	\begin{verbatim}
 	./scribbling_server foo.txt 0.0.0.0 5000
 	\end{verbatim}
+	
+	\chapter{Preliminary steps required to run a flight simulation}
+	\label{appendix:pre_simulation_steps}
+	In this section we assume that all the cable connections have been made correctly. The following list shows the steps needed to run a simulation:
+	\begin{itemize}
+		\item Insert the battery \footnote{Be sure to check the charge level before} into the compartment situated under the drone frame
+		\item Turn on the screen connected via HDMI to the Manifold
+		\item Turn on the aircraft, wait for the sound signal and then turn on also the Manifold
+		\item Turn on the remote controller and toggle the flight mode switch to \emph{F}
+		\item Once the operating system running on the Manifold is ready, set the correct date and time \footnote{This operation is needed to avoid time mismatch related errors when compiling some source files}
+		\item Connect the drone to the laptop assigned for simulations through a USB cable
+		\item Launch DJI Assistant 2 on the laptop and then launch the simulator from the appropriate section
+		\item Now, if you want to perform a simple manual simulation you only need to use the remote controller and see what happens on the simulation window
+		\item 
+	\end{itemize}
 		
 	% Bibliografia
 	\cleardoublepage
