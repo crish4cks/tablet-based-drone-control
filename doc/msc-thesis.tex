@@ -252,7 +252,7 @@
     \end{figure}
 
     \section{Remote controller}
-    The remote controller lets the user to control the drone manually and integrates also a video downlink. The presence of a USB port allows to connect the controller to an Android tablet in order to manage the gimbal and the camera and check the current status of the aircraft \footnote{we used the DJI GO App}.\\
+    The remote controller (figure \ref{figure:remote_controller}) lets the user to control the drone manually and integrates also a video downlink. The presence of a USB port allows to connect the controller to an Android tablet in order to manage the gimbal and the camera and check the current aircraft status \footnote{we used the DJI GO App}.\\
     The left control stick and the right one are used to make the drone move vertically and horizontally. The motors can be armed (or disarmed) by simultaneously positioning the left stick towards south-west and the right stick towards south-east.\\
     Finally, a flight mode switch, located on the top side, allows to choose between three flight modes. The one we are interested in is the so-called \emph{F-Mode} which allows us to control the aircraft through the SDK provided by DJI.
     \begin{figure}[h]
@@ -263,7 +263,7 @@
     \end{figure}
 
     \section{Simulator}
-	Bla bla bla.
+	DJI Assistant 2 is a graphical interface including several features, such as motors test, firmware update, SDK settings and flight data collection. Here below are shown some screenshots.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.55]{./figures/dji-assistant-2_01.PNG}
@@ -275,6 +275,37 @@
     	\includegraphics[scale=0.55]{./figures/dji-assistant-2_02.PNG}
     	\caption{DJI Assistant 2 basic settings: ESC settings}
     	\label{figure:dji_assistant_2_2}
+    \end{figure}
+     \begin{figure}[h]
+    	\centering
+    	\includegraphics[scale=0.55]{./figures/dji-assistant-2_06.PNG}
+    	\caption{DJI Onboard SDK settings}
+    	\label{figure:dji_assistant_2_6}
+    \end{figure}
+     \begin{figure}[h]
+    	\centering
+    	\includegraphics[scale=0.55]{./figures/dji-assistant-2_07.PNG}
+    	\caption{Flight data collection window}
+    	\label{figure:dji_assistant_2_7}
+    \end{figure}
+    The PC Assistant also includes a 3D flight simulator. It can be launched through the \textit{Simulator} section by clicking on \textit{Open} and \textit{Start Simulating} buttons.
+    \begin{figure}[h]
+    	\centering
+    	\includegraphics[scale=0.55]{./figures/dji-assistant-2_03.PNG}
+    	\caption{Launching the flight simulator (1)}
+    	\label{figure:dji_assistant_2_3}
+    \end{figure}
+    \begin{figure}[h]
+    	\centering
+    	\includegraphics[scale=0.55]{./figures/dji-assistant-2_04.PNG}
+    	\caption{Launching the flight simulator (2)}
+    	\label{figure:dji_assistant_2_4}
+    \end{figure}
+    \begin{figure}[h]
+    	\centering
+    	\includegraphics[scale=0.55]{./figures/dji-assistant-2_05.PNG}
+    	\caption{The simulation window}
+    	\label{figure:dji_assistant_2_5}
     \end{figure}
 	\chapter{Software architecture}
 	This chapter covers the software development at the highest level of abstraction.
