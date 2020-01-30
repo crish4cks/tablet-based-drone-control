@@ -125,6 +125,7 @@
 	\listoffigures
 	\cleardoublepage
 	
+	\phantomsection
 	\addcontentsline{toc}{chapter}{Abstract}
     \markboth{Abstract}{Abstract}
 	\chapter*{\centering Abstract}
@@ -137,6 +138,7 @@
 	Thus, the software layer of this project can constitute an enabling framework for several complex tasks performed by a drone with the help of some sensors, actuators and a feedback control.
 	
 	\mainmatter
+	\phantomsection
 	\addcontentsline{toc}{chapter}{Introduction}
 	\markboth{Introduction}{Introduction}
 	\chapter*{Introduction}
@@ -296,13 +298,13 @@
     \begin{figure}[h]
     	\centering
     	\includegraphics[scale=0.55]{./figures/dji-assistant-2_03.PNG}
-    	\caption{Launching the flight simulator (1)}
+    	\caption{Launching the flight simulator (1st step)}
     	\label{figure:dji_assistant_2_3}
     \end{figure}
     \begin{figure}[h]
     	\centering
     	\includegraphics[scale=0.55]{./figures/dji-assistant-2_04.PNG}
-    	\caption{Launching the flight simulator (2)}
+    	\caption{Launching the flight simulator (2nd step)}
     	\label{figure:dji_assistant_2_4}
     \end{figure}
     \begin{figure}[h]
@@ -452,9 +454,12 @@
 	\section{Flight tests}
 	
 	\newpage
+	\phantomsection
 	\chapter{Final remarks}
 	
+	
 	\newpage
+	\phantomsection
 	\addcontentsline{toc}{chapter}{Acknowledgments}
 	\chapter*{\centering Acknowledgments}
 	
@@ -530,8 +535,7 @@
 	    createFlightModeSettings();    
 	    createInitialHeightSettings();
 	
-	    confirmButtonBox = 
-	        new QDialogButtonBox(QDialogButtonBox::Save | 
+	    confirmButtonBox = new QDialogButtonBox(QDialogButtonBox::Save | 
 	                             QDialogButtonBox::Cancel);
 	    connect(confirmButtonBox, &QDialogButtonBox::accepted, this, 
 	            &QDialog::accept);
@@ -3305,6 +3309,7 @@
 	./scribbling_server foo.txt 0.0.0.0 5000
 	\end{verbatim}
 	
+	\phantomsection
 	\chapter{Preliminary steps required to run a flight simulation}
 	\label{appendix:pre_simulation_steps}
 	In this section we assume that all the cable connections have been made correctly. The following list shows the steps needed to run a simulation:
@@ -3313,15 +3318,16 @@
 		\item Turn on the screen connected via HDMI to the Manifold
 		\item Turn on the aircraft, wait for the sound signal and then turn on also the Manifold
 		\item Turn on the remote controller and toggle the flight mode switch to \emph{F}
-		\item Once the operating system running on the Manifold is ready, set the correct date and time \footnote{This operation is needed to avoid time mismatch related errors when compiling some source files}
+		\item Once the operating system on the Manifold is ready, set the correct date and time \footnote{This operation is needed to avoid time mismatch related errors when compiling some source files}
 		\item Connect the drone to the laptop assigned for simulations through a USB cable
-		\item Launch DJI Assistant 2 on the laptop and then launch the simulator from the appropriate section
+		\item Launch DJI Assistant 2 on that laptop and then launch the simulator from the appropriate section
 		\item Now, if you want to perform a simple manual simulation you only need to use the remote controller and see what happens on the simulation window
 		\item Else, if you want to perform a simulation using the Scribbling Client GUI, you have to connect the respective laptop to the Wi-Fi Hotspot provided by the Manifold, launch the client on that laptop, launch the Scribbling Server on the Manifold, connect the Scribbling Client to the Scribbling Server and then start to use the client and observe what happens on the simulation window.
 	\end{itemize}
 		
 	% Bibliografia
 	\cleardoublepage
+	\phantomsection
 	\addcontentsline{toc}{chapter}{Bibliography}
 	\printbibliography
 	
