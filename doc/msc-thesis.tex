@@ -344,10 +344,71 @@
 	\subsection{Message format}
 	\subsection{Message types}
 	\subsubsection{HANDSHAKE}
+	\begin{verbatim}
+	{
+	    "flightMode":"VERTICAL",
+	    "msgType":"HANDSHAKE",
+	    "scaleFactor":100,
+	    "x":0,
+	    "y":0,
+	    "z":928
+	}
+	\end{verbatim}
 	\subsubsection{TAKE\_OFF}
+	\begin{verbatim}
+	{
+	    "flightMode":"VERTICAL",
+	    "msgType":"TAKE_OFF",
+	    "scaleFactor":100,
+	    "x":0,
+	    "y":0,
+	    "z":400
+	}
+	\end{verbatim}
 	\subsubsection{MOUSE\_EVENT}
+	\begin{verbatim}
+	{
+	    "flightMode":"VERTICAL",
+	    "mouseLeftButton":"PRSD",
+	    "msgType":"MOUSE_EVENT",
+	    "scaleFactor":100,
+	    "x":0,
+	    "y":100,
+	    "z":500
+	}
+	
+	{
+	    "flightMode":"VERTICAL",
+	    "mouseLeftButton":"RLSD",
+	    "msgType":"MOUSE_EVENT",
+	    "scaleFactor":100,
+	    "x":0,
+	    "y":153,
+	    "z":490
+	}
+	\end{verbatim}
 	\subsubsection{POSITION}
+	\begin{verbatim}
+	{
+	    "flightMode":"VERTICAL",
+	    "msgType":"POSITION",
+	    "scaleFactor":100,
+	    "x":0,
+	    "y":149,
+	    "z":490
+	}
+	\end{verbatim}
 	\subsubsection{LANDING}
+	\begin{verbatim}
+	{
+	    "flightMode":"VERTICAL",
+	    "msgType":"LANDING",
+	    "scaleFactor":100,
+	    "x":0,
+	    "y":153,
+	    "z":490
+	}
+	\end{verbatim}
 	\section{Server}
 	\subsection{Status messages}
 	\subsection{Error codes and error messages}
