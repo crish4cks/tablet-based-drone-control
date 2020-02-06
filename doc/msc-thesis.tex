@@ -326,7 +326,20 @@
 	\end{figure}
 	
 	\section{The client/server protocol}
+	\subsection{Connection}
 	Insert diagram.
+	\begin{figure}[h]
+		\centering
+		\includegraphics[scale=0.45]{./figures/client_server_handshake.png}
+		\caption{The client/server connection steps}
+		\label{figure:client_server_handshake}
+	\end{figure}
+    \subsection{Data exchange}
+    Bla bla bla.
+    \subsection{Disconnection}
+    Se il client si disconnette, il server continua a girare. Nel caso il client si
+    riconnetta, il server invierà a quest'ultimo il proprio stato corrente come spiegato in precedenza.
+    
 	\section{Client}
 	\subsection{Message types}
 	\subsubsection{HANDSHAKE}
