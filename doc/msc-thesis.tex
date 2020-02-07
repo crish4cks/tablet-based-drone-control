@@ -160,7 +160,7 @@
     \end{itemize}
 	On the first part of this thesis I will briefly talk about the current drone applications and the possible future developments (ch. 1).\\
 	Subsequently, I will dedicate a chapter to show some details on the hardware development platform used during the thesis work (ch. 2).\\
-	The third chapter will cover the software architecture of the project with an high level of abstraction.\\
+	The third chapter will cover the software architecture of the project with a high level of abstraction.\\
 	The fourth chapter will describe the subset of the DJI \footnote{https://www.dji.com} Onboard SDK APIs used in this project.\\
 	The fifth and sixth chapters will try to go in more detail, analyzing the functionalities and the internal structure of client and server, as well as the most relevant portions of their source code.\\
 	Eventually, the seventh chapter will be dedicated to discuss the experimental results obtained from simulations and flight tests.\\ \\
@@ -314,17 +314,24 @@
     	\label{figure:dji_assistant_2_5}
     \end{figure}
 	\chapter{Software architecture}
-	This chapter covers the software development at the highest level of abstraction.
-	Write an introduction to explain more in detail the meaning of aerial writing.
+    This chapter provides a short description of the whole software architecture characterizing the work covered by this thesis.\\
+    At a high level of abstraction we can say that the main software components are client, server and OSDK. The following chapters will treat each of the latter with a greater level of detail.
 	\section{Onboard SDK}
-	A simple overview with also the architecture scheme.
+	DJI has developed a set of open source software libraries written in C++ to make a Linux computer capable of communicating directly with the flight controller of a drone.
 	\begin{figure}[h]
 		\centering
-		\includegraphics[scale=0.39]{./figures/SDK_architecture.png}
-		\caption{DJI SDK architecture}
+		\includegraphics[scale=0.38]{./figures/SDK_architecture.png}
+		\caption{DJI SDK architecture \autocite{osdkDoc}}
 		\label{figure:sdk_arch}
 	\end{figure}
-	
+	A simple overview with also the architecture scheme.
+	Come si vede
+	\begin{figure}[h]
+		\centering
+		\includegraphics[scale=0.5]{./figures/osdk_layer_aircraft_communication.png}
+		\caption{The OSDK software layer collocation and the communication with the aircraft \autocite{osdkDoc}}
+		\label{figure:osdk_layer_communication}
+	\end{figure}	
 	\section{The client/server protocol}
 	\subsection{Connection}
 	Insert diagram.
@@ -429,7 +436,7 @@
 	\end{table}
 	
 	\newpage
-	\chapter{Onboard SDK APIs} 
+	\chapter{Onboard SDK APIs} \label{chapter:osdk}
 	Describe the APIs used on the onboard computer.
 	\section{Initial setup}
 	\section{Control authority}
