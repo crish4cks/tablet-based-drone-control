@@ -339,6 +339,7 @@
 		\label{figure:osdk_layer_communication}
 	\end{figure}	
 	\section{The client/server protocol}
+	Client and server communicate through sockets by exchanging messages which content is encapsulated into TCP \footnote{Transmission Control Protocol} packets. In this way we obtain a reliable communication between the two endpoints, since the TCP protocol performs several checks on packets. At the same time, we are sure that all the packets are received in the same order they were sent. We can split the communication...
 	\subsection{Connection}
 	Insert diagram.
 	\begin{figure}[h]
