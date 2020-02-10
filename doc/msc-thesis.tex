@@ -175,7 +175,7 @@
 	    \smartdiagram[bubble diagram]{ Drone\\applications,
 	        Delivery of\\goods, Search and\\rescue, Wireless\\coverage, Precision\\agriculture, Real-time\\monitoring, Remote\\sensing, Entertain-\\ment}
         \vspace{5mm}
-        \captionof{figure}{A diagram representing some drone applications}\label{fig:drone_applications}
+        \captionof{figure}{A diagram representing some drone applications}\label{figure:drone_applications}
     \end{center}
     
     \section{Current applications}
@@ -315,7 +315,7 @@
     \end{figure}
 	\chapter{Software architecture}
     This chapter provides a short description of the whole software architecture characterizing the work covered by this thesis.\\
-    At a high level of abstraction we can say that the main software components are client, server and OSDK. Next chapters will treat each of the latter with a greater level of detail.
+    At a high level of abstraction we can say that the main software components are client, server and the OSDK. Next chapters will treat each of these components with a greater level of detail.
 	\section{Onboard SDK}
 	DJI has developed a set of open source software libraries written in C++ to make a Linux computer capable of communicating directly with the flight controller of a drone.
 	\begin{figure}[h]
@@ -324,8 +324,14 @@
 		\caption{DJI Onboard SDK architecture \autocite{osdkDoc}}
 		\label{figure:sdk_arch}
 	\end{figure}
-	A simple overview with also the architecture scheme.
-	Come si vede
+	Figure \ref{figure:sdk_arch} shows a simple overview of the classes contained into the Onboard SDK. One thing that is immediately noticeable is the presence of a hierarchy between the classes. To be more precise, the \emph{Vehicle} class is the main class and it can be used to perform different tasks:
+	\begin{itemize}
+		\item manage the SDK 
+		\item control the aircraft
+		\item retrieve information
+	\end{itemize}
+    The first task is about accessing the aircraft components and setting up the SDK. The second and third tasks can be performed by providing objects which are instances of a well-defined set of subclasses. For example, if we are interested in moving the drone, we will use the \emph{Control} subclass. If, on the other hand, we are interested in taking a photo or retrieving telemetry data, we will use \emph{Camera} and \emph{Broadcast} \footnote{The \emph{Subscribe} class doesn't support the DJI Matrice 100} subclasses respectively.\\
+    Another important aspect to consider is how the Onboard SDK interacts with the aircraft. Figure \ref{figure:osdk_layer_communication} provides an overall scheme collocating the SDK as an intermediate software layer between our high-level application and the UART \footnote{Universal Asynchronous Receiver-Transmitter} driver.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.5]{./figures/osdk_layer_aircraft_communication.png}
