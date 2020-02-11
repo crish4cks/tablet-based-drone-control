@@ -339,15 +339,16 @@
 		\label{figure:osdk_layer_communication}
 	\end{figure}	
 	\section{The client/server protocol}
-	Client and server communicate through sockets by exchanging messages which content is encapsulated into TCP \footnote{Transmission Control Protocol} packets. In this way we obtain a reliable communication between the two endpoints, since the TCP protocol performs several checks on packets. At the same time, we are sure that all the packets are received in the same order they were sent. We can split the communication...
+	Client and server communicate through sockets by exchanging messages which content is encapsulated into TCP \footnote{Transmission Control Protocol} packets. In this way we obtain a reliable communication between the two endpoints, since the TCP protocol performs several checks on packets. At the same time, we are sure that all the packets are received in the same order they were sent. The communication can be subdivided in three stages: connection, data exchange and disconnection.
 	\subsection{Connection}
-	Insert diagram.
+	We can think about the connection stage as a sort of three-way handshake followed by a status message sent from the server. When the client establishes a connection with the server, the client socket immediately changes its own state to \textit{"connected"} and a special method is triggered in order to send the so-called handshake message to the server (figure \ref{figure:client_server_handshake}.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.45]{./figures/client_server_handshake.png}
 		\caption{The client/server connection steps}
 		\label{figure:client_server_handshake}
 	\end{figure}
+    This message marks the end of the handshake operation and carries some additional information that will be used by the server-side software. At this point the server replies by sending back to the client a message containing its own current status.
     \subsection{Data exchange}
     Bla bla bla.
     \subsection{Disconnection}
