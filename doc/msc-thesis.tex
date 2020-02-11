@@ -339,7 +339,7 @@
 		\label{figure:osdk_layer_communication}
 	\end{figure}	
 	\section{The client/server protocol}
-	Client and server communicate through sockets by exchanging messages which content is encapsulated into TCP \footnote{Transmission Control Protocol} packets. In this way we obtain a reliable communication link between the two endpoints, since the TCP protocol performs several checks on packets. At the same time, we are sure that all the packets are received in the same order they were sent. The communication can be subdivided in three stages: connection, data exchange and disconnection.
+	Client and server communicate through sockets by exchanging messages which content is encapsulated into TCP \footnote{Transmission Control Protocol} packets. In this way we obtain a reliable communication link between the two endpoints, since the TCP protocol performs several checks on packets. At the same time, we are sure that all the packets are received in the same order they were sent. The communication can be subdivided in three stages: connection, exchange of data and disconnection.
 	\subsection{Connection}
 	We can think about the connection stage as a sort of three-way handshake followed by a status message sent from the server. When the client establishes a connection with the server, the client socket immediately changes its own state to \textit{"connected"} and a special method is triggered in order to send the so-called handshake message to the server (figure \ref{figure:client_server_handshake}).
 	\begin{figure}[h]
@@ -348,9 +348,17 @@
 		\caption{The client/server connection steps}
 		\label{figure:client_server_handshake}
 	\end{figure}
-    This message marks the end of the handshake phase and carries some additional information that will be used by the server-side software. At this point the server replies by sending back to the client a message containing its own current status and if no errors occured, the two endpoints can start to communicate.
-    \subsection{Data exchange}
-    Bla bla bla.
+    This message marks the end of the handshake phase and carries some additional information that will be used by the server-side software. At this point the server replies by sending back to the client a message containing its own current status and if no errors occured, the two endpoints can start the real communication.
+    \subsection{Exchange of data}
+    Suppose the server is waiting to receive a command. The client can send a message containing the command to be executed by the drone. The server receives this message and immediately sends a notification to the client informing it that its status has just changed to \textit{"BUSY"}. At this point the server processes the command and sends the right instructions to the drone \footnote{Here the OSDK APIs come into play} which executes them and then lets the server prosecute its execution flow. In the meantime, the client remains stuck waiting for the server to complete the task. Once finished, the server changes its status to \textit{"READY"} and sends back a notification to unlock the client and allow it to go on with the next command.\\
+    This sequence of actions is shown in figure \ref{figure:client_server_exchange_data} and describes, albeit in a simplified way, how client and server communicate.
+    
+    \begin{figure}[h]
+    	\centering
+    	\includegraphics[scale=0.45]{./figures/client_server_data_exchange.png}
+    	\caption{Exchange of data between client and server}
+    	\label{figure:client_server_exchange_data}
+    \end{figure}
     \subsection{Disconnection}
     Se il client si disconnette, il server continua a girare. Nel caso il client si
     riconnetta, il server invierà a quest'ultimo il proprio stato corrente come spiegato in precedenza.
