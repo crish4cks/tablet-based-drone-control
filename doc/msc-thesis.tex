@@ -361,6 +361,8 @@
     \subsection{Disconnection}
     If the client disconnects, the server obviously continues to run. In the event that the client reconnects, the server sends back its current status, as explained previously. It should be taken into account that, in the meantime, the server may have changed its status and therefore, upon reconnection, the client must be updated on the new status of the server. Such a situation occurs, for example, when you want to pilot the drone by switching from the GUI mode with the client to the manual one with the remote controller and vice versa.
 	\section{Client}
+	As already mentioned, the client consists of a graphical interface through which the user can pilot the drone by drawing a trajectory at will.\\
+	While the user describes a trace on the GUI, the client sends the corresponding data in real time to the server which, in turn, makes the drone move through the Onboard SDK APIs. A generic message is made up of a JSON \footnote{https://www.json.org/json-en.html} object containing an unordered set of comma-separated fields in the \emph{key:value} format. These fields are read and processed by the server. Basically, every single TCP packet sent to the server carries a payload containing an ASCII \footnote{American Standard Code for Information Interchange} string representing a JSON object in a compact format.
 	\subsection{Message format}
 	\subsection{Message types}
 	\subsubsection{HANDSHAKE}
