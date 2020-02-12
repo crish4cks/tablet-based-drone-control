@@ -330,7 +330,7 @@
 		\item control the aircraft
 		\item retrieve information
 	\end{itemize}
-    The first task is about accessing the aircraft components and setting up the SDK. The second and third tasks can be performed by providing objects which are instances of a well-defined set of subclasses. For example, if we are interested in moving the drone, we will use the \emph{Control} subclass. If, on the other hand, we are interested in taking a photo or retrieving telemetry data, we will use \emph{Camera} and \emph{Broadcast} \footnote{The \emph{Subscribe} class doesn't support the DJI Matrice 100} subclasses respectively.\\
+    The first task is about accessing the aircraft components and setting up the SDK. The second and third tasks can be performed by providing objects which are instances of a well-defined set of subclasses. For example, if we are interested in moving the drone, we will definitely use the \emph{Control} subclass. If, on the other hand, we are interested in taking a photo or retrieving telemetry data, we will use \emph{Camera} and \emph{Broadcast} \footnote{The \emph{Subscribe} class doesn't support the DJI Matrice 100} subclasses respectively.\\
     Another important aspect to consider is how the Onboard SDK interacts with the aircraft. Figure \ref{figure:osdk_layer_communication} provides an overall scheme collocating the SDK as an intermediate software layer between our high-level application and the UART \footnote{Universal Asynchronous Receiver-Transmitter} driver.
 	\begin{figure}[h]
 		\centering
@@ -352,7 +352,6 @@
     \subsection{Exchange of data}
     Suppose the server is waiting to receive a command. The client can send a message containing the command to be executed by the drone. The server receives this message and immediately sends a notification to the client informing it that its status has just changed to \textit{"BUSY"}. At this point the server processes the command and sends the right instructions to the drone \footnote{Here the OSDK APIs come into play} which executes them and then lets the server prosecute its execution flow. In the meantime, the client remains stuck waiting for the server to complete the task. Once finished, the server changes its status to \textit{"READY"} and sends back a notification to unlock the client and allow it to go on with the next command.\\
     This sequence of actions is shown in figure \ref{figure:client_server_exchange_data} and describes, albeit in a simplified way, how client and server communicate.
-    
     \begin{figure}[h]
     	\centering
     	\includegraphics[scale=0.45]{./figures/client_server_data_exchange.png}
@@ -360,9 +359,7 @@
     	\label{figure:client_server_exchange_data}
     \end{figure}
     \subsection{Disconnection}
-    Se il client si disconnette, il server continua a girare. Nel caso il client si
-    riconnetta, il server invierà a quest'ultimo il proprio stato corrente come spiegato in precedenza.
-    
+    If the client disconnects, the server obviously continues to run. In the event that the client reconnects, the server sends back its current status, as explained previously. It should be taken into account that, in the meantime, the server may have changed its status and therefore, upon reconnection, the client must be updated on the new status of the server. Such a situation occurs, for example, when you want to pilot the drone by switching from the GUI mode with the client to the manual one with the remote controller and vice versa.
 	\section{Client}
 	\subsection{Message format}
 	\subsection{Message types}
