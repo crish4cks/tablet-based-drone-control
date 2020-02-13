@@ -362,8 +362,22 @@
     If the client disconnects, the server obviously continues to run. In the event that the client reconnects, the server sends back its current status, as explained previously. It should be taken into account that, in the meantime, the server may have changed its status and therefore, upon reconnection, the client must be updated on the new status of the server. Such a situation occurs, for example, when you want to pilot the drone by switching from the GUI mode with the client to the manual one with the remote controller and vice versa.
 	\section{Client}
 	As already mentioned, the client consists of a graphical interface through which the user can pilot the drone by drawing a trajectory at will.\\
-	While the user describes a trace on the GUI, the client sends the corresponding data in real time to the server which, in turn, makes the drone move through the Onboard SDK APIs. A generic message is made up of a JSON \footnote{https://www.json.org/json-en.html} object containing an unordered set of comma-separated fields in the \emph{key:value} format. These fields are read and processed by the server. Basically, every single TCP packet sent to the server carries a payload containing an ASCII \footnote{American Standard Code for Information Interchange} string representing a JSON object in a compact format.
+	While the user describes a trace on the GUI, the client sends the corresponding data in real time to the server which, in turn, makes the drone move through the Onboard SDK APIs. A generic message is made up of a JSON \footnote{https://www.json.org/json-en.html} object containing an unordered set of comma-separated fields in the \emph{<key:value>} format. These fields are read and processed by the server. Basically, every single TCP packet sent to the server carries a payload containing an ASCII \footnote{American Standard Code for Information Interchange} string representing a JSON object in a compact format.
 	\subsection{Message format}
+	A message is formed by a variable number of fields, depending on the action to be taken. Here below is shown a list of parameters with the corresponding description.
+	\subsubsection{"msgType"}
+	A string indicating the message type. The allowed values for this parameter are: "HANDSHAKE", "TAKE\_OFF", "MOUSE\_EVENT", "POSITION" and "LANDING".
+	\subsubsection{"flightMode"}
+	A string indicating the drone working surface orientation. The allowed values are "HORIZONTAL" and "VERTICAL". If we choose the first value, the drone moves on a surface parallel to the ground (x-y plane) \footnote{We use the NEU (North-East-Up) world coordinate system} . Otherwise, the drone describes a trajectory on a surface orthogonal to the ground (y-z plane).	
+	\subsubsection{"mouseLeftButton"}
+	A string describing some events concerning the GUI drawing area. The allowed values for this parameter are: "PRSD" (pressed) and "RLSD" (released). The first value can represent a left mouse button click event or a touch, depending on whether we use a mouse or we place a finger or a pen on the touch screen. The second one represents the corresponding release event. The "mouseLeftButton" field is present only if the "msgType" parameter is set with the "MOUSE\_EVENT" value.
+	\subsubsection{"scaleFactor"}
+	A non-negative integer value used to make a conversion from pixels (drawing area) to meters (real world):
+	\[
+	position\_offset \; [m] = \frac{pixel\_offset \; [px]}{scaleFactor \; [px/m]}
+	\]
+	\subsubsection{"x", "y" and "z"}
+	These fields are coordinates and contain a non-negative integer value representing the number of pixels with respect to the origin of a well-defined reference system for the drawing area.
 	\subsection{Message types}
 	\subsubsection{HANDSHAKE}
 	\begin{verbatim}
