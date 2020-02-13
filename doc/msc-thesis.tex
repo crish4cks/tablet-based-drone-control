@@ -8,6 +8,9 @@
 \usepackage{lmodern}
 \renewcommand{\familydefault}{bch}
 
+% Matematica
+\usepackage{amsmath}
+
 % Immagini
 \usepackage{graphicx}
 
@@ -210,7 +213,7 @@
 		\label{figure:hw_dev_platform}
 	\end{figure}\\
     However, the main goal is to use the drone to reproduce, in real time, well-defined trajectories which are drawn on a graphical interface. This kind of approach requires to introduce another laptop equipped with touch screen, allowing the user to draw the desired trajectory and send the respective data to the drone. On the other side we need the onboard computer to run a software whose job is to receive the data from the client and send the right instructions to the drone. Client and onboard computer communicate via an Ad-Hoc wireless network, as shown in figure \ref{figure:hw_dev_platform}. The steps required to create an Ad-Hoc wireless network are described in detail in Appendix \ref{appendix:ad_hoc_network}.\\
-    Up to now we have explored two possible simulation approaches: manual piloting and through graphical interface. There is also a third possibility which consists of switching from manual to graphical interface mode and vice versa during a flight simulation. This can be convenient, for example, when there is the need to perform an initial set of manual actions on the drone, such as a take off and an initial positioning, followed by a mode change to use the graphical interface. \\
+    Up to now we have explored two possible simulation approaches: manual piloting and through graphical interface. There is also a third possibility which consists of switching from manual to graphical interface mode and vice versa during a flight simulation. This can be convenient, for example, when there is the need to perform an initial set of manual actions on the drone, such as a take-off and an initial positioning, followed by a mode change to use the graphical interface. \\
     The next sections will briefly describe the most important components of the hardware development platform, namely the drone, the onboard computer, the remote controller and the flight simulator.
     
 	\section{Drone}
@@ -373,16 +376,16 @@
 	A string describing some events concerning the GUI drawing area. The allowed values for this parameter are: "PRSD" (pressed) and "RLSD" (released). The first value can represent a left mouse button click event or a touch, depending on whether we use a mouse or we place a finger or a pen on the touch screen. The second one represents the corresponding release event. The "mouseLeftButton" field is present only if the "msgType" parameter is set with the "MOUSE\_EVENT" value.
 	\subsubsection{"scaleFactor"}
 	A non-negative integer value used to make a conversion from pixels (drawing area) to meters (real world):
-	\[
-	position\_offset \; [m] = \frac{pixel\_offset \; [px]}{scaleFactor \; [px/m]}
-	\]
+	\begin{equation}
+	\text{position offset [m]} = \frac{\text{pixel offset [px]}}{\text{scaleFactor [px/m]}}
+	\end{equation}
 	So, if we use a scale factor equal to 100 px/m, it means that a displacement of 100 pixels on the drawing area will correspond to a displacement of 1 meter in the real world. Obviously, this kind of conversion is performed on the server side.
 	\subsubsection{"x", "y" and "z"}
 	These fields are coordinates and contain a non-negative integer value representing the number of pixels with respect to the origin of a well-defined reference system for the drawing area.
 	\subsection{Message types}
 	We have just seen that the message type is defined by the "msgType" field. Here below are shown some pretty-print sample messages with some additional notes.
 	\subsubsection{"HANDSHAKE"}
-	The following JSON object shows a sample of the handshake message we talked about in subsection \ref{subsection:connection}. Here, the only relevant information is given by the "scaleFactor", needed to obtain the current height from ground of the drone after a manual take off. The other fields, but "msgType", are redundant and are not considered in the server processing flow.
+	The following JSON object shows a sample of the handshake message we talked about in subsection \ref{subsection:connection}. Here, the only relevant information is given by the "scaleFactor", needed to obtain the current height from ground of the drone after a manual take-off. The other fields, but "msgType", are redundant and are not considered in the server processing flow.
 	\begin{verbatim}
 	{
 	    "flightMode":"VERTICAL",
@@ -394,7 +397,7 @@
 	}
 	\end{verbatim}
 	\subsubsection{"TAKE\_OFF"}
-	This kind of message sends a take off command to the server. Like for the handshake message, the only fields considered are "msgType" and "scaleFactor", the others are discarded.
+	This kind of message sends a take-off command to the server. Like for the handshake message, the only fields considered are "msgType" and "scaleFactor", the others are discarded.
 	\begin{verbatim}
 	{
 	    "flightMode":"VERTICAL",
@@ -406,6 +409,7 @@
 	}
 	\end{verbatim}
 	\subsubsection{"MOUSE\_EVENT"}
+	The first of the two JSON objects represents a left mouse button click event or a touch, in case we are using a touchscreen. The second one represents the corresponding release event.
 	\begin{verbatim}
 	{
 	    "flightMode":"VERTICAL",
@@ -533,8 +537,8 @@
 		\node[busystate, right of=init] (busy) {BUSY};
 		\node[irstates, right of=busy] (ready) {READY};
 		\node[errstate, below of=busy] (error) {ERROR};
-		\draw   (init) edge[bend left, above] node{take off} (busy)
-		(busy) edge[bend left, above] node{take off done, move done} (ready)
+		\draw   (init) edge[bend left, above] node{take-off} (busy)
+		(busy) edge[bend left, above] node{take-off done, move done} (ready)
 		(busy) edge[bend left, below] node{landing done} (init)
 		(busy) edge[above] node [rotate=-90] {failure} (error)
 		(ready) edge[bend left, below] node{move, landing} (busy);
@@ -562,7 +566,7 @@
 	\subsubsection{JSON parser}
 	\subsection{Initialization}
 	\subsection{Connection handshake}
-	Send back the current status to the client also checking if a manual take off or landing operation has occured.
+	Send back the current status to the client also checking if a manual take-off or landing operation has occured.
 	\subsection{JSON parsing}
 	Data is stored in structs.
 	\subsection{Coordinates transformation}
@@ -3397,7 +3401,7 @@
 	The Makefile showed here below \footnote{Don't forget the tabulation characters required by the Makefile syntax!}, allows to choose between three types of compilation:
 	\begin{itemize}
 		\item standard compilation, using the \emph{'make'} command
-		\item manual take off simulation, using the \emph{'make mtakeoff'} command
+		\item manual take-off simulation, using the \emph{'make mtakeoff'} command
 		\item manual landing simulation, using the \emph{'make mlanding'} command.
 	\end{itemize}
     Regardless of the choice, a binary file called \textbf{scribbling\_server} will be created at the end of the compilation procedure. That file is the Dummy Server executable.
