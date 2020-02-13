@@ -340,7 +340,7 @@
 	\end{figure}	
 	\section{The client/server protocol}
 	Client and server communicate through sockets by exchanging messages which content is encapsulated into TCP \footnote{Transmission Control Protocol} packets. In this way we obtain a reliable communication link between the two endpoints, since the TCP protocol performs several checks on packets. At the same time, we are sure that all the packets are received in the same order they were sent. The communication can be subdivided in three stages: connection, exchange of data and disconnection.
-	\subsection{Connection}
+	\subsection{Connection} \label{subsection:connection}
 	We can think about the connection stage as a sort of three-way handshake followed by a status message sent from the server. When the client establishes a connection with the server, the client socket immediately changes its own state to \textit{"connected"} and a special method is triggered in order to send the so-called handshake message to the server (figure \ref{figure:client_server_handshake}).
 	\begin{figure}[h]
 		\centering
@@ -368,7 +368,7 @@
 	\subsubsection{"msgType"}
 	A string indicating the message type. The allowed values for this parameter are: "HANDSHAKE", "TAKE\_OFF", "MOUSE\_EVENT", "POSITION" and "LANDING".
 	\subsubsection{"flightMode"}
-	A string indicating the drone working surface orientation. The allowed values are "HORIZONTAL" and "VERTICAL". If we choose the first value, the drone moves on a surface parallel to the ground (x-y plane) \footnote{We use the NEU (North-East-Up) world coordinate system} . Otherwise, the drone describes a trajectory on a surface orthogonal to the ground (y-z plane).	
+	A string indicating the drone working surface orientation. The allowed values are "HORIZONTAL" and "VERTICAL". If we choose the first value, the drone moves on a surface parallel to the ground (x-y plane) \footnote{We use the NEU (North-East-Up) world coordinate system}. Otherwise, the drone describes a trajectory on a surface orthogonal to the ground (y-z plane).	
 	\subsubsection{"mouseLeftButton"}
 	A string describing some events concerning the GUI drawing area. The allowed values for this parameter are: "PRSD" (pressed) and "RLSD" (released). The first value can represent a left mouse button click event or a touch, depending on whether we use a mouse or we place a finger or a pen on the touch screen. The second one represents the corresponding release event. The "mouseLeftButton" field is present only if the "msgType" parameter is set with the "MOUSE\_EVENT" value.
 	\subsubsection{"scaleFactor"}
@@ -376,10 +376,13 @@
 	\[
 	position\_offset \; [m] = \frac{pixel\_offset \; [px]}{scaleFactor \; [px/m]}
 	\]
+	So, if we use a scale factor equal to 100 px/m, it means that a displacement of 100 pixels on the drawing area will correspond to a displacement of 1 meter in the real world. Obviously, this kind of conversion is performed on the server side.
 	\subsubsection{"x", "y" and "z"}
 	These fields are coordinates and contain a non-negative integer value representing the number of pixels with respect to the origin of a well-defined reference system for the drawing area.
 	\subsection{Message types}
-	\subsubsection{HANDSHAKE}
+	We have just seen that the message type is defined by the "msgType" field. Here below are shown some pretty-print sample messages with some additional notes.
+	\subsubsection{"HANDSHAKE"}
+	The following JSON object shows a sample of the handshake message we talked about in subsection \ref{subsection:connection}. Here, the only relevant information is given by the "scaleFactor", needed to obtain the current height from ground of the drone after a manual take off. The other fields, but "msgType", are redundant and are not considered in the server processing flow.
 	\begin{verbatim}
 	{
 	    "flightMode":"VERTICAL",
@@ -390,7 +393,8 @@
 	    "z":928
 	}
 	\end{verbatim}
-	\subsubsection{TAKE\_OFF}
+	\subsubsection{"TAKE\_OFF"}
+	This kind of message sends a take off command to the server. Like for the handshake message, the only fields considered are "msgType" and "scaleFactor", the others are discarded.
 	\begin{verbatim}
 	{
 	    "flightMode":"VERTICAL",
@@ -401,7 +405,7 @@
 	    "z":400
 	}
 	\end{verbatim}
-	\subsubsection{MOUSE\_EVENT}
+	\subsubsection{"MOUSE\_EVENT"}
 	\begin{verbatim}
 	{
 	    "flightMode":"VERTICAL",
@@ -423,7 +427,7 @@
 	    "z":490
 	}
 	\end{verbatim}
-	\subsubsection{POSITION}
+	\subsubsection{"POSITION"}
 	\begin{verbatim}
 	{
 	    "flightMode":"VERTICAL",
@@ -434,7 +438,8 @@
 	    "z":490
 	}
 	\end{verbatim}
-	\subsubsection{LANDING}
+	\subsubsection{"LANDING"}
+	This message simply sends a landing command to the server. Here, the only field to be considered is the message type.
 	\begin{verbatim}
 	{
 	    "flightMode":"VERTICAL",
