@@ -409,7 +409,7 @@
 	}
 	\end{verbatim}
 	\subsubsection{"MOUSE\_EVENT"}
-	The first of the two JSON objects represents a left mouse button click event or a touch, in case we are using a touchscreen. The second one represents the corresponding release event.
+	The first of the two JSON objects represents a left mouse button click event or a touch, in case we are using a touchscreen. The second one represents the corresponding release event. If the application field is the aerial writing, the "PRSD" event allows to draw the drone closer to a writing surface so that it can start writing on that surface using a marker or a color jet. The "RLSD" event ensures the drone is moved back to the initial distance from the surface, awaiting instructions. Here, all the fields are processed by the server-side software.
 	\begin{verbatim}
 	{
 	    "flightMode":"VERTICAL",
@@ -432,6 +432,7 @@
 	}
 	\end{verbatim}
 	\subsubsection{"POSITION"}
+	During the writing phase on the drawing area, the movement of the cursor is sampled and the data is sent in real time to the server by means of "POSITION" type messages. Like the previous case, no fields are discarded.
 	\begin{verbatim}
 	{
 	    "flightMode":"VERTICAL",
