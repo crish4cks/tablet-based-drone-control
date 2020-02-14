@@ -321,7 +321,7 @@ void MainWindow::about() {
 	       "<p>The code has been written starting from the "
 	       "<a href=https://github.com/qt/qtbase/tree/dev/examples/widgets/widgets/scribble>scribble example</a>.</p>"
 	       "<br><p><i>Author: Cristiano Urban, </i><a href=https://crish4cks.net>https://crish4cks.net</a><p>"
-               "<p><i>University of Udine<br>A.Y. 2018/2019</i><br>"
+               "<p><i>University of Udine<br>A.Y. 2019/2020</i><br>"
 	       "<a href=https://www.uniud.it>https://www.uniud.it</a></p>"));
 }
 

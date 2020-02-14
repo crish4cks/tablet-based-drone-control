@@ -49,7 +49,7 @@ void AircraftSettings::createInitialHeightSettings() {
     initialHeightSpinBox->setMaximum(100);
     initialHeightSpinBox->setSingleStep(0.1);
     
-    initialHeightSettingsGroup = new QGroupBox(tr("Initial height after take off"));
+    initialHeightSettingsGroup = new QGroupBox(tr("Initial height after take-off"));
     QFormLayout *layout = new QFormLayout;
     layout->addRow(initialHeightLabel, initialHeightSpinBox);    
     initialHeightSettingsGroup->setLayout(layout);
