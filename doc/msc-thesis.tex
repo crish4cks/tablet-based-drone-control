@@ -227,7 +227,7 @@
 	\end{figure}\\
     According to technical specifications \autocite{m100Man}, the M100 can reach a maximum speed of 17 m/s in GPS mode, without any payload and in absence of wind. The maximum speeds of ascent and descent are set respectively to 5 m/s and 4 m/s.\\
     The estimated hovering time with one standard battery \footnote{model TB47D with a capacity of 4500 mAh} varies from 22 minutes without any payload, to 13 minutes with a payload of 1 Kg. The hovering time with two standard batteries increases up to about 33 minutes without payload.\\
-    Performances can be improved using batteries with a greater charge capacity \footnote{for example the TB48D has a capacity of 5700 mAh}.
+    Performances can be improved using batteries with a greater charge capacity \footnote{for example, the TB48D has a capacity of 5700 mAh}.
     
     \section{Onboard computer}
 	The onboard computer (figure \ref{figure:manifold}) is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04. The OSDK APIs \footnote{DJI Onboard SDK, it will be discussed later in this paper} allow the onboard computer to exchange data with the drone through a serial interface.
@@ -2282,6 +2282,29 @@
 	    updateFlightModeLabel();
 	}
 	\end{lstlisting}
+	\begin{lstlisting}[language=C++, caption=main.cpp]
+ /*
+	* main.cpp
+	* 
+	* The main function.
+	* 
+	* Author: Cristiano Urban (https://crish4cks.net)
+	* Mail: cristiano[dot]urban[dot]slack[at]gmail[dot]com,
+	*       urban[dot]cristiano[dot]1[at]spes[dot]uniud[dot]it
+	* 
+	*/
+	
+	
+	#include <QApplication>
+	#include "mainwindow.h"
+	
+	int main(int argc, char *argv[]) {
+	    QApplication app(argc, argv);
+	    MainWindow window;
+	    window.show();
+	    return app.exec();
+	}
+	\end{lstlisting}
 	
 	\chapter{Scribbling Server source code listing}
 	\begin{lstlisting}[language=C++, caption=scribbling\_server.cpp]
@@ -3028,31 +3051,6 @@
 	    exit(EXIT_FAILURE);
 	}
 	\end{lstlisting}
-	
-	\begin{lstlisting}[language=C++, caption=main.cpp]
- /*
-	* main.cpp
-	* 
-	* The main function.
-	* 
-	* Author: Cristiano Urban (https://crish4cks.net)
-	* Mail: cristiano[dot]urban[dot]slack[at]gmail[dot]com,
-	*       urban[dot]cristiano[dot]1[at]spes[dot]uniud[dot]it
-	* 
-	*/
-	
-	
-	#include <QApplication>
-	#include "mainwindow.h"
-	
-	int main(int argc, char *argv[]) {
-	    QApplication app(argc, argv);
-	    MainWindow window;
-	    window.show();
-	    return app.exec();
-	}
-	\end{lstlisting}
-	
 	
 	\chapter{Source code of some tests with the OSDK}
 	\begin{lstlisting}[language=C++, caption=main.cpp (position control)]
