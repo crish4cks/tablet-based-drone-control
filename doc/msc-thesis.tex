@@ -352,7 +352,7 @@
 		\label{figure:client_server_handshake}
 	\end{figure}
     This message marks the end of the handshake phase and carries some additional information that will be used by the server-side software. At this point the server replies by sending back to the client a message containing its own current status and if no errors occured, the two endpoints can start the real communication.
-    \subsection{Exchange of data}
+    \subsection{Exchange of data} \label{section:exchange_of_data}
     Suppose the server is waiting to receive a command. The client can send a message containing the command to be executed by the drone. The server receives this message and immediately sends a notification to the client informing it that its status has just changed to \textit{"BUSY"}. At this point the server processes the command and sends the right instructions to the drone \footnote{Here the OSDK APIs come into play} which executes them and then lets the server prosecute its execution flow. In the meantime, the client remains stuck waiting for the server to complete the task. Once finished, the server changes its status to \textit{"READY"} and sends back a notification to unlock the client and allow it to go on with the next command.\\
     This sequence of actions is shown in figure \ref{figure:client_server_exchange_data} and describes, albeit in a simplified way, how client and server communicate.
     \begin{figure}[h]
@@ -456,9 +456,27 @@
 	}
 	\end{verbatim}
 	\section{Server}
+	The server acts as an intermediary between the client and the drone. On one hand it takes care of receiving and interpreting the data sent by the client; on the other it sends commands to the drone using the Onboard SDK APIs. The communication model proposed in section \ref{section:exchange_of_data} is an intentionally simplified model, as it assumes that the server can be in only two states, which are "BUSY" or "READY". Actually, as will be explained in chapter \ref{chapter:scribbling_server}, the server consists of a slightly more complex state machine.
 	\subsection{Status messages}
+	Every time the server changes its own state, it sends to the client a status message which stands in as update notification. Like for the client, the message is made up of a JSON object containing a "status" parameter and further information in case of errors. Two possible examples of status messages, in absence of errors, are the following:
+	\begin{verbatim}
+	{
+	    "status":"BUSY"
+	}
+	
+	{
+	    "status":"READY"
+	}
+	\end{verbatim}
 	\subsection{Error codes and error messages}
 	Here are the error codes.
+	\begin{itemize}
+		\item NONE: no error condition, but useful for diagnosting network issues
+		\item JSON\_PARSE\_ERR: the parser indicates a malformed JSON object; also this kind of error could be useful to see if the network link works well
+		\item TAKE\_OFF\_ERR: the OSDK reports a failure during the take-off phase
+		\item MOVE\_ERR: the OSDK reports a failure during a drone move action
+		\item LANDING\_ERR: the OSDK reports a failure during the landing phase.
+	\end{itemize}
 	\begin{table}
 		\centering
 		\sffamily
@@ -520,7 +538,7 @@
 	\subsection{The AircraftSettings class}
 	
 	\newpage
-	\chapter{Scribbling Server}
+	\chapter{Scribbling Server} \label{chapter:scribbling_server}
 	\section{Features}
 	\section{Processing flow}
 	Diagram.
