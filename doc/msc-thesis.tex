@@ -208,7 +208,7 @@
 	The simplest way to perform a flight simulation is to use only the laptop assigned for simulations, together with the drone and the remote controller. In this way it is possible to observe on the screen the movements performed by the drone when this one is piloted manually.
 	\begin{figure}[h]
 		\centering
-		\includegraphics[scale=0.43]{./figures/hw_dev_platform.png}
+		\includegraphics[scale=0.42]{./figures/hw_dev_platform.png}
 		\caption{Hardware development platform}
 		\label{figure:hw_dev_platform}
 	\end{figure}\\
@@ -387,96 +387,109 @@
 	\subsubsection{"HANDSHAKE"}
 	The following JSON object shows a sample of the handshake message we talked about in subsection \ref{subsection:connection}. Here, the only relevant information is given by the "scaleFactor", needed to obtain the current height from ground of the drone after a manual take-off. The other fields, but "msgType", are redundant and are not considered in the server processing flow.
 	\begin{verbatim}
-	{
-	    "flightMode":"VERTICAL",
-	    "msgType":"HANDSHAKE",
-	    "scaleFactor":100,
-	    "x":0,
-	    "y":0,
-	    "z":928
-	}
+	    {
+	        "flightMode":"VERTICAL",
+	        "msgType":"HANDSHAKE",
+	        "scaleFactor":100,
+	        "x":0,
+	        "y":0,
+	        "z":928
+	    }
 	\end{verbatim}
 	\subsubsection{"TAKE\_OFF"}
 	This kind of message sends a take-off command to the server. Like for the handshake message, the only fields considered are "msgType" and "scaleFactor", the others are discarded.
 	\begin{verbatim}
-	{
-	    "flightMode":"VERTICAL",
-	    "msgType":"TAKE_OFF",
-	    "scaleFactor":100,
-	    "x":0,
-	    "y":0,
-	    "z":400
-	}
+	    {
+	        "flightMode":"VERTICAL",
+	        "msgType":"TAKE_OFF",
+	        "scaleFactor":100,
+	        "x":0,
+	        "y":0,
+	        "z":400
+	    }
 	\end{verbatim}
 	\subsubsection{"MOUSE\_EVENT"}
 	The first of the two JSON objects represents a left mouse button click event or a touch, in case we are using a touchscreen. The second one represents the corresponding release event. If the application field is the aerial writing, the "PRSD" event allows to draw the drone closer to a writing surface so that it can start writing on that surface using a marker or a color jet. The "RLSD" event ensures the drone is moved back to the initial distance from the surface, awaiting instructions. Here, all the fields are processed by the server-side software.
 	\begin{verbatim}
-	{
-	    "flightMode":"VERTICAL",
-	    "mouseLeftButton":"PRSD",
-	    "msgType":"MOUSE_EVENT",
-	    "scaleFactor":100,
-	    "x":0,
-	    "y":100,
-	    "z":500
-	}
+	    {
+	        "flightMode":"VERTICAL",
+	        "mouseLeftButton":"PRSD",
+	        "msgType":"MOUSE_EVENT",
+	        "scaleFactor":100,
+	        "x":0,
+	        "y":100,
+	        "z":500
+	    }
 	
-	{
-	    "flightMode":"VERTICAL",
-	    "mouseLeftButton":"RLSD",
-	    "msgType":"MOUSE_EVENT",
-	    "scaleFactor":100,
-	    "x":0,
-	    "y":153,
-	    "z":490
-	}
+	    {
+	        "flightMode":"VERTICAL",
+	        "mouseLeftButton":"RLSD",
+	        "msgType":"MOUSE_EVENT",
+	        "scaleFactor":100,
+	        "x":0,
+	        "y":153,
+	        "z":490
+	    }
 	\end{verbatim}
 	\subsubsection{"POSITION"}
 	During the writing phase on the drawing area, the movement of the cursor is sampled and the data is sent in real time to the server by means of "POSITION" type messages. Like the previous case, no fields are discarded.
 	\begin{verbatim}
-	{
-	    "flightMode":"VERTICAL",
-	    "msgType":"POSITION",
-	    "scaleFactor":100,
-	    "x":0,
-	    "y":149,
-	    "z":490
-	}
+	    {
+	        "flightMode":"VERTICAL",
+	        "msgType":"POSITION",
+	        "scaleFactor":100,
+	        "x":0,
+	        "y":149,
+	        "z":490
+	    }
 	\end{verbatim}
 	\subsubsection{"LANDING"}
 	This message simply sends a landing command to the server. Here, the only field to be considered is the message type.
 	\begin{verbatim}
-	{
-	    "flightMode":"VERTICAL",
-	    "msgType":"LANDING",
-	    "scaleFactor":100,
-	    "x":0,
-	    "y":153,
-	    "z":490
-	}
+	    {
+	        "flightMode":"VERTICAL",
+	        "msgType":"LANDING",
+	        "scaleFactor":100,
+	        "x":0,
+	        "y":153,
+	        "z":490
+	    }
 	\end{verbatim}
 	\section{Server}
 	The server acts as an intermediary between the client and the drone. On one hand it takes care of receiving and interpreting the data sent by the client; on the other it sends commands to the drone using the Onboard SDK APIs. The communication model proposed in section \ref{section:exchange_of_data} is an intentionally simplified model, as it assumes that the server can be in only two states, which are "BUSY" or "READY". Actually, as will be explained in chapter \ref{chapter:scribbling_server}, the server consists of a slightly more complex state machine.
 	\subsection{Status messages}
-	Every time the server changes its own state, it sends to the client a status message which stands in as update notification. Like for the client, the message is made up of a JSON object containing a "status" parameter and further information in case of errors. Two possible examples of status messages, in absence of errors, are the following:
+	Every time the server changes its own state, it sends to the client a status message which stands in as update notification. Like for the client, the message is made up of a JSON object containing a \emph{"status"} parameter and further information in case of errors. Two possible examples of status messages, in absence of errors, are the following:
 	\begin{verbatim}
-	{
-	    "status":"BUSY"
-	}
+	    {
+	        "status":"BUSY"
+	    }
 	
-	{
-	    "status":"READY"
-	}
+	    {
+	        "status":"READY"
+	    }
 	\end{verbatim}
 	\subsection{Error codes and error messages}
-	Here are the error codes.
+	If an error occurs, the server includes information about the type of error in the notification message. The fields included are the following:
 	\begin{itemize}
-		\item NONE: no error condition, but useful for diagnosting network issues
-		\item JSON\_PARSE\_ERR: the parser indicates a malformed JSON object; also this kind of error could be useful to see if the network link works well
-		\item TAKE\_OFF\_ERR: the OSDK reports a failure during the take-off phase
-		\item MOVE\_ERR: the OSDK reports a failure during a drone move action
-		\item LANDING\_ERR: the OSDK reports a failure during the landing phase.
+		\item \textbf{"errorCode"}: a non-negative integer value associated to the type of error.
+		\item \textbf{"errorMsg"}: a short string describing the type of error.
 	\end{itemize}
+    The complete list of the possible errors is shown in table \ref{table:server_error_codes}. A more detailed description of these errors is given here below:
+	\begin{itemize}
+		\item \textbf{NONE}: no error condition, but useful for diagnosting network issues
+		\item \textbf{JSON\_PARSE\_ERR}: the parser indicates a malformed JSON object; also this kind of error may be useful to see if the network link works well
+		\item \textbf{TAKE\_OFF\_ERR}: the OSDK reports a failure during the take-off phase
+		\item \textbf{MOVE\_ERR}: the OSDK reports a failure during a drone move action
+		\item \textbf{LANDING\_ERR}: the OSDK reports a failure during the landing phase.
+	\end{itemize}
+    For example, if a JSON\_PARSE\_ERR error occurs, the server will send back a message with the following content:
+    \begin{verbatim}
+    {
+        "status":"ERROR",
+        "errorCode":1,
+        "errorMsg":"JSON_PARSE_ERR"
+    }
+    \end{verbatim}
 	\begin{table}
 		\centering
 		\sffamily
@@ -489,7 +502,8 @@
 			3 & MOVE\_ERR\\
 			4 & LANDING\_ERR \\
 		\end{tabular}
-		\caption{Scribbling Server error codes and messages}
+		\caption{Server error codes and messages}
+		\label{table:server_error_codes}
 	\end{table}
 	
 	\newpage
