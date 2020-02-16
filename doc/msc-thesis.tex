@@ -510,10 +510,37 @@
 	\chapter{Onboard SDK APIs} \label{chapter:osdk}
 	Describe the APIs used on the onboard computer.
 	\section{Initial setup}
+	\begin{verbatim}
+	LinuxSetup linuxEnvironment(argc, argv);
+	vehicle = linuxEnvironment.getVehicle();
+	\end{verbatim}
 	\section{Control authority}
+	The control authority allows the user to obtain the authorization for the exclusive use of the drone. It can be acquired through the \emph{obtainCtrlAuthority} method:
+	\begin{verbatim}
+	    ACK::ErrorCode obtainCtrlAuthority(int timeout);
+	\end{verbatim}
+	The corresponding release operation is performed with the \emph{releaseCtrlAuthority} method:
+	\begin{verbatim}
+	    ACK::ErrorCode releaseCtrlAuthority(int timeout);
+	\end{verbatim}
+	The \textit{timeout} parameter indicates the time assigned to obtain the return value from the single method. In most cases, one second should be enough.\\
+	An example of usage of these two methods is the following:
+	\begin{verbatim}
+	    vehicle->obtainCtrlAuthority(1);
+	    
+	    // do something with the drone...
+	    
+	    vehicle->releaseCtrlAuthority(1);
+	\end{verbatim}
 	\section{Drone actions}
 	\subsection{Take off}
+	\begin{verbatim}
+	bool monitoredTakeoff(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
+	\end{verbatim}
 	\subsection{Landing}
+	\begin{verbatim}
+	bool monitoredLanding(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
+	\end{verbatim}
 	\subsection{Move}
 	Describe the two moveByPositionOffset methods (remember to add the listing on appendinx!).
 	\section{Telemetry data}
