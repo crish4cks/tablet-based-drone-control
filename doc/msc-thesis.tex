@@ -163,8 +163,7 @@
     \end{itemize}
 	On the first part of this thesis I will briefly talk about the current drone applications and the possible future developments (ch. 1).\\
 	Subsequently, I will dedicate a chapter to show some details on the hardware development platform used during the thesis work (ch. 2).\\
-	The third chapter will cover the software architecture of the project with a high level of abstraction.\\
-	The fourth chapter will describe the subset of the DJI \footnote{https://www.dji.com} Onboard SDK APIs used in this project.\\
+	The third chapter will cover the software architecture of the project with a high level of abstraction. The fourth chapter will describe the subset of the DJI \footnote{https://www.dji.com} Onboard Software Development Kit APIs \footnote{Application Programming Interfaces} used in this project.\\
 	The fifth and sixth chapters will try to go in more detail, analyzing the functionalities and the internal structure of client and server, as well as the most relevant portions of their source code.\\
 	Eventually, the seventh chapter will be dedicated to discuss the experimental results obtained from simulations and flight tests.\\ \\
 	All the material concerning the thesis work can be found on the following git repository: 
@@ -523,8 +522,8 @@
 	\begin{verbatim}
 	    ACK::ErrorCode releaseCtrlAuthority(int timeout);
 	\end{verbatim}
-	The \textit{timeout} parameter indicates the time assigned to obtain the return value from the single method. In most cases, one second should be enough.\\
-	An example of usage of these two methods is the following:
+	The \textit{timeout} parameter indicates the time assigned to obtain the return value from the single method. In most cases, one second should be enough. The return value is a struct of type \textit{ACK::ErrorCode}.\\
+	A simple usage example of the two methods is the following:
 	\begin{verbatim}
 	    vehicle->obtainCtrlAuthority(1);
 	    
@@ -532,6 +531,7 @@
 	    
 	    vehicle->releaseCtrlAuthority(1);
 	\end{verbatim}
+	The correct use of the control authority is very important to manage the way we want to drive the drone. If we are piloting the drone manually with the remote controller \footnote{the flight mode switch must be set to "F"} and we want to switch to API mode, we have to obtain the authority from APIs. Similarly, if we want to do the opposite, we have to release the control authority through the APIs in order to allow the remote controller to regain the control of the aircraft.
 	\section{Drone actions}
 	\subsection{Take off}
 	\begin{verbatim}
