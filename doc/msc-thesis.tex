@@ -509,9 +509,21 @@
 	\chapter{Onboard SDK APIs} \label{chapter:osdk}
 	Describe the APIs used on the onboard computer.
 	\section{Initial setup}
+	The setup procedure involves several phases:
+	\begin{itemize}
+		\item parse the configuration file
+		\item initialize the vehicle
+		\item activate the SDK
+	\end{itemize}
+	All these operations are fulfilled by declaring an object of type \emph{LinuxSetup}. At the time of creation, this object executes its own constructor, which in turn calls some public methods to complete the various setup phases. After doing this, we can get a pointer to an object of type \emph{Vehicle}, which will allow us to control the aircraft.
 	\begin{verbatim}
-	LinuxSetup linuxEnvironment(argc, argv);
-	vehicle = linuxEnvironment.getVehicle();
+	    LinuxSetup(int argc, char **argv, bool enableAdvancedSensing = false);
+	    DJI::OSDK::Vehicle* getVehicle();
+	\end{verbatim}
+	Here below is shown an example of setup procedure \footnote{for more details refer to "Onboard-SDK/sample/platform/linux/common/dji\_linux\_helpers.cpp"}:
+	\begin{verbatim}
+	    LinuxSetup linuxEnvironment(argc, argv);
+	    vehicle = linuxEnvironment.getVehicle();
 	\end{verbatim}
 	\section{Control authority}
 	The control authority allows the user to obtain the authorization for the exclusive use of the drone. It can be acquired through the \emph{obtainCtrlAuthority} method:
@@ -523,7 +535,7 @@
 	    ACK::ErrorCode releaseCtrlAuthority(int timeout);
 	\end{verbatim}
 	The \textit{timeout} parameter indicates the time assigned to obtain the return value from the single method. In most cases, one second should be enough. The return value is a struct of type \textit{ACK::ErrorCode}.\\
-	A simple usage example of the two methods is the following:
+	A simple usage example of the two methods is the following \footnote{for more details refer to "Onboard-SDK/osdk-core/api/inc/dji\_vehicle.cpp"}:
 	\begin{verbatim}
 	    vehicle->obtainCtrlAuthority(1);
 	    
@@ -535,11 +547,11 @@
 	\section{Drone actions}
 	\subsection{Take off}
 	\begin{verbatim}
-	bool monitoredTakeoff(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
+	    bool monitoredTakeoff(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
 	\end{verbatim}
 	\subsection{Landing}
 	\begin{verbatim}
-	bool monitoredLanding(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
+	    bool monitoredLanding(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
 	\end{verbatim}
 	\subsection{Move}
 	Describe the two moveByPositionOffset methods (remember to add the listing on appendinx!).
