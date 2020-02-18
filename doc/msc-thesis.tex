@@ -548,7 +548,7 @@
 	The Onboard SDK provides some helpful additions \footnote{the sources are located in "Onboard-SDK/sample/platform/linux/flight-control/"} to the core APIs to try to simplify the drone control operations. These functions are built on top of \emph{Control}, \emph{Broadcast} and \emph{Subscription} classes.
 	\subsection{Take-off}
 	The take-off phase consists of arming the motors and bringing the drone to a fixed height of about 1,2 meters with respect to the ground.\\
-	These operations are performed by the \emph{monitoredTakeOff} method.
+	These operations are performed by the \emph{monitoredTakeOff} function.
 	\begin{verbatim}
 	    bool monitoredTakeoff(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
 	\end{verbatim}
@@ -558,21 +558,21 @@
 	        // Success 
 	    }
 	    else {
-	        // Error
+	        // Failure
 	    }
 	\end{verbatim}
 	\subsection{Landing}
-	The landing phase allows the drone to move vertically downwards until it reaches the ground. Once this is done, the motors are disarmed. These operations are performed by the \emph{monitoredLanding} method.
+	The landing phase allows the drone to move vertically downwards until it reaches the ground. Once this is done, the motors are disarmed. These operations are performed by the \emph{monitoredLanding} function.
 	\begin{verbatim}
 	    bool monitoredLanding(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
 	\end{verbatim}
-	The method can be used in the following way: 
+	The function can be used in the following way: 
 	\begin{verbatim}
 	    if(monitoredLanding(vehiclePtr)) {
 	        // Success 
 	    }
 	    else {
-	        // Error
+	        // Failure
 	    }
 	\end{verbatim}
 	\subsection{Move}
@@ -657,7 +657,7 @@
 	\subsection{External libraries}
 	Apart from the OSDK, I used two other libraries.
 	\subsubsection{TCP socket library}
-	Socketlib \autocite{socketlib} is an open source library, developed by Professor Pier Luca Montessoro \footnote{http://www.montessoro.it/}, which aim is to provide some C functions to simplify the use of Unix sockets. The library allows to write both TCP and UDP \footnote{User Datagram Protocol} client/server applications with a minimal code footprint.
+	Socketlib \autocite{socketlib} is an open source library, developed by Professor Pier Luca Montessoro \footnote{http://www.montessoro.it/}, which aim is to provide a set of C functions to simplify the use of Unix sockets. The library allows to write both TCP and UDP \footnote{User Datagram Protocol} client/server applications with a minimal code footprint. The Scribbling Server makes use of some of the functions based on the TCP protocol.
 	\subsubsection{JSON parser}
 	\subsection{Initialization}
 	\subsection{Connection handshake}
