@@ -468,7 +468,7 @@
 	    }
 	\end{verbatim}
 	\subsection{Error codes and error messages}
-	If an error occurs, the server includes information about the type of error in the notification message. The fields included are the following:
+	If an error occurs, the server includes some information about the type of error in the notification message. The fields included are the following:
 	\begin{itemize}
 		\item \textbf{"errorCode"}: a non-negative integer value associated to the type of error.
 		\item \textbf{"errorMsg"}: a short string describing the type of error.
@@ -507,7 +507,7 @@
 	
 	\newpage
 	\chapter{Onboard SDK APIs} \label{chapter:osdk}
-	Describe the APIs used on the onboard computer.
+	This chapter describes the subset of APIs integrated into the server-side application executed on the onboard computer. This subset of APIs involves control actions and functions for retrieving feedback data from the drone. As we will see shortly, the use of these functionalities requires a basic initial setup and the control authority on the aircraft.
 	\section{Initial setup}
 	The setup procedure involves several phases:
 	\begin{itemize}
@@ -530,7 +530,7 @@
 	\begin{verbatim}
 	    ACK::ErrorCode obtainCtrlAuthority(int timeout);
 	\end{verbatim}
-	The corresponding release operation is performed with the \emph{releaseCtrlAuthority} method:
+	The corresponding release operation is performed by the \emph{releaseCtrlAuthority} method:
 	\begin{verbatim}
 	    ACK::ErrorCode releaseCtrlAuthority(int timeout);
 	\end{verbatim}
@@ -545,15 +545,38 @@
 	\end{verbatim}
 	The correct use of the control authority is very important to manage the way we want to drive the drone. If we are piloting the drone manually with the remote controller \footnote{the flight mode switch must be set to "F"} and we want to switch to API mode, we have to obtain the authority from APIs. Similarly, if we want to do the opposite, we have to release the control authority through the APIs in order to allow the remote controller to regain the control of the aircraft.
 	\section{Drone actions}
-	\subsection{Take off}
+	The Onboard SDK provides some helpful additions \footnote{the sources are located in "Onboard-SDK/sample/platform/linux/flight-control/"} to the core APIs to try to simplify the drone control operations. These functions are built on top of \emph{Control}, \emph{Broadcast} and \emph{Subscription} classes.
+	\subsection{Take-off}
+	The take-off phase consists of arming the motors and bringing the drone to a fixed height of about 1,2 meters with respect to the ground.\\
+	These operations are performed by the \emph{monitoredTakeOff} method.
 	\begin{verbatim}
 	    bool monitoredTakeoff(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
 	\end{verbatim}
+	Since the return value is a boolean, it can be used in this way:
+	\begin{verbatim}
+	    if(monitoredTakeoff(vehiclePtr)) {
+	        // Success 
+	    }
+	    else {
+	        // Error
+	    }
+	\end{verbatim}
 	\subsection{Landing}
+	The landing phase allows the drone to move vertically downwards until it reaches the ground. Once this is done, the motors are disarmed. These operations are performed by the \emph{monitoredLanding} method.
 	\begin{verbatim}
 	    bool monitoredLanding(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
 	\end{verbatim}
+	The method can be used in the following way: 
+	\begin{verbatim}
+	    if(monitoredLanding(vehiclePtr)) {
+	        // Success 
+	    }
+	    else {
+	        // Error
+	    }
+	\end{verbatim}
 	\subsection{Move}
+	The original code of the OSDK provides a function to...\\
 	Describe the two moveByPositionOffset methods (remember to add the listing on appendinx!).
 	\section{Telemetry data}
 	\subsection{Current position}
