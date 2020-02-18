@@ -576,7 +576,7 @@
 	    }
 	\end{verbatim}
 	\subsection{Move}
-	The OSDK provides a function called \emph{moveByPositionOffset} whose aim is to move the drone from one point to another according to the coordinates offsets passed as arguments. This function controls the position of the drone and, at the same time, obtains a feedback on its position by using the telemetry. The prototype is shown here below:
+	The OSDK provides a function called \emph{moveByPositionOffset} whose aim is to move the drone from one point to another according to the coordinate offsets passed as arguments \footnote{offsets are relative displacements expressed in meters}. This function controls the position of the drone and, at the same time, obtains a feedback on its position by using the telemetry. The prototype is shown here below:
 	\begin{verbatim}
 	    bool moveByPositionOffset(Vehicle *vehicle, 
 	                              float xOffsetDesired,
@@ -596,7 +596,7 @@
 	        // Failure   
 	    }
 	\end{verbatim}
-	The algorithm under the hood consists of implementing a basic receding horizon control on the position. There is a while loop to change the drone position, obtain the remaining distance from the target point with respect to the current position and check if that remaining distance is lower than a given threshold. If this last condition is matched and no errors occur, the while loop ends and the function returns an ACK::SUCCESS.\\
+	The algorithm under the hood consists of implementing a basic receding horizon control on the position. There is a while loop to change the drone position, update the remaining distance from the target point with respect to the current position and check if that remaining distance is lower than a given threshold. If this last condition is matched and no errors occur, the while loop ends and the function returns an ACK::SUCCESS.\\
 	After some flight simulations I noticed that this function works fine only when the aircraft is moved on the x-y plane, but it doesn't work very well when moving on the y-z plane. In fact, in this last case, if we try to draw a figure through the client, the result on the simulator window will be the same figure, but flattened with respect to the z axis. This suggests to us how the z axis is treated as a separate case with respect to the other two axes.\\ \\
 	Describe the two moveByPositionOffset methods (remember to add the listing on appendinx!) =>> Vanilla source code!
 	\section{Telemetry data}
