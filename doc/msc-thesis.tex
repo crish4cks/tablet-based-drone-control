@@ -576,7 +576,7 @@
 	    }
 	\end{verbatim}
 	\subsection{Move}
-	The original code of the OSDK provides a function called \emph{moveByPositionOffset} whose aim is to move the drone from one point to another according to the coordinates offsets passed as arguments. This function controls the position of the drone and, at the same time, obtains a feedback on its position by using the telemetry. The prototype is shown here below:
+	The OSDK provides a function called \emph{moveByPositionOffset} whose aim is to move the drone from one point to another according to the coordinates offsets passed as arguments. This function controls the position of the drone and, at the same time, obtains a feedback on its position by using the telemetry. The prototype is shown here below:
 	\begin{verbatim}
 	    bool moveByPositionOffset(Vehicle *vehicle, 
 	                              float xOffsetDesired,
@@ -586,7 +586,7 @@
 	                              float posThresholdInM,
 	                              float yawThresholdInDeg);
 	\end{verbatim}
-	\emph{posThresholdInM} and \emph{yawThresholdInDeg} are not mandatory arguments \footnote{the default values for these arguments are stored in flight\_control\_sample.hpp}. Furhtermore, the \emph{yawDesired} argument can be set to zero, since we are not interested in making the drone turn on itself. The return argument can assume two possible values: \textit{ACK::SUCCESS}, equal to 0 or \textit{ACK::FAILURE}, equal to 1 \footnote{these variables are defined in "Onboard-SDK/osdk-core/api/src/dji\_ack.cpp"}.\\
+	\emph{posThresholdInM} and \emph{yawThresholdInDeg} are not mandatory arguments \footnote{the default values for these arguments are stored in flight\_control\_sample.hpp}. Furhtermore, the \emph{yawDesired} argument can be set to zero, if we are not interested in making the drone turn on itself. The return argument can assume two possible values: \textit{ACK::SUCCESS}, equal to 0 or \textit{ACK::FAILURE}, equal to 1 \footnote{these variables are defined in "Onboard-SDK/osdk-core/api/src/dji\_ack.cpp"}.\\
 	A basic usage of the function may be the following one:
 	\begin{verbatim}
 	    if(!moveByPositionOffset(vehiclePtr, xOffset, yOffset, zOffset, 0)) {
@@ -596,13 +596,12 @@
 	        // Failure   
 	    }
 	\end{verbatim}
-	After some flight simulations I noticed that this function works fine when the aircraft is moved only on the x-y plane, but it doesn't work very well when moving on the y-z plane. In fact, in this last case, if we try to draw a figure through the client, the result on the simulator window will be the same figure, but flattened with respect to the z axis. This suggests to us how the z axis is treated as a separate case with respect to the other two axes.\\ \\
-	Describe the two moveByPositionOffset methods (remember to add the listing on appendinx!)
+	After some flight simulations I noticed that this function works fine only when the aircraft is moved on the x-y plane, but it doesn't work very well when moving on the y-z plane. In fact, in this last case, if we try to draw a figure through the client, the result on the simulator window will be the same figure, but flattened with respect to the z axis. This suggests to us how the z axis is treated as a separate case with respect to the other two axes.\\ \\
+	Describe the two moveByPositionOffset methods (remember to add the listing on appendinx!) =>> Vanilla source code!
 	\section{Telemetry data}
 	\subsection{Current position}
 	\subsection{Flight status}
 	
-	\newpage
 	\chapter{Scribbling Client}
 	\section{Features}
 	\section{User interface}
