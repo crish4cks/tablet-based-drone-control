@@ -523,7 +523,7 @@
 	Here below is shown an example of setup procedure \footnote{for more details refer to "Onboard-SDK/sample/platform/linux/common/dji\_linux\_helpers.cpp"}:
 	\begin{verbatim}
 	    LinuxSetup linuxEnvironment(argc, argv);
-	    vehicle = linuxEnvironment.getVehicle();
+	    vehiclePtr = linuxEnvironment.getVehicle();
 	\end{verbatim}
 	\section{Control authority}
 	The control authority allows the user to obtain the authorization for the exclusive use of the drone. It can be acquired through the \emph{obtainCtrlAuthority} method:
@@ -537,18 +537,18 @@
 	The \textit{timeout} parameter indicates the time assigned to obtain the return value from the single method. In most cases, one second should be enough. The return value is a struct of type \textit{ACK::ErrorCode}.\\
 	A simple usage example of the two methods is the following \footnote{for more details refer to "Onboard-SDK/osdk-core/api/inc/dji\_vehicle.cpp"}:
 	\begin{verbatim}
-	    vehicle->obtainCtrlAuthority(1);
+	    vehiclePtr->obtainCtrlAuthority(1);
 	    
 	    // do something with the drone...
 	    
-	    vehicle->releaseCtrlAuthority(1);
+	    vehiclePtr->releaseCtrlAuthority(1);
 	\end{verbatim}
 	The correct use of the control authority is very important to manage the way we want to drive the drone. If we are piloting the drone manually with the remote controller \footnote{the flight mode switch must be set to "F"} and we want to switch to API mode, we have to obtain the authority from APIs. Similarly, if we want to do the opposite, we have to release the control authority through the APIs in order to allow the remote controller to regain the control of the aircraft.
 	\section{Drone actions}
 	The Onboard SDK provides some helpful additions \footnote{the sources are located in "Onboard-SDK/sample/platform/linux/flight-control/"} to the core APIs to try to simplify the drone control operations. These functions are built on top of \emph{Control}, \emph{Broadcast} and \emph{Subscription} classes.
 	\subsection{Take-off}
 	The take-off phase consists of arming the motors and bringing the drone to a fixed height of about 1,2 meters with respect to the ground.\\
-	These operations are performed by the \emph{monitoredTakeOff} function.
+	These operations are performed by the \emph{monitoredTakeOff} function:
 	\begin{verbatim}
 	    bool monitoredTakeoff(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
 	\end{verbatim}
@@ -562,7 +562,7 @@
 	    }
 	\end{verbatim}
 	\subsection{Landing}
-	The landing phase allows the drone to move vertically downwards until it reaches the ground. Once this is done, the motors are disarmed. These operations are performed by the \emph{monitoredLanding} function.
+	The landing phase allows the drone to move vertically downwards until it reaches the ground. Once this is done, the motors are disarmed. These operations are performed by the \emph{monitoredLanding} function:
 	\begin{verbatim}
 	    bool monitoredLanding(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
 	\end{verbatim}
@@ -578,7 +578,7 @@
 	\subsection{Move}
 	The OSDK provides a function called \emph{moveByPositionOffset} whose aim is to move the drone from one point to another according to the coordinate offsets passed as arguments \footnote{offsets are relative displacements expressed in meters}. This function controls the position of the drone and, at the same time, obtains a feedback on its position by using the telemetry. The prototype is shown here below:
 	\begin{verbatim}
-	    bool moveByPositionOffset(Vehicle *vehicle, 
+	    bool moveByPositionOffset(Vehicle *vehiclePtr, 
 	                              float xOffsetDesired,
 	                              float yOffsetDesired, 
 	                              float zOffsetDesired,
@@ -603,15 +603,15 @@
 	\subsection{Current position}
 	\begin{verbatim}
 	    Telemetry::GlobalPosition currentBroadcastGP;
-	    currentBroadcastGP = vehicle->broadcast->getGlobalPosition();
+	    currentBroadcastGP = vehiclePtr->broadcast->getGlobalPosition();
 	\end{verbatim}
 	\subsection{Flight status}
 	\begin{verbatim}
-	    vehicle->broadcast->getStatus().flight
+	    vehiclePtr->broadcast->getStatus().flight
 	\end{verbatim}
 	Example of usage:
 	\begin{verbatim}
-	    if(vehicle->broadcast->getStatus().flight < 
+	    if(vehiclePtr->broadcast->getStatus().flight < 
 	       DJI::OSDK::VehicleStatus::M100FlightStatus::TAKEOFF) 
 	    {
 	       // The DJI M100 is currently on ground
