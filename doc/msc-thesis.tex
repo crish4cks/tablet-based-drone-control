@@ -597,12 +597,26 @@
 	    }
 	\end{verbatim}
 	The algorithm under the hood consists of implementing a basic receding horizon control on position. A while loop is used to change the drone position, update the remaining distance from the target point with respect to the current position and check if that remaining distance is lower than a given threshold. If this last condition is matched and no errors occur, the while loop ends and the function returns an \textit{ACK::SUCCESS}.\\
-	After some flight simulations I noticed that this function works fine only when the aircraft is moved on the x-y plane, but it doesn't work very well when moving on the y-z plane. In fact, in this last case, if we try to draw a figure using the client, the result on the simulator window will be the same figure, but "flattened" with respect to the z axis. This suggests that the z axis is treated as a separate case with respect to the other two axes.\\
-	In order to try to solve this issue, I've modified the vanilla source code of flight\_control\_sample.hpp and flight\_control\_sample.cpp by adding a new function to control the drone velocity. I temporary called it \emph{moveByPositionOffset} \footnote{a source code listing is shown in Appendix \ref{appendix:osdk_tests}} and renamed the orginal one to \emph{moveByPositionOffsetOrig}, since their main structure is mostly the same. 
+	After some flight simulations I noticed that this function worked fine only when the aircraft was moved on the x-y plane, but it didn't work very well when moving on the y-z plane. In fact, in this last case, if we try to draw a figure using the client, the result on the simulator window will be the same figure, but "flattened" with respect to the z axis. This suggests that the z axis is treated as a separate case with respect to the other two axes.\\
+	In order to try to solve this issue, I modified the vanilla source code of flight\_control\_sample.hpp and flight\_control\_sample.cpp by adding a new function to control the drone velocity. I temporary called it \emph{moveByPositionOffset} \footnote{a source code listing is shown in Appendix \ref{appendix:osdk_tests}} and renamed the orginal one to \emph{moveByPositionOffsetOrig}, since their main structure is mostly the same. 
 	\section{Telemetry data}
 	\subsection{Current position}
+	\begin{verbatim}
+	    Telemetry::GlobalPosition currentBroadcastGP;
+	    currentBroadcastGP = vehicle->broadcast->getGlobalPosition();
+	\end{verbatim}
 	\subsection{Flight status}
-	
+	\begin{verbatim}
+	    vehicle->broadcast->getStatus().flight
+	\end{verbatim}
+	Example of usage:
+	\begin{verbatim}
+	    if(vehicle->broadcast->getStatus().flight < 
+	       DJI::OSDK::VehicleStatus::M100FlightStatus::TAKEOFF) 
+	    {
+	       // The DJI M100 is currently on ground
+	    }
+	\end{verbatim}
 	\chapter{Scribbling Client}
 	\section{Features}
 	\section{User interface}
