@@ -74,34 +74,34 @@ int main(int argc, char** argv) {
 
     switch (inputChar) {
         case 'a':
-            moveByPositionOffset(vehicle, 0, 2, 0, 0);
-            moveByPositionOffset(vehicle, -2, 0, 0, 0);
-            moveByPositionOffset(vehicle, 0, -2, 0, 0);
-            moveByPositionOffset(vehicle, 2, 0, 0, 0);
+            moveByPositionOffsetOrig(vehicle, 0, 2, 0, 0);
+            moveByPositionOffsetOrig(vehicle, -2, 0, 0, 0);
+            moveByPositionOffsetOrig(vehicle, 0, -2, 0, 0);
+            moveByPositionOffsetOrig(vehicle, 2, 0, 0, 0);
             break;
         case 'b':
-            moveByPositionOffset(vehicle, 0, 2, 0, 0);
+            moveByPositionOffsetOrig(vehicle, 0, 2, 0, 0);
             sleep(5);
-            moveByPositionOffset(vehicle, -2, 0, 0, 0);
+            moveByPositionOffsetOrig(vehicle, -2, 0, 0, 0);
             sleep(5);
-            moveByPositionOffset(vehicle, 0, -2, 0, 0);
+            moveByPositionOffsetOrig(vehicle, 0, -2, 0, 0);
             sleep(5);
-            moveByPositionOffset(vehicle, 2, 0, 0, 0);
+            moveByPositionOffsetOrig(vehicle, 2, 0, 0, 0);
             break;
         case 'c':
-            moveByPositionOffset(vehicle, 0, 0, 2, 0);
-            moveByPositionOffset(vehicle, 0, 2, 0, 0);
-            moveByPositionOffset(vehicle, 0, 0, -2, 0);
-            moveByPositionOffset(vehicle, 0, -2, 0, 0);
+            moveByPositionOffsetOrig(vehicle, 0, 0, 2, 0);
+            moveByPositionOffsetOrig(vehicle, 0, 2, 0, 0);
+            moveByPositionOffsetOrig(vehicle, 0, 0, -2, 0);
+            moveByPositionOffsetOrig(vehicle, 0, -2, 0, 0);
             break;
         case 'd':
-            moveByPositionOffset(vehicle, 0, 0, 2, 0);
+            moveByPositionOffsetOrig(vehicle, 0, 0, 2, 0);
             sleep(5);
-            moveByPositionOffset(vehicle, 0, 2, 0, 0);
+            moveByPositionOffsetOrig(vehicle, 0, 2, 0, 0);
             sleep(5);
-            moveByPositionOffset(vehicle, 0, 0, -2, 0);
+            moveByPositionOffsetOrig(vehicle, 0, 0, -2, 0);
             sleep(5);
-            moveByPositionOffset(vehicle, 0, -2, 0, 0);
+            moveByPositionOffsetOrig(vehicle, 0, -2, 0, 0);
             break;
         default:
             break;
