@@ -267,7 +267,7 @@
     	\label{figure:remote_controller}
     \end{figure}
 
-    \section{Simulator}
+    \section{Simulator} \label{section:dji_assistant}
 	DJI Assistant 2 is a graphical interface including several features, such as motors test, firmware update, SDK settings and flight data collection. Here below are shown some screenshots.\\
 	The \textit{Enable API Control} checkbox (figure \ref{figure:dji_assistant_2_6}) must be enabled in order to allow the drone to communicate with the onboard computer. We can take advantage of this setting only when the flight mode switch of the remote controller is set to \emph{F-Mode}.\\
 	The PC Assistant also includes a 3D flight simulator. It can be launched through the \textit{Simulator} section by clicking on \textit{Open} and \textit{Start Simulating} buttons (see figures \ref{figure:dji_assistant_2_3} and \ref{figure:dji_assistant_2_4}).\\
@@ -522,8 +522,14 @@
 	\end{verbatim}
 	Here below is shown an example of setup procedure \footnote{for more details refer to "Onboard-SDK/sample/platform/linux/common/dji\_linux\_helpers.cpp"}:
 	\begin{verbatim}
-	    LinuxSetup linuxEnvironment(argc, argv);
-	    vehiclePtr = linuxEnvironment.getVehicle();
+	    int main(int argc, char *argv[]) {
+	        Vehicle *vehiclePtr;
+	        ...
+	        LinuxSetup linuxEnvironment(argc, argv);
+	        vehiclePtr = linuxEnvironment.getVehicle();
+	        ...
+	        return 0;
+	    }
 	\end{verbatim}
 	\section{Control authority}
 	The control authority allows the user to obtain the authorization for the exclusive use of the drone. It can be acquired through the \emph{obtainCtrlAuthority} method:
@@ -597,26 +603,47 @@
 	    }
 	\end{verbatim}
 	The algorithm under the hood consists of implementing a basic receding horizon control on position. A while loop is used to change the drone position, update the remaining distance from the target point with respect to the current position and check if that remaining distance is lower than a given threshold. If this last condition is matched and no errors occur, the while loop ends and the function returns an \textit{ACK::SUCCESS}.\\
-	After some flight simulations I noticed that this function worked fine only when the aircraft was moved on the x-y plane, but it didn't work very well when moving on the y-z plane. In fact, in this last case, if we try to draw a figure using the client, the result on the simulator window will be the same figure, but "flattened" with respect to the z axis. This suggests that the z axis is treated as a separate case with respect to the other two axes.\\
+	After some flight simulations I noticed that this function worked fine only when the aircraft was moved on the x-y plane, but it didn't work very well when moving on the y-z plane. In fact, in this last case, if we try to draw a figure using the client, the result on the simulator window will be the same figure, but "flattened" with respect to the z axis. This suggests that the z axis is treated as a separate case with respect to the other two axes. From a physical point of view it makes sense, because a vertical movement requires a greater force than a horizontal one to counteract the force of gravity.\\
 	In order to try to solve this issue, I modified the vanilla source code of flight\_control\_sample.hpp and flight\_control\_sample.cpp by adding a new function to control the drone velocity. I temporary called it \emph{moveByPositionOffset} \footnote{a source code listing is shown in Appendix \ref{appendix:osdk_tests}} and renamed the orginal one to \emph{moveByPositionOffsetOrig}, since their main structure is mostly the same. 
 	\section{Telemetry data}
+	The DJI Matrice 100 integrates a telemetry system able to provide real-time sensors measurements and send back status data using a broadcast mechanism. This kind of communication system sends data packets at a preconfigured frequency \footnote{see section \ref{section:dji_assistant}, figure \ref{figure:dji_assistant_2_6}}.
 	\subsection{Current position}
+	Let's say we want to know the current position and the height of our aircraft. This information can be obtained by using the \emph{getGlobalPosition} method:
 	\begin{verbatim}
+	    Telemetry::GlobalPosition DataBroadcast::getGlobalPosition()
+	\end{verbatim}
+	This method returns a struct containing various data including, for example, latitude, longitude and height \footnote{for more details refer to "Onboard-SDK/osdk-core/api/inc/dji\_telemetry.hpp" and "Onboard-SDK/osdk-core/api/src/dji\_broadcast.cpp"}. Here is a sample code snippet:  
+	\begin{verbatim}
+	    Vehicle *vehiclePtr;
 	    Telemetry::GlobalPosition currentBroadcastGP;
+	    float height, lat, lon;
+	    
 	    currentBroadcastGP = vehiclePtr->broadcast->getGlobalPosition();
+	    
+	    lat = currentBroadcastGP.latitude;
+	    lon = currentBroadcastGP.longitude;
+	    height = currentBroadcastGP.height;
 	\end{verbatim}
+	Latitude and longitude are expressed in radians, the height in meters.
 	\subsection{Flight status}
+	Another interesting feature is the possibility to know the drone flight status. This is very important because it enables the synchronization of the server state machine when we switch from manual control to API mode, as we will see in chapter \ref{chapter:scribbling_server}. We can obtain the current flight status of our aircraft using the \emph{getStatus} method:
 	\begin{verbatim}
-	    vehiclePtr->broadcast->getStatus().flight
+	    Telemetry::Status DataBroadcast::getStatus()
 	\end{verbatim}
-	Example of usage:
+	This method returns a struct of type \textit{Telemetry::Status}. The only thing to do is to read the \textit{flight} field. We can perform these operations in one shot:
 	\begin{verbatim}
-	    if(vehiclePtr->broadcast->getStatus().flight < 
+	    Vehicle *vehiclePtr;
+	    int flightStatus = vehiclePtr->broadcast->getStatus().flight;
+	\end{verbatim}
+	A possible application of the flight status may be the one shown here below \footnote{for more detail refer to "Onboard-SDK/osdk-core/api/inc/dji\_status.hpp"}:
+	\begin{verbatim}
+	    if(vehiclePtr->broadcast->getStatus().flight >= 
 	       DJI::OSDK::VehicleStatus::M100FlightStatus::TAKEOFF) 
 	    {
-	       // The DJI M100 is currently on ground
+	       // The DJI M100 is currently in air
 	    }
 	\end{verbatim}
+	Like for the previous section, more details can be found by analyzing the source code of dji\_telemetry.hpp and dji\_broadcast.cpp.
 	\chapter{Scribbling Client}
 	\section{Features}
 	\section{User interface}
