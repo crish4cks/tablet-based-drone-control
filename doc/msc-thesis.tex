@@ -608,9 +608,9 @@
 	\section{Telemetry data}
 	The DJI Matrice 100 integrates a telemetry system able to provide real-time sensors measurements and send back status data using a broadcast mechanism. This kind of communication system sends data packets at a preconfigured frequency \footnote{see section \ref{section:dji_assistant}, figure \ref{figure:dji_assistant_2_6}}.
 	\subsection{Current position}
-	Let's say we want to know the current position and the height of our aircraft. This information can be obtained by using the \emph{getGlobalPosition} method:
+	Let's say we want to know the current position and the height of our aircraft. These information can be obtained by using the \emph{getGlobalPosition} method:
 	\begin{verbatim}
-	    Telemetry::GlobalPosition DataBroadcast::getGlobalPosition()
+	    Telemetry::GlobalPosition DataBroadcast::getGlobalPosition();
 	\end{verbatim}
 	This method returns a struct containing various data including, for example, latitude, longitude and height \footnote{for more details refer to "Onboard-SDK/osdk-core/api/inc/dji\_telemetry.hpp" and "Onboard-SDK/osdk-core/api/src/dji\_broadcast.cpp"}. Here is a sample code snippet:  
 	\begin{verbatim}
@@ -626,9 +626,9 @@
 	\end{verbatim}
 	Latitude and longitude are expressed in radians, the height in meters.
 	\subsection{Flight status}
-	Another interesting feature is the possibility to know the drone flight status. This is very important because it enables the synchronization of the server state machine when we switch from manual control to API mode, as we will see in chapter \ref{chapter:scribbling_server}. We can obtain the current flight status of our aircraft using the \emph{getStatus} method:
+	Another interesting feature is the possibility to know the drone flight status. This is very important because it enables the synchronization of the server state machine when we switch from manual control to API mode, as we will see in chapter \ref{chapter:scribbling_server}. We can obtain the current flight status of our aircraft by using the \emph{getStatus} method:
 	\begin{verbatim}
-	    Telemetry::Status DataBroadcast::getStatus()
+	    Telemetry::Status DataBroadcast::getStatus();
 	\end{verbatim}
 	This method returns a struct of type \textit{Telemetry::Status}. The only thing to do is to read the \textit{flight} field. We can perform these operations in one shot:
 	\begin{verbatim}
