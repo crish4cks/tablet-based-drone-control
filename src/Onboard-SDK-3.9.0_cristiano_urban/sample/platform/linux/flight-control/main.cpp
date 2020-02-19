@@ -38,76 +38,87 @@ using namespace DJI::OSDK;
 using namespace DJI::OSDK::Telemetry;
 
 int main(int argc, char** argv) {
-    // Initialize variables
-    int functionTimeout = 1;
+  // Initialize variables
+  int functionTimeout = 1;
 
-    // Setup OSDK.
-    LinuxSetup linuxEnvironment(argc, argv);
-    Vehicle* vehicle = linuxEnvironment.getVehicle();
-    if (vehicle == NULL) {
-      std::cout << "Vehicle not initialized, exiting.\n";
-      return -1;
-    }
-
-    // Obtain Control Authority
-    vehicle->obtainCtrlAuthority(functionTimeout);
-
-    // Display interactive prompt
-    std::cout
-        << "Available commands:"
-        << std::endl;
-    std::cout
-        << "[a] 2x2 square [x-y] [POSITION_CTRL_TEST]"
-        << std::endl;
-    std::cout
-        << "[b] 2x2 square [x-y] [POSITION_CTRL_TEST + sleep(5)]"
-        << std::endl;
-    std::cout
-        << "[c] 2x2 square [y-z] [POSITION_CTRL_TEST]"
-        << std::endl;
-    std::cout
-        << "[d] 2x2 square [y-z] [POSITION_CTRL_TEST + sleep(5)]"
-        << std::endl;
-     
-    char inputChar;
-    std::cin >> inputChar;
-
-    switch (inputChar) {
-        case 'a':
-            moveByPositionOffset(vehicle, 0, 2, 0, 0);
-            moveByPositionOffset(vehicle, -2, 0, 0, 0);
-            moveByPositionOffset(vehicle, 0, -2, 0, 0);
-            moveByPositionOffset(vehicle, 2, 0, 0, 0);
-            break;
-        case 'b':
-            moveByPositionOffset(vehicle, 0, 2, 0, 0);
-            sleep(5);
-            moveByPositionOffset(vehicle, -2, 0, 0, 0);
-            sleep(5);
-            moveByPositionOffset(vehicle, 0, -2, 0, 0);
-            sleep(5);
-            moveByPositionOffset(vehicle, 2, 0, 0, 0);
-            break;
-        case 'c':
-            moveByPositionOffset(vehicle, 0, 0, 2, 0);
-            moveByPositionOffset(vehicle, 0, 2, 0, 0);
-            moveByPositionOffset(vehicle, 0, 0, -2, 0);
-            moveByPositionOffset(vehicle, 0, -2, 0, 0);
-            break;
-        case 'd':
-            moveByPositionOffset(vehicle, 0, 0, 2, 0);
-            sleep(5);
-            moveByPositionOffset(vehicle, 0, 2, 0, 0);
-            sleep(5);
-            moveByPositionOffset(vehicle, 0, 0, -2, 0);
-            sleep(5);
-            moveByPositionOffset(vehicle, 0, -2, 0, 0);
-            break;
-        default:
-            break;
+  // Setup OSDK.
+  LinuxSetup linuxEnvironment(argc, argv);
+  Vehicle* vehicle = linuxEnvironment.getVehicle();
+  if (vehicle == NULL) {
+    std::cout << "Vehicle not initialized, exiting.\n";
+    return -1;
   }
-  
-  // Release Control Authority
-  vehicle->releaseCtrlAuthority(functionTimeout);
+
+  // Obtain Control Authority
+  vehicle->obtainCtrlAuthority(functionTimeout);
+
+  // Display interactive prompt
+  std::cout
+      << "| Available commands:                                            |"
+      << std::endl;
+  std::cout
+      << "| [a] Monitored Takeoff + Landing                                |"
+      << std::endl;
+  std::cout
+      << "| [b] Monitored Takeoff + Position Control + Landing             |"
+      << std::endl;
+  std::cout << "| [c] Monitored Takeoff + Position Control + Force Landing "
+               "Avoid Ground  |"
+            << std::endl;
+
+  char inputChar;
+  std::cin >> inputChar;
+
+  switch (inputChar) {
+    case 'a':
+      monitoredTakeoff(vehicle);
+      monitoredLanding(vehicle);
+      break;
+    case 'b':
+      monitoredTakeoff(vehicle);
+      moveByPositionOffset(vehicle, 0, 6, 6, 30);
+      moveByPositionOffset(vehicle, 6, 0, -3, -30);
+      moveByPositionOffset(vehicle, -6, -6, 0, 0);
+      monitoredLanding(vehicle);
+      break;
+
+    /*! @NOTE: case 'c' only support for m210 V2*/
+    case 'c':
+      /*! Turn off rtk switch */
+      ErrorCode::ErrorCodeType ret;
+      ret = vehicle->flightController->setRtkEnableSync(
+          FlightController::RtkEnabled::RTK_DISABLE, 1);
+      if (ret != ErrorCode::SysCommonErr::Success) {
+        DSTATUS("Turn off rtk switch failed, ErrorCode is:%8x", ret);
+      } else {
+        DSTATUS("Turn off rtk switch successfully");
+      }
+
+      /*!  Take off */
+      monitoredTakeoff(vehicle);
+
+      /*! Move to higher altitude */
+      moveByPositionOffset(vehicle, 0, 0, 30, 0);
+
+      /*! Move a short distance*/
+      moveByPositionOffset(vehicle, 10, 0, 0, -30);
+
+      /*! Set aircraft current position as new home location */
+      setNewHomeLocation(vehicle);
+
+      /*! Set new go home altitude */
+      setGoHomeAltitude(vehicle, 50);
+
+      /*! Move to another position */
+      moveByPositionOffset(vehicle, 40, 0, 0, 0);
+
+      /*! go home and  confirm landing */
+      goHomeAndConfirmLanding(vehicle, 1);
+      break;
+
+    default:
+      break;
+  }
+
   return 0;
 }
