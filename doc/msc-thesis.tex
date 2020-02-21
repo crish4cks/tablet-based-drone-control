@@ -524,9 +524,12 @@
 	\begin{verbatim}
 	    int main(int argc, char *argv[]) {
 	        Vehicle *vehiclePtr;
-	        ...
 	        LinuxSetup linuxEnvironment(argc, argv);
 	        vehiclePtr = linuxEnvironment.getVehicle();
+	        if(vehiclePtr == NULL) {
+	            printf("Vehicle not initialized, exiting.\n");
+	            exit(1);
+	        }
 	        ...
 	        return 0;
 	    }
@@ -617,22 +620,22 @@
 	    Vehicle *vehiclePtr;
 	    Telemetry::GlobalPosition currentBroadcastGP;
 	    float height, lat, lon;
-	    
+	    ...
 	    currentBroadcastGP = vehiclePtr->broadcast->getGlobalPosition();
-	    
 	    lat = currentBroadcastGP.latitude;
 	    lon = currentBroadcastGP.longitude;
 	    height = currentBroadcastGP.height;
 	\end{verbatim}
 	Latitude and longitude are expressed in radians, the height in meters.
 	\subsection{Flight status}
-	Another interesting feature is the possibility to know the drone flight status. This is very important because it enables the synchronization of the server state machine when we switch from manual control to API mode, as we will see in chapter \ref{chapter:scribbling_server}. We can obtain the current flight status of our aircraft by using the \emph{getStatus} method:
+	Another interesting feature is the possibility to know the drone flight status. This is very important because it enables the synchronization of the server state machine when we switch from manual control to API mode and vice versa, as we will see in chapter \ref{chapter:scribbling_server}. We can obtain the current flight status of our aircraft by using the \emph{getStatus} method:
 	\begin{verbatim}
 	    Telemetry::Status DataBroadcast::getStatus();
 	\end{verbatim}
 	This method returns a struct of type \textit{Telemetry::Status}. The only thing to do is to read the \textit{flight} field. We can perform these operations in one shot:
 	\begin{verbatim}
 	    Vehicle *vehiclePtr;
+	    ...
 	    int flightStatus = vehiclePtr->broadcast->getStatus().flight;
 	\end{verbatim}
 	A possible application of the flight status may be the one shown here below \footnote{for more detail refer to "Onboard-SDK/osdk-core/api/inc/dji\_status.hpp"}:
@@ -640,7 +643,7 @@
 	    if(vehiclePtr->broadcast->getStatus().flight >= 
 	       DJI::OSDK::VehicleStatus::M100FlightStatus::TAKEOFF) 
 	    {
-	       // The DJI M100 is currently in air
+	       // The M100 is currently in air
 	    }
 	\end{verbatim}
 	Like for the previous section, more details can be found by analyzing the source code of dji\_telemetry.hpp and dji\_broadcast.cpp.
@@ -724,8 +727,9 @@
 	\subsection{External libraries}
 	Apart from the OSDK, I used two other libraries.
 	\subsubsection{TCP socket library}
-	Socketlib \autocite{socketlib} is an open source library, developed by Professor Pier Luca Montessoro \footnote{http://www.montessoro.it/}, which aim is to provide a set of C functions to simplify the use of Unix sockets. The library allows to write both TCP and UDP \footnote{User Datagram Protocol} client/server applications with a minimal code footprint. The Scribbling Server makes use of some of the functions based on the TCP protocol.
+	Socketlib \autocite{socketlib} is an open source library, developed by Professor Pier Luca Montessoro \footnote{http://www.montessoro.it/}, which aim is to provide a set of C functions to simplify the use of Unix sockets. The library allows to write both TCP and UDP \footnote{User Datagram Protocol} client/server applications with a minimal code footprint. The Scribbling Server makes use of some of the TCP functions provided by this library.
 	\subsubsection{JSON parser}
+	Given the constraints regarding the available storage space on the onboard computer, the choice of the JSON parser has fallen on the jsmn library \autocite{jsmn}. This library is made of one single header file and doesn't need superfluous dependencies.
 	\subsection{Initialization}
 	\subsection{Connection handshake}
 	Send back the current status to the client also checking if a manual take-off or landing operation has occured.
