@@ -162,7 +162,7 @@
     	\item one or more batteries.
     \end{itemize}
 	On the first part of this thesis I will briefly talk about the current drone applications and the possible future developments (ch. 1).\\
-	Subsequently, I will dedicate a chapter to show some details on the hardware development platform used during the thesis work (ch. 2).\\
+	Subsequently, I will dedicate a chapter to show some details on the hardware platform used during the thesis development period (ch. 2).\\
 	The third chapter will cover the software architecture of the project with a high level of abstraction. The fourth chapter will describe the subset of the DJI \footnote{https://www.dji.com} Onboard Software Development Kit APIs \footnote{Application Programming Interfaces} used in this project.\\
 	The fifth and sixth chapters will try to go in more detail, analyzing the functionalities and the internal structure of client and server, as well as the most relevant portions of their source code.\\
 	Eventually, the seventh chapter will be dedicated to discuss the experimental results obtained from simulations and flight tests.\\ \\
@@ -729,7 +729,7 @@
 	\subsubsection{TCP socket library}
 	Socketlib \autocite{socketlib} is an open source library, developed by Professor Pier Luca Montessoro \footnote{http://www.montessoro.it/}, which aim is to provide a set of C functions to simplify the use of Unix sockets. The library allows to write both TCP and UDP \footnote{User Datagram Protocol} client/server applications with a minimal code footprint. The Scribbling Server makes use of some of the TCP functions provided by this library.
 	\subsubsection{JSON parser}
-	Given the constraints regarding the available storage space on the onboard computer, the choice of the JSON parser has fallen on the jsmn library \autocite{jsmn}. This library is made of one single header file and doesn't need superfluous dependencies.
+	Given the constraints regarding the available storage space on the onboard computer, the choice of the JSON parser has fallen on the jsmn library, created by Serge Zaitsev \autocite{jsmn}. This library is made of one single header file and doesn't need superfluous dependencies.
 	\subsection{Initialization}
 	\subsection{Connection handshake}
 	Send back the current status to the client also checking if a manual take-off or landing operation has occured.
@@ -3321,9 +3321,9 @@
 	        }
 	
 	        if (std::abs(xOffsetRemaining) < posThresholdInM &&
-	        std::abs(yOffsetRemaining) < posThresholdInM &&
-	        std::abs(zOffsetRemaining) < posThresholdInM &&
-	        std::abs(yawInRad - yawDesiredRad) < yawThresholdInRad)
+	            std::abs(yOffsetRemaining) < posThresholdInM &&
+	            std::abs(zOffsetRemaining) < posThresholdInM &&
+	            std::abs(yawInRad - yawDesiredRad) < yawThresholdInRad)
 	        {
 	            //! 1. We are within bounds; start incrementing our 
 	            //! in-bound counter
