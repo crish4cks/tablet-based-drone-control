@@ -10,16 +10,17 @@
 
 % Matematica
 \usepackage{amsmath}
+\usepackage{cases}
 
 % Immagini
 \usepackage{graphicx}
 
 % Tabelle
 \usepackage[table]{xcolor}
-\rowcolors{2}{gray!15}{white}
+%\rowcolors{2}{gray!15}{white}
 \newcommand{\head}[1]{%
 	\textcolor{white}{\textbf{#1}}}
-\renewcommand{\arraystretch}{1.5}
+%\renewcommand{\arraystretch}{1.5}
 \definecolor{capri}{rgb}{0.0, 0.75, 1.0}
 
 % Diagrammi
@@ -490,15 +491,19 @@
     }
     \end{verbatim}
 	\begin{table}
+		\renewcommand{\arraystretch}{1.5}		
 		\centering
 		\sffamily
 		\begin{tabular}{cc}
 			\rowcolor{orange}
 			\head{Error code} & \head{Error message} \\
+			\rowcolor{gray!15}
 			0 & NONE\\
 			1 & JSON\_PARSE\_ERR\\
+			\rowcolor{gray!15}
 			2 & TAKE\_OFF\_ERR\\
 			3 & MOVE\_ERR\\
+			\rowcolor{gray!15}
 			4 & LANDING\_ERR \\
 		\end{tabular}
 		\caption{Server error codes and messages}
@@ -648,6 +653,7 @@
 	\end{verbatim}
 	Like for the previous section, more details can be found by analyzing the source code of dji\_telemetry.hpp and dji\_broadcast.cpp.
 	\chapter{Scribbling Client}
+	
 	\section{Features}
 	\section{User interface}
 	Started from scribble area example.
@@ -711,14 +717,17 @@
 	\end{figure}
 	
 	\begin{table}
+		\renewcommand{\arraystretch}{1.5}
 		\centering
 		\sffamily
 		\begin{tabular}{cc}
 			\rowcolor{capri}
 			\head{State} & \head{Short description} \\
 			INIT & Initial state, drone on ground \\
+			\rowcolor{gray!15}
 			BUSY & Drone performing a task \\
 			READY & Drone in air, waiting for a command\\
+			\rowcolor{gray!15}
 			ERROR & Error state \\
 		\end{tabular}
 		\caption{Scribbling Server states}
@@ -736,13 +745,80 @@
 	\subsection{JSON parsing}
 	Data is stored in structs.
 	\subsection{Coordinates transformation}
+	The coordinates transformation section is represented by the following code portion:
+	\begin{verbatim}
+	    // Coordinate transformation from pixels to meters 
+	    if(strcmp(dataRcvd.flightMode, "VERTICAL") == 0) {    // y-z plane
+	        x_offset = 0.0;
+	        y_offset = 
+	                   (dataRcvd.currentCoords.y - dataRcvd.previousCoords.y) / 
+	                   dataRcvd.scaleFactor;
+	        z_offset = 
+	                   (dataRcvd.currentCoords.z - dataRcvd.previousCoords.z) / 
+	                   dataRcvd.scaleFactor;
+	    }  
+	    else {                                                // x-y plane
+	         x_offset = 
+	                    (-dataRcvd.currentCoords.y + dataRcvd.previousCoords.y) / 
+	                    dataRcvd.scaleFactor;
+	         y_offset = 
+	                    (dataRcvd.currentCoords.x - dataRcvd.previousCoords.x) / 
+	                    dataRcvd.scaleFactor;
+	         z_offset = 0.0;
+	    }
+	\end{verbatim}
+	\subsubsection{x-y plane}
+	\begin{figure}[ht]
+		\centering
+	    \begin{tikzpicture}	
+	        \draw[thick,->] (0,0) -- (3,0) node[anchor=north west] {x axis};
+	        \draw[thick,->] (0,0) -- (0,-3) node[anchor=north west] {y axis};
+	        \begin{scope}[shift={(7,-3)}]
+	            \draw[thick,->] (0,0) -- (3,0) node[anchor=north west] {y axis};
+	            \draw[thick,->] (0,0) -- (0,3) node[anchor=south east] {x axis};
+	        \end{scope}	
+	    \end{tikzpicture}
+	    \caption{The Qt reference system (on left) and the drone one (on right)}
+	    \label{figure:x_y_reference}
+	\end{figure}
+    Abbiamo una rotazione di 90 gradi in senso antiorario del sistema di riferimento.
+    \begin{equation}
+    d = \mathcal{R} q
+    \end{equation}
+    \begin{equation}
+    d = 
+    \begin{bmatrix}
+     x_{drone} \\
+     y_{drone}
+    \end{bmatrix}
+    \end{equation}
+    \begin{equation}
+    \begin{bmatrix}
+    x_{drone} \\
+    y_{drone}
+    \end{bmatrix}=
+    \begin{bmatrix}
+    \cos \theta & -\sin \theta  \\
+    \sin \theta & \cos \theta
+    \end{bmatrix}
+    \begin{bmatrix}
+    x_{qt} \\
+    y_{qt}
+    \end{bmatrix}
+    \end{equation}
+    \subsubsection{y-z plane}
+    For the y-z plane there is no need to perform any transformation, because it has already been done by the client. The only thing to do is to calculate the offsets:
+    \begin{numcases}{}
+    \text{xOffset [m]} = \text{0}\\  	
+    \text{yOffset [m]} = \frac{\text{(yNew - yOld) [px]}}{\text{scaleFactor [px/m]}}\\
+    \text{zOffset [m]} = \frac{\text{(zNew - zOld) [px]}}{\text{scaleFactor [px/m]}}
+    \end{numcases}
+    
 	\subsection{Performing an action}
 	\subsection{Error handling}
 	\subsection{Logging functionalities}
 	\subsection{Dummy Server}
 	
-	
-	\newpage
 	\chapter{Experimental results}
 	Describe first a simple test, like the 2x2 square and then the tests done with the GUI.
 	\section{Simulations}
