@@ -652,9 +652,25 @@
 	    }
 	\end{verbatim}
 	Like for the previous section, more details can be found by analyzing the source code of dji\_telemetry.hpp and dji\_broadcast.cpp.
-	\chapter{Scribbling Client}
 	
+	\chapter{Scribbling Client}
+	The first part of this chapter shows some information about the Scribbling Client user interface. Then, a second part is dedicated to the explanation of the most relevant portions of the client source code.
 	\section{Features}
+	The Scribbling Client allows to:
+	\begin{itemize}
+		\item select the drone working surface orientation ([x-y] for a surface parallel to the ground or [y-z] for a surface orthogonal to the ground)
+		\item perform a take-off bringing the drone to the initial desired height
+		\item perform a landing operation
+		\item make the drone reproduce in the real world a trajectory traced on the drawing area by the user
+		\item automatically recognize manual take-off and landing operations by querying the server located on the onboard computer.
+	\end{itemize}
+    In addition, it provides:
+    \begin{itemize}
+    	\item an indicator showing the TCP connection status with the server
+    	\item an indicator showing the current working surface orientation
+    	\item a LED indicator showing the current server status
+    	\item in case of error, a pop-up window with the error code and the corresponding description.
+    \end{itemize}
 	\section{User interface}
 	Started from scribble area example.
 	\subsection{Main window}
@@ -714,6 +730,8 @@
 		(busy) edge[above] node [rotate=-90] {failure} (error)
 		(ready) edge[bend left, below] node{move, landing} (busy);
 		\end{tikzpicture}
+		\caption{The Scribbling Server state machine diagram}
+		\label{figure:scribbling_server_state_machine}
 	\end{figure}
 	
 	\begin{table}
@@ -738,7 +756,7 @@
 	\subsubsection{TCP socket library}
 	Socketlib \autocite{socketlib} is an open source library, developed by Professor Pier Luca Montessoro \footnote{http://www.montessoro.it/}, which aim is to provide a set of C functions to simplify the use of Unix sockets. The library allows to write both TCP and UDP \footnote{User Datagram Protocol} client/server applications with a minimal code footprint. The Scribbling Server makes use of some of the TCP functions provided by this library.
 	\subsubsection{JSON parser}
-	Given the constraints regarding the available storage space on the onboard computer, the choice of the JSON parser has fallen on the jsmn library, created by Serge Zaitsev \autocite{jsmn}. This library is made of one single header file and doesn't need superfluous dependencies.
+	Given the constraints regarding the available storage space on the onboard computer, the choice of the JSON parser has fallen on the Jsmn library, created by Serge Zaitsev \autocite{jsmn}. This library is made of one single header file and doesn't need superfluous dependencies.
 	\subsection{Initialization}
 	\subsection{Connection handshake}
 	Send back the current status to the client also checking if a manual take-off or landing operation has occured.
@@ -771,30 +789,40 @@
 	\begin{figure}[ht]
 		\centering
 	    \begin{tikzpicture}	
-	        \draw[thick,->] (0,0) -- (3,0) node[anchor=north west] {x axis};
-	        \draw[thick,->] (0,0) -- (0,-3) node[anchor=north west] {y axis};
+	        \draw[thick,->] (0,0) node[anchor=north west] {(0,0)} -- (3,0) node[anchor=north west] {x \textsubscript{qt}};
+	        \draw[thick,->] (0,0) -- (0,-3) node[anchor=north west] {y \textsubscript{qt}};
 	        \begin{scope}[shift={(7,-3)}]
-	            \draw[thick,->] (0,0) -- (3,0) node[anchor=north west] {y axis};
-	            \draw[thick,->] (0,0) -- (0,3) node[anchor=south east] {x axis};
+	            \draw[thick,->] (0,0) node[anchor=south west] {(0,0)} -- (3,0) node[anchor=north west] {y \textsubscript{drone}};
+	            \draw[thick,->] (0,0) -- (0,3) node[anchor=south east] {x \textsubscript{drone}};
 	        \end{scope}	
 	    \end{tikzpicture}
-	    \caption{The Qt reference system (on left) and the drone one (on right)}
+	    \caption{The Qt coordinate system (on left) and the drone one (on right)}
 	    \label{figure:x_y_reference}
 	\end{figure}
     Abbiamo una rotazione di 90 gradi in senso antiorario del sistema di riferimento.
+    \begin{numcases}{}
+    x_{drone} = -y_{qt}\\
+    y_{drone} = x_{qt}
+    \end{numcases}
     \begin{equation}
     d = \mathcal{R} q
     \end{equation}
     \begin{equation}
     d = 
     \begin{bmatrix}
-     x_{drone} \\
+     x_{drone}\\
      y_{drone}
+    \end{bmatrix}
+    \quad
+    q =
+    \begin{bmatrix}
+    x_{qt}\\
+    y_{qt}
     \end{bmatrix}
     \end{equation}
     \begin{equation}
     \begin{bmatrix}
-    x_{drone} \\
+    x_{drone}\\
     y_{drone}
     \end{bmatrix}=
     \begin{bmatrix}
@@ -806,12 +834,17 @@
     y_{qt}
     \end{bmatrix}
     \end{equation}
+    \begin{numcases}{}  	
+    \text{xOffset [m]} = \frac{\text{(- yDroneNew + yDroneOld) [px]}}{\text{scaleFactor [px/m]}}\\
+    \text{yOffset [m]} = \frac{\text{(xDroneNew - xDroneOld) [px]}}{\text{scaleFactor [px/m]}}\\
+    \text{zOffset [m]} = \text{0}
+    \end{numcases}
     \subsubsection{y-z plane}
     For the y-z plane there is no need to perform any transformation, because it has already been done by the client. The only thing to do is to calculate the offsets:
     \begin{numcases}{}
     \text{xOffset [m]} = \text{0}\\  	
-    \text{yOffset [m]} = \frac{\text{(yNew - yOld) [px]}}{\text{scaleFactor [px/m]}}\\
-    \text{zOffset [m]} = \frac{\text{(zNew - zOld) [px]}}{\text{scaleFactor [px/m]}}
+    \text{yOffset [m]} = \frac{\text{(yDroneNew - yDroneOld) [px]}}{\text{scaleFactor [px/m]}}\\
+    \text{zOffset [m]} = \frac{\text{(zDroneNew - zDroneOld) [px]}}{\text{scaleFactor [px/m]}}
     \end{numcases}
     
 	\subsection{Performing an action}
