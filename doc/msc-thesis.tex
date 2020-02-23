@@ -21,7 +21,10 @@
 \newcommand{\head}[1]{%
 	\textcolor{white}{\textbf{#1}}}
 %\renewcommand{\arraystretch}{1.5}
+
+% Colori personalizzati
 \definecolor{capri}{rgb}{0.0, 0.75, 1.0}
+\definecolor{myyellow}{rgb}{0.8, 0.8, 0.0}
 
 % Diagrammi
 \usepackage{tikz}
@@ -654,7 +657,7 @@
 	Like for the previous section, more details can be found by analyzing the source code of dji\_telemetry.hpp and dji\_broadcast.cpp.
 	
 	\chapter{Scribbling Client}
-	The first part of this chapter shows some information about the Scribbling Client user interface. Then, a second part is dedicated to the explanation of the most relevant portions of the client source code.
+	The first part of this chapter shows some information about the Scribbling Client user interface. A second part is dedicated to the explanation of the most relevant portions of the client source code.
 	\section{Features}
 	The Scribbling Client allows to:
 	\begin{itemize}
@@ -672,15 +675,25 @@
     	\item a pop-up window with an error code and the corresponding description, in case of error.
     \end{itemize}
 	\section{User interface}
-The client user interface makes use of the Qt libraries and has been developed taking the "Scribble Example" \footnote{https://doc.qt.io/qt-5/qtwidgets-widgets-scribble-example.html} as a starting point. Network functionalities have been added to transmit data to the server and other widgets have been integrated to allow the user to take the best from the interface. The building instructions for the Qt libraries and the Scribbling Client are reported in Appendix \ref{appendix:build_qt5} and Appendix \ref{appendix:build_scribbling_client} respectively.
+    The client user interface makes use of the Qt libraries and has been developed taking the "Scribble Example" \footnote{https://doc.qt.io/qt-5/qtwidgets-widgets-scribble-example.html} as a starting point. Network functionalities have been added to transmit data to the server and other widgets have been integrated to allow the user to take the best from the interface. The building instructions for the Qt libraries and the Scribbling Client are reported in Appendix \ref{appendix:build_qt5} and Appendix \ref{appendix:build_scribbling_client} respectively.
 	\subsection{Main window}
+	The main window looks like figure \ref{figure:scribbling_client}. Going from top to bottom we can notice the presence of a menu bar, a sort of status bar containing various indicators and a white drawing area.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.65]{./figures/scribbling_client_mod.png}
 		\caption{The main window}
 		\label{figure:scribbling_client}
 	\end{figure}
+    The menu bar allows the user to change some settings concerning the drawing area, access the network and aircraft configuration windows and perform actions such as, for example, take-off and landing.
+    In the status bar, positioned immediately below, there are three indicators:
+    \begin{itemize}
+    	\item on the right end, a coloured string indicating the connection status with the server
+    	\item in the middle, a symbol indicating the drone working surface orientation
+    	\item on the left end, a sort of LED showing the current server status.
+    \end{itemize}
+    The done working surface can be parallel (\textbf{[x-y]}) or orthogonal (\textbf{[y-z]}) with respect to the ground. The LED indicator becomes \textcolor{green}{green} when the server is waiting for a command, \textcolor{red}{red} when the server is busy and emits a \textcolor{myyellow}{yellow} blinking light if an error occurs.
 	\subsection{Network settings}
+	The Network Settings window can be opened by clicking on the \emph{Options} voice of the top menu bar: \textit{\underline{O}ptions} $\rightarrow$ \textit{\underline{N}etwork \underline{S}ettings...}
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.65]{./figures/network_settings.png}
@@ -688,6 +701,7 @@ The client user interface makes use of the Qt libraries and has been developed t
 		\label{figure:network_settings}
 	\end{figure}
 	\subsection{Aircraft settings}
+	We can open the Aircraft settings window by clicking on the \emph{Aircraft} voice: \textit{\underline{A}ircraft} $\rightarrow$ \textit{\underline{S}ettings...}
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.65]{./figures/aircraft_settings.png}
