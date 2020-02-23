@@ -671,11 +671,11 @@
     \begin{itemize}
     	\item an indicator showing the TCP connection status with the server
     	\item an indicator showing the current working surface orientation
-    	\item a LED indicator showing the current server status
+    	\item a LED \footnote{to be more precise, a virtual LED, since we are not considering an electronic device} indicator showing the current server status
     	\item a pop-up window with an error code and the corresponding description, in case of error.
     \end{itemize}
 	\section{User interface}
-    The client user interface makes use of the Qt libraries and has been developed taking the "Scribble Example" \footnote{https://doc.qt.io/qt-5/qtwidgets-widgets-scribble-example.html} as a starting point. Network functionalities have been added to transmit data to the server and other widgets have been integrated to allow the user to take the best from the interface. The building instructions for the Qt libraries and the Scribbling Client are reported in Appendix \ref{appendix:build_qt5} and Appendix \ref{appendix:build_scribbling_client} respectively.
+    The client user interface makes use of the Qt libraries and has been developed taking the "Scribble Example" \footnote{https://doc.qt.io/qt-5/qtwidgets-widgets-scribble-example.html} as a starting point. Network functionalities have been added to transmit data to the server and other widgets have been integrated to allow the user to obtain the best from the interface. The building instructions for the Qt libraries and the Scribbling Client are reported in Appendix \ref{appendix:build_qt5} and Appendix \ref{appendix:build_scribbling_client} respectively.
 	\subsection{Main window}
 	The main window looks like figure \ref{figure:scribbling_client}. Going from top to bottom we can notice the presence of a menu bar, a sort of status bar containing various indicators and a white drawing area.
 	\begin{figure}[h]
@@ -691,9 +691,10 @@
     	\item in the middle, a symbol indicating the drone working surface orientation
     	\item on the left end, a sort of LED showing the current server status.
     \end{itemize}
-    The done working surface can be parallel (\textbf{[x-y]}) or orthogonal (\textbf{[y-z]}) with respect to the ground. The LED indicator becomes \textcolor{green}{green} when the server is waiting for a command, \textcolor{red}{red} when the server is busy and emits a \textcolor{myyellow}{yellow} blinking light if an error occurs.
+    The drone working surface can be parallel (\textbf{[x-y]}) or orthogonal (\textbf{[y-z]}) with respect to the ground. The LED indicator becomes \textcolor{green}{green} when the server is waiting for a command, \textcolor{red}{red} when the server is busy and emits a \textcolor{myyellow}{yellow} blinking light if an error occurs. As you can easily guess, the server status and the aircraft state are linked to each other.
 	\subsection{Network settings}
-	The Network Settings window can be opened by clicking on the \emph{Options} voice of the top menu bar: \textit{\underline{O}ptions} $\rightarrow$ \textit{\underline{N}etwork \underline{S}ettings...}
+	The \emph{Network Settings} window can be opened by clicking on the \emph{Options} voice of the top menu bar: \textit{\underline{O}ptions} $\rightarrow$ \textit{\underline{N}etwork \underline{S}ettings...}\\
+	Regarding the server, also known as Scribbling Server, we can configure the IP address, the TCP port and the scale factor. On the client side, the only parameter to be set is the cursor sampling factor. This value defines the amount of points to be transmitted to the server for a given displacement of the cursor on the drawing area. For example, if we set it to 5, it means that while we are tracing a trajectory on our drawing area, only one point every five is sent to the server. This is very important because allows, in some way, to modulate the communication overhead between the two endpoints.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.65]{./figures/network_settings.png}
@@ -701,13 +702,14 @@
 		\label{figure:network_settings}
 	\end{figure}
 	\subsection{Aircraft settings}
-	We can open the Aircraft settings window by clicking on the \emph{Aircraft} voice: \textit{\underline{A}ircraft} $\rightarrow$ \textit{\underline{S}ettings...}
+	We can access the \emph{Aircraft settings} window by clicking on the \emph{Aircraft} voice: \textit{\underline{A}ircraft} $\rightarrow$ \textit{\underline{S}ettings...}
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.65]{./figures/aircraft_settings.png}
 		\caption{The aircraft settings window}
 		\label{figure:aircraft_settings}
 	\end{figure}
+    
 	\section{Code overview}
 	\subsection{The Qt 5 library}
 	Brief description of the functionalities provided by the library.
