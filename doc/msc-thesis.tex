@@ -697,7 +697,7 @@
 	Regarding the server, also known as Scribbling Server, we can configure the IP address, the TCP port and the scale factor. On the client side, the only parameter to be set is the cursor sampling factor. This value defines the amount of points to be transmitted to the server for a given displacement of the cursor on the drawing area. For example, if we set it to 5, it means that while we are tracing a trajectory on our drawing area, only one point every five is sent to the server. This is very important because allows, in some way, to modulate the communication overhead between the two endpoints.
 	\begin{figure}[h]
 		\centering
-		\includegraphics[scale=0.65]{./figures/network_settings.png}
+		\includegraphics[scale=0.6]{./figures/network_settings.png}
 		\caption{The network settings window}
 		\label{figure:network_settings}
 	\end{figure}
@@ -705,11 +705,17 @@
 	We can access the \emph{Aircraft settings} window by clicking on the \emph{Aircraft} voice: \textit{\underline{A}ircraft} $\rightarrow$ \textit{\underline{S}ettings...}
 	\begin{figure}[h]
 		\centering
-		\includegraphics[scale=0.65]{./figures/aircraft_settings.png}
+		\includegraphics[scale=0.6]{./figures/aircraft_settings.png}
 		\caption{The aircraft settings window}
 		\label{figure:aircraft_settings}
 	\end{figure}
-    
+    The configuration parameters provided by this widget are the flight mode and the initial height after a take-off. The first one sets the desired orientation for the drone working surface, the second one defines the measure of the initial height that must be reached by the aircraft immediately after a take-off operation. If the working surface is the x-y plane, the cursor tooltip shows the pixel coordinate values assuming the top-left corner of the drawing area as the origin of the reference system. If, on the other hand, the working surface is the y-z plane, the reference point for measuring pixel values is the bottom-left corner of the drawing area. The bottom of the drawing area corresponds to the initial height set through the interface. For example, if we set an initial height of 4 meters and the scale factor is equal to 100 px/m, the bottom of the drawing area corresponds to 400 pixels. So, if we move the aircraft vertically of, let's say, 3 meters after take-off, on the drawing area we will see a corresponding height value of 300 + 400 = 700 pixels.
+    \subsubsection{Caveats}
+    The choice of the y-z plane as working surface implies two important considerations: 
+    \begin{enumerate}
+    	\item the window size should be kept fixed during a simulation or an outdoors flight
+    	\item in case of manual take-off, the initial height must be set according to the one reached by the aircraft.
+    \end{enumerate}
 	\section{Code overview}
 	\subsection{The Qt 5 library}
 	Brief description of the functionalities provided by the library.
