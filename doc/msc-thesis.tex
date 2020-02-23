@@ -533,10 +533,10 @@
 	        vehiclePtr = linuxEnvironment.getVehicle();
 	        if(vehiclePtr == NULL) {
 	            printf("Vehicle not initialized, exiting.\n");
-	            exit(1);
+	            exit(EXIT_FAILURE);
 	        }
 	        ...
-	        return 0;
+	        return EXIT_SUCCESS;
 	    }
 	\end{verbatim}
 	\section{Control authority}
@@ -672,7 +672,7 @@
     	\item a pop-up window with an error code and the corresponding description, in case of error.
     \end{itemize}
 	\section{User interface}
-	Started from scribble area example.
+The client user interface makes use of the Qt libraries and has been developed taking the "Scribble Example" \footnote{https://doc.qt.io/qt-5/qtwidgets-widgets-scribble-example.html} as a starting point. Network functionalities have been added to transmit data to the server and other widgets have been integrated to allow the user to take the best from the interface. The building instructions for the Qt libraries and the Scribbling Client are reported in Appendix \ref{appendix:build_qt5} and Appendix \ref{appendix:build_scribbling_client} respectively.
 	\subsection{Main window}
 	\begin{figure}[h]
 		\centering
@@ -2708,7 +2708,7 @@
 	        exit(EXIT_FAILURE);
 	    }
 	
-	    return 0;
+	    return EXIT_SUCCESS;
 	}
 	
 	
@@ -3699,7 +3699,7 @@
 	<connection_name> <wifi_interface>
 	\end{verbatim}
 	This kind of solution has been successfully tested on GNU/Linux Slackware 14.2 x86\_64 with NetworkManager version 1.8.4. The script may come in handy in case DJI decides to release a more recent image of the operating system running on the Manifold. 
-	\chapter{How to install the Qt 5 library on GNU/Linux Ubuntu}
+	\chapter{How to install the Qt 5 library on GNU/Linux Ubuntu} \label{appendix:build_qt5}
 	The Qt 5 library can be installed with the following steps:\\
 	\begin{itemize}
         \item{Install \textbf{build-essential} and \textbf{libgl1-mesa-dev}}: 
@@ -3730,7 +3730,7 @@
     
     \chapter{How to build Scribbling Client, Scribbling Server and the Dummy Server from sources}
     Here below I describe the steps needed to build client and server from sources. Bear in mind that the procedures covered on these sections have been tested and used only on Linux operating systems. To be more precise, the Scribbling Client and the Dummy server could be ported also on other operating systems like Microsoft Windows, for example. Conversely, the Scribbling Server makes use of some OSDK APIs which are intended only for Linux systems.
-    \section{Scribbling Client}
+    \section{Scribbling Client} \label{appendix:build_scribbling_client}
     In order to build the client it is necessary to have previously installed the Qt 5 library. A version greater than or equal to the 5.9.6 should be fine for this purpose.\\
     First of all, if not present, create a project file called \textbf{scribbling\_client.pro} with the following content:
     \begin{lstlisting}[language=bash, caption=scribbling\_client.pro]
