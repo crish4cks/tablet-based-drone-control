@@ -730,9 +730,9 @@
 	\subsection{The Qt 5 library}
 	Qt \footnote{https://www.qt.io/} is an open source widget library for creating graphical user interfaces and multi-platform applications. It can be used on all major desktop platforms and on most mobile and embedded platforms. The Scribbling Client makes use of the Qt 5 libraries and requires the GCC C++ compiler \footnote{https://gcc.gnu.org/} to be installed. The Qt library is written in C++, therefore basic C++ skills are required to develop Qt applications but, at the same time, there are some new concepts that need to be explained, because preparatory for the understanding of the client source code.
 	\subsubsection{Default coordinate system}
-	The default Qt coordinate system for a drawing area has its origin on the top-left corner of that area. The class responsible to control the coordinate system is called \emph{QPainter} \footnote{https://doc.qt.io/qt-5/qpainter.html}. 
+	The default Qt coordinate system for a drawing area has its origin on the top-left corner of that area. The abscissa axis assumes increasing positive values when we move from left to right, while the ordinate axis does the same thing when we move from top to bottom. The class responsible to control the coordinate system is called \emph{QPainter} \footnote{https://doc.qt.io/qt-5/qpainter.html}. 
 	\subsubsection{Event-driven programming}
-	handlers
+	event handlers, for example mouse
 	\subsubsection{Communication between objects: signals and slots}
 	\begin{figure}[h]
 		\centering
@@ -847,16 +847,16 @@
     y_{drone} = x_{qt}
     \end{numcases}
     \begin{equation}
-    d = \mathcal{R} q
+    \mathbf{d} = \mathcal{R}_{xy} \mathbf{q}
     \end{equation}
     \begin{equation}
-    d = 
+    \mathbf{d} = 
     \begin{bmatrix}
      x_{drone}\\
      y_{drone}
     \end{bmatrix}
     \quad
-    q =
+    \mathbf{q} =
     \begin{bmatrix}
     x_{qt}\\
     y_{qt}
