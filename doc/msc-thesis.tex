@@ -716,7 +716,7 @@
     	\item the window size should be kept fixed during a simulation or an outdoors flight
     	\item in case of manual take-off, the initial height must be set according to the one reached by the aircraft.
     \end{enumerate}
-    \subsection{Fatal errors}
+    \subsection{Fatal error pop-up window}
     If a fatal error occurs, the status LED starts to blink in yellow and a pop-up window appears. The pop-up window invites the user to switch to manual controls and includes some details concerning the error.
     \begin{figure}[h]
     	\centering
@@ -724,7 +724,7 @@
     	\caption{Example of error pop-up window}
     	\label{figure:scribbling_client_errors}
     \end{figure}\\
-    For example, figure \ref{figure:scribbling_client_errors} shows a take-off error with the corresponding error code. In this kind of situation, the only thing to do is to perform a landing operation using the remote controller, exit from the client interface and restart the server on the onboard computer.
+    For example, figure \ref{figure:scribbling_client_errors} shows a take-off error with the corresponding error code. In this kind of situations, the only thing to do is to perform a manual landing operation in case the aircraft is in air, then exit from the client interface and restart the server on the onboard computer.
 	\section{Code overview}
 	This section analyzes the most important parts of the Scribbling Client source code.
 	\subsection{The Qt 5 library}
