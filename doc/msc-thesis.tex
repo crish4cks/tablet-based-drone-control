@@ -614,7 +614,7 @@
 	    }
 	\end{verbatim}
 	The algorithm under the hood consists of implementing a basic receding horizon control on position. A while loop is used to change the drone position, update the remaining distance from the target point with respect to the current position and check if that remaining distance is lower than a given threshold. If this last condition is matched and no errors occur, the while loop ends and the function returns an \textit{ACK::SUCCESS}.\\
-	After some flight simulations I noticed that this function worked fine only when the aircraft was moved on the x-y plane, but it didn't work very well when moving on the y-z plane. In fact, in this last case, if we try to draw a figure using the client, the result on the simulator window will be the same figure, but "flattened" with respect to the z axis. This suggests that the z axis is treated as a separate case with respect to the other two axes. From a physical point of view it makes sense, because a vertical movement requires a greater force than a horizontal one to counteract the force of gravity.\\
+	After some flight simulations I noticed that this function worked fine only when the aircraft was moved on the x-y plane, but it didn't work very well when moving on the y-z plane. In fact, in this last case, if we try to draw a figure using the client, the result on the simulator window will be the same figure, but "flattened" with respect to the z axis. This suggests that the z axis is treated as a separate case with respect to the other two axes. From a physical point of view it is reasonable, because a vertical movement requires a greater force than a horizontal one to counteract the force of gravity.\\
 	In order to try to solve this issue, I modified the vanilla source code of flight\_control\_sample.hpp and flight\_control\_sample.cpp by adding a new function to control the drone velocity. I temporary called it \emph{moveByPositionOffset} \footnote{a source code listing is shown in Appendix \ref{appendix:osdk_tests}} and renamed the orginal one to \emph{moveByPositionOffsetOrig}, since their main structure is mostly the same. 
 	\section{Telemetry data}
 	The DJI Matrice 100 integrates a telemetry system able to provide real-time sensors measurements and send back status data using a broadcast mechanism. This kind of communication system sends data packets at a preconfigured frequency \footnote{see section \ref{section:dji_assistant}, figure \ref{figure:dji_assistant_2_6}}.
@@ -709,7 +709,7 @@
 		\caption{The aircraft settings window}
 		\label{figure:aircraft_settings}
 	\end{figure}
-    The configuration parameters provided by this widget are the flight mode and the initial height after a take-off. The first one sets the desired orientation for the drone working surface, the second one defines the measure of the initial height that must be reached by the aircraft immediately after a take-off operation. If the working surface is the x-y plane, the cursor tooltip shows the pixel coordinate values assuming the top-left corner of the drawing area as the origin of the reference system. If, on the other hand, the working surface is the y-z plane, the reference point for measuring pixel values is the bottom-left corner of the drawing area. The bottom of the drawing area corresponds to the initial height set through the interface. For example, if we set an initial height of 4 meters and the scale factor is equal to 100 px/m, the bottom of the drawing area corresponds to 400 pixels. So, if we move the aircraft vertically of, let's say, 3 meters after take-off, on the drawing area we will see a corresponding height value of 300 + 400 = 700 pixels.
+    The configuration parameters provided by this widget are the flight mode and the initial height after a take-off. The first one sets the desired orientation for the drone working surface, the second one defines the measure of the initial height that must be reached by the aircraft immediately after a take-off operation. If the working surface is the x-y plane, the cursor tooltip shows the pixel coordinate values assuming the top-left corner of the drawing area as the origin of the reference system. If, on the other hand, the working surface is the y-z plane, the reference point for measuring pixel values is the bottom-left corner of the drawing area. The bottom of the drawing area corresponds to the initial height set through the interface. For example, if we set an initial height of 4 meters and the scale factor is equal to 100 px/m, the bottom of the drawing area corresponds to 400 pixels. So, if we move the aircraft vertically of, let's say, 3 meters after take-off, on the drawing area we will see a corresponding height value of (300 + 400) = 700 pixels.
     \subsubsection{Caveats}
     The choice of the y-z plane as working surface implies two important considerations: 
     \begin{enumerate}
@@ -729,14 +729,18 @@
 	This section analyzes the most important parts of the Scribbling Client source code.
 	\subsection{The Qt 5 library}
 	Qt \footnote{https://www.qt.io/} is an open source widget library for creating graphical user interfaces and multi-platform applications. It can be used on all major desktop platforms and on most mobile and embedded platforms. The Scribbling Client makes use of the Qt 5 libraries and requires the GCC C++ compiler \footnote{https://gcc.gnu.org/} to be installed. The Qt library is written in C++, therefore basic C++ skills are required to develop Qt applications but, at the same time, there are some new concepts that need to be explained, because preparatory for the understanding of the client source code.
+	\subsubsection{Default coordinate system}
+	The default Qt coordinate system for a drawing area has its origin on the top-left corner of that area. The class responsible to control the coordinate system is called \emph{QPainter} \footnote{https://doc.qt.io/qt-5/qpainter.html}. 
+	\subsubsection{Event-driven programming}
+	handlers
 	\subsubsection{Objects communication: signals and slots}
-	\subsection{The MainWindow class}
+	\subsection{The NetworkSettings class}
+	\subsection{The AircraftSettings class}	
 	\subsection{The ScribbleArea class}
 	Internal status codes.
-	\subsection{The NetworkSettings class}
-	\subsection{The AircraftSettings class}
+	\subsection{The MainWindow class}
 	
-	\newpage
+	
 	\chapter{Scribbling Server} \label{chapter:scribbling_server}
 	\section{Features}
 	\section{Processing flow}
