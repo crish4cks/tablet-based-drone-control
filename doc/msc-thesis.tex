@@ -732,7 +732,18 @@
 	\subsubsection{Default coordinate system}
 	The default Qt coordinate system for a drawing area has its origin on the top-left corner of that area. The abscissa axis assumes increasing positive values when we move from left to right, while the ordinate axis does the same thing when we move from top to bottom. The class responsible to control the coordinate system is called \emph{QPainter} \footnote{https://doc.qt.io/qt-5/qpainter.html}. 
 	\subsubsection{Event-driven programming}
-	event handlers, for example mouse
+	When we write the code of a graphical interface, we often find ourselves dealing with external events influencing the execution flow of the program. In most cases, these events concern input actions performed by the user.\\ 
+	Let's see a practical example: suppose we want to execute some instructions only when a mouse left button click event occurs. If we use the Qt APIs, we can take advantage of the \emph{QMouseEvent} class to write an event handler like the one shown here below:
+	\begin{verbatim}
+	    // Mouse event handler
+	    void MyClass::mousePressEvent(QMouseEvent *event) {
+	        if(event->button() == Qt::LeftButton) {
+	            // If the left button is pressed,
+	            // execute the code within this
+	            // 'if' statement
+	        }
+	    }
+	\end{verbatim}
 	\subsubsection{Communication between objects: signals and slots}
 	\begin{figure}[h]
 		\centering
