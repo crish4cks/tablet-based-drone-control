@@ -657,7 +657,7 @@
 	Like for the previous section, more details can be found by analyzing the source code of dji\_telemetry.hpp and dji\_broadcast.cpp.
 	
 	\chapter{Scribbling Client}
-	The first part of this chapter shows some information about the Scribbling Client user interface. A second part is dedicated to the explanation of the most relevant portions of the client source code.
+	The first part of this chapter shows some information about the Scribbling Client user interface. A second part is dedicated to the explanation of the most relevant portions of the client source code. The source code listings are shown in Appendix \ref{appendix:scribbling_client_sources}.
 	\section{Features}
 	The Scribbling Client allows to:
 	\begin{itemize}
@@ -692,7 +692,7 @@
     	\item on the left end, a sort of LED showing the current server status.
     \end{itemize}
     The drone working surface can be parallel (\textbf{[x-y]}) or orthogonal (\textbf{[y-z]}) with respect to the ground. The LED indicator becomes \textcolor{green}{green} when the server is waiting for a command, \textcolor{red}{red} when the server is busy and emits a \textcolor{myyellow}{yellow} blinking light if an error occurs. As you can easily guess, the server status and the aircraft state are linked to each other.
-	\subsection{Network settings}
+	\subsection{Network settings} \label{subsection:network_settings_window}
 	The \emph{Network Settings} window can be opened by clicking on the \emph{Options} voice of the top menu bar: \textit{\underline{O}ptions} $\rightarrow$ \textit{\underline{N}etwork \underline{S}ettings...}\\
 	Regarding the server, also known as Scribbling Server, we can configure the IP address, the TCP port and the scale factor. On the client side, the only parameter to be set is the cursor sampling factor. This value defines the amount of points to be transmitted to the server for a given displacement of the cursor on the drawing area. For example, if we set it to 5, it means that while we are tracing a trajectory on our drawing area, only one point every five is sent to the server. This is very important because allows, in some way, to modulate the communication overhead between the two endpoints.
 	\begin{figure}[h]
@@ -755,14 +755,59 @@
 		\label{figure:signals_and_slots}
 	\end{figure}
 	\subsection{The NetworkSettings class}
-	Notice the presence of reference constant arguments in C++, best practice.
+    The NetworkSettings class implements the Network settings window shown in subsection \ref{subsection:network_settings_window}.
 	\begin{figure}[h]
 		\centering
-		\includegraphics[scale=0.6]{./figures/uml_network_settings.png}
+		\includegraphics[scale=0.35]{./figures/uml_network_settings.png}
 		\caption{The NetworkSettings class and its methods}
 		\label{figure:uml_network_settings}
 	\end{figure}
-	
+    
+    \subsubsection{NetworkSettings()}
+    The object constructor performs the following operations:
+    \begin{itemize}
+    	\item calls private methods \emph{createOnboardSettings()} and \emph{createClientSettings()} to build the configuration forms for Scribbling server and Scribbling client
+    	\item creates a \emph{QDialogButtonBox} object and connects its signals to the corresponding pre-defined slots of the current object, in order to handle click events related to "Save" and "Cancel" buttons
+    	\item creates a vertical box layout and adds server and client configuration forms to it.
+    \end{itemize}
+    \begin{verbatim}
+        NetworkSettings::NetworkSettings() {
+            createOnboardSettings();
+            createClientSettings();
+    
+            confirmButtonBox = new QDialogButtonBox(QDialogButtonBox::Save |   
+                                                    QDialogButtonBox::Cancel);
+                               
+            connect(confirmButtonBox, 
+                    &QDialogButtonBox::accepted, 
+                    this, 
+                    &QDialog::accept);
+                    
+            connect(confirmButtonBox, 
+                   &QDialogButtonBox::rejected, 
+                   this, 
+                   &QDialog::reject);
+    
+            QVBoxLayout *vlayout = new QVBoxLayout;
+    
+            vlayout->addWidget(onboardSettingsGroup);
+            vlayout->addWidget(clientSettingsGroup);
+            vlayout->addWidget(confirmButtonBox);
+            setLayout(vlayout);
+            
+            setWindowTitle(tr("Network Settings"));
+        }
+    \end{verbatim}
+    \subsubsection{createOnboardSettings()}
+    \subsubsection{createClientSettings()}	
+    \subsubsection{getOnboardIPAddress()}
+    This getter returns a QString containing the server IP address set by the user.
+    \subsubsection{getOnboardTcpPort()}
+    This getter returns a positive integer value representing the server TCP port.
+    \subsubsection{getScaleFactor()}
+    This getter returns a positive integer value representing the scale factor in px/m.
+    \subsubsection{getSamplingFactor()}
+    This getter returns a positive integer value representing the cursor sampling factor.
 	\subsection{The AircraftSettings class}	
 	\subsection{The ScribbleArea class}
 	Internal status codes.
@@ -938,7 +983,7 @@
 	
 	\appendix
 	
-	\chapter{Scribbling Client source code listings}
+	\chapter{Scribbling Client source code listings} \label{appendix:scribbling_client_sources}
 	\begin{lstlisting}[language=C++, caption=aircraft\_settings.h]
  /*
 	* aircraft_settings.h
