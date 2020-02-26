@@ -767,8 +767,8 @@
     The object constructor performs the following operations:
     \begin{itemize}
     	\item calls private methods \emph{createOnboardSettings()} and \emph{createClientSettings()} to build the configuration forms for Scribbling server and Scribbling client
-    	\item creates a \emph{QDialogButtonBox} object and connects its signals to the corresponding pre-defined slots of the current object, in order to handle click events related to "Save" and "Cancel" buttons
-    	\item creates a vertical box layout and adds server and client configuration forms to it.
+    	\item creates a \emph{QDialogButtonBox} object \footnote{confirmButtonBox is a pointer of type QDialogButtonBox} and connects its signals to the corresponding pre-defined slots of the current object, in order to handle click events related to "Save" and "Cancel" buttons
+    	\item creates a box with a vertical layout and adds server and client configuration forms to it.
     \end{itemize}
     \begin{verbatim}
         NetworkSettings::NetworkSettings() {
@@ -834,13 +834,41 @@
     \end{verbatim}
     \subsubsection{createClientSettings()}	
     \subsubsection{getOnboardIPAddress()}
+    \begin{verbatim}
+        QString getOnboardIPAddress() const;
+    \end{verbatim}
     This getter returns a QString containing the server IP address previously set by the user.
     \subsubsection{getOnboardTcpPort()}
+    \begin{verbatim}
+        int getOnboardTcpPort() const;
+    \end{verbatim}
     This getter returns a positive integer value representing the server TCP port.
     \subsubsection{getScaleFactor()}
+    \begin{verbatim}
+        int getScaleFactor() const;
+    \end{verbatim}
     This getter returns a positive integer value representing the scale factor in px/m.
     \subsubsection{getSamplingFactor()}
+    \begin{verbatim}
+        int getSamplingFactor() const;
+    \end{verbatim}
     This getter returns a positive integer value representing the cursor sampling factor set for the client.
+    \subsubsection{setOnboardIPAddress(...)}
+    \begin{verbatim}
+        void setOnboardIPAddress(QString ip_addr);
+    \end{verbatim}
+    \subsubsection{setOnboardTcpPort(...)}
+    \begin{verbatim}
+        void setOnboardTcpPort(int tcp_port);
+    \end{verbatim}
+    \subsubsection{setScaleFactor(...)}
+    \begin{verbatim}
+        void setScaleFactor(int scale_factor);
+    \end{verbatim}
+    \subsubsection{setSamplingFactor(...)}
+    \begin{verbatim}
+        void setSamplingFactor(int sampling_factor);
+    \end{verbatim}    
 	\subsection{The AircraftSettings class}	
 	\subsection{The ScribbleArea class}
 	Internal status codes.
