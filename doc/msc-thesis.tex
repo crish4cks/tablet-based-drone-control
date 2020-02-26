@@ -777,7 +777,9 @@
     
             confirmButtonBox = new QDialogButtonBox(QDialogButtonBox::Save |   
                                                     QDialogButtonBox::Cancel);
-                               
+            
+            // Handle click events on "Save" and "Cancel" buttons
+            // using pre-defined signals and slots                   
             connect(confirmButtonBox, 
                     &QDialogButtonBox::accepted, 
                     this, 
@@ -788,8 +790,8 @@
                    this, 
                    &QDialog::reject);
     
-            QVBoxLayout *vlayout = new QVBoxLayout;
-    
+            // Set a vertical layout
+            QVBoxLayout *vlayout = new QVBoxLayout;    
             vlayout->addWidget(onboardSettingsGroup);
             vlayout->addWidget(clientSettingsGroup);
             vlayout->addWidget(confirmButtonBox);
@@ -799,15 +801,46 @@
         }
     \end{verbatim}
     \subsubsection{createOnboardSettings()}
+    \begin{verbatim}
+        void NetworkSettings::createOnboardSettings() {
+            // Input field labels  
+            ipLabel = new QLabel(tr("IP address:"));
+            portLabel = new QLabel(tr("TCP port:"));
+            scaleFactorLabel = new QLabel(tr("Scale factor [px/m]:"));
+    
+            // IP address input field
+            ipLineEdit = new QLineEdit;
+            ipLineEdit->setInputMask(QString("000.000.000.000"));
+    
+            // TCP port input field
+            portSpinBox = new QSpinBox;
+            portSpinBox->setRange(1, 65535);
+            portSpinBox->setSingleStep(1);
+    
+            // Scale factor input field
+            scaleFactorSpinBox = new QSpinBox;
+            scaleFactorSpinBox->setMinimum(1);
+            scaleFactorSpinBox->setMaximum(1000);
+            scaleFactorSpinBox->setSingleStep(1);
+            
+            // Group the fields and set the form layout
+            onboardSettingsGroup = new QGroupBox(tr("Scribbling Server"));
+            QFormLayout *layout = new QFormLayout;
+            layout->addRow(ipLabel, ipLineEdit);
+            layout->addRow(portLabel, portSpinBox);
+            layout->addRow(scaleFactorLabel, scaleFactorSpinBox);        
+            onboardSettingsGroup->setLayout(layout);
+        }
+    \end{verbatim}
     \subsubsection{createClientSettings()}	
     \subsubsection{getOnboardIPAddress()}
-    This getter returns a QString containing the server IP address set by the user.
+    This getter returns a QString containing the server IP address previously set by the user.
     \subsubsection{getOnboardTcpPort()}
     This getter returns a positive integer value representing the server TCP port.
     \subsubsection{getScaleFactor()}
     This getter returns a positive integer value representing the scale factor in px/m.
     \subsubsection{getSamplingFactor()}
-    This getter returns a positive integer value representing the cursor sampling factor.
+    This getter returns a positive integer value representing the cursor sampling factor set for the client.
 	\subsection{The AircraftSettings class}	
 	\subsection{The ScribbleArea class}
 	Internal status codes.
