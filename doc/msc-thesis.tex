@@ -701,7 +701,7 @@
 		\caption{The network settings window}
 		\label{figure:network_settings}
 	\end{figure}
-	\subsection{Aircraft settings}
+	\subsection{Aircraft settings} \label{subsection:aircraft_settings_window}
 	We can access the \emph{Aircraft settings} window by clicking on the \emph{Aircraft} voice: \textit{\underline{A}ircraft} $\rightarrow$ \textit{\underline{S}ettings...}
 	\begin{figure}[h]
 		\centering
@@ -790,7 +790,7 @@
                    this, 
                    &QDialog::reject);
     
-            // Set a vertical layout
+            // Set up a vertical layout
             QVBoxLayout *vlayout = new QVBoxLayout;    
             vlayout->addWidget(onboardSettingsGroup);
             vlayout->addWidget(clientSettingsGroup);
@@ -801,6 +801,7 @@
         }
     \end{verbatim}
     \subsubsection{createOnboardSettings()}
+    The following source code creates a box containing the input fields for the Scribbling Server. As you can notice, for each input field we have a label and some settings. For example, the TCP port input field is obtained using a \emph{QSpinBox} object with some constraints on the input value to provide a basic input validation. Lastly, all these fields are grouped and a form layout is set.
     \begin{verbatim}
         void NetworkSettings::createOnboardSettings() {
             // Input field labels  
@@ -823,7 +824,7 @@
             scaleFactorSpinBox->setMaximum(1000);
             scaleFactorSpinBox->setSingleStep(1);
             
-            // Group the fields and set the form layout
+            // Group the fields and set up the form layout
             onboardSettingsGroup = new QGroupBox(tr("Scribbling Server"));
             QFormLayout *layout = new QFormLayout;
             layout->addRow(ipLabel, ipLineEdit);
@@ -832,7 +833,25 @@
             onboardSettingsGroup->setLayout(layout);
         }
     \end{verbatim}
-    \subsubsection{createClientSettings()}	
+    \subsubsection{createClientSettings()}
+    This method performs the same operations of the previous one. In this case there is only one parameter, the cursor sampling factor. The input range is limited to the interval [1,10] and the increment/decrement value is set to 1.
+    \begin{verbatim}
+        void NetworkSettings::createClientSettings() {
+            // Input field label  
+            samplingFactorLabel = new QLabel(tr("Cursor sampling factor:"));
+    
+            // Cursor sampling factor input field
+            samplingFactorSpinBox = new QSpinBox;
+            samplingFactorSpinBox->setRange(1, 10);
+            samplingFactorSpinBox->setSingleStep(1);
+    
+            // Create a box with a form layout
+            clientSettingsGroup = new QGroupBox(tr("Scribbling Client"));
+            QFormLayout *layout = new QFormLayout;
+            layout->addRow(samplingFactorLabel, samplingFactorSpinBox);
+            clientSettingsGroup->setLayout(layout);
+        }
+    \end{verbatim}	
     \subsubsection{getOnboardIPAddress()}
     \begin{verbatim}
         QString getOnboardIPAddress() const;
@@ -852,24 +871,35 @@
     \begin{verbatim}
         int getSamplingFactor() const;
     \end{verbatim}
-    This getter returns a positive integer value representing the cursor sampling factor set for the client.
+    This getter returns a positive integer value representing the cursor sampling factor previously set for the client.
     \subsubsection{setOnboardIPAddress(...)}
     \begin{verbatim}
         void setOnboardIPAddress(QString ip_addr);
     \end{verbatim}
+    This setter sets the server IP address.
     \subsubsection{setOnboardTcpPort(...)}
     \begin{verbatim}
         void setOnboardTcpPort(int tcp_port);
     \end{verbatim}
+    This setter sets the server TCP port.
     \subsubsection{setScaleFactor(...)}
     \begin{verbatim}
         void setScaleFactor(int scale_factor);
     \end{verbatim}
+    This setter sets the desired scale factor in px/m.
     \subsubsection{setSamplingFactor(...)}
     \begin{verbatim}
         void setSamplingFactor(int sampling_factor);
-    \end{verbatim}    
-	\subsection{The AircraftSettings class}	
+    \end{verbatim}
+    This setter sets the desired cursor sampling factor for the client.    
+	\subsection{The AircraftSettings class}
+	The AircraftSettings class implements the Aircraft settings window shown in subsection \ref{subsection:aircraft_settings_window}.
+	\begin{figure}[h]
+		\centering
+		\includegraphics[scale=0.35]{./figures/uml_aircraft_settings.png}
+		\caption{The AircraftSettings class and its methods}
+		\label{figure:uml_network_settings}
+	\end{figure}	
 	\subsection{The ScribbleArea class}
 	Internal status codes.
 	\subsection{The MainWindow class}
