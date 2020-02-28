@@ -801,7 +801,7 @@
         }
     \end{verbatim}
     \subsubsection{createOnboardSettings()}
-    The following source code creates a box containing the input fields for the Scribbling Server. As you can notice, for each input field we have a label and some settings. For example, the TCP port input field is obtained using a \emph{QSpinBox} object with some constraints on the input value to provide a basic input validation. Lastly, all these fields are grouped and a form layout is set.
+    The following source code creates a box containing the input fields for the Scribbling Server. As you can notice, for each input field we have a label and some settings. For example, the TCP port input field is obtained using a \emph{QSpinBox} object with some constraints on the input value, in order to provide a basic input validation. Lastly, all these fields are grouped and a form layout is set.
     \begin{verbatim}
         void NetworkSettings::createOnboardSettings() {
             // Input field labels  
@@ -881,7 +881,7 @@
     \begin{verbatim}
         void setOnboardTcpPort(int tcp_port);
     \end{verbatim}
-    This setter sets the server TCP port.
+    This setter configures the server TCP port.
     \subsubsection{setScaleFactor(...)}
     \begin{verbatim}
         void setScaleFactor(int scale_factor);
@@ -906,27 +906,32 @@
     \begin{verbatim}
         void createFlightModeSettings();    
     \end{verbatim}
+    This private method creates a box containing two mutually-exclusive radio buttons used to select the drone flight mode.
     \subsubsection{createInitialHeightSettings()}
     \begin{verbatim}
         void createInitialHeightSettings();
     \end{verbatim}
+    This private method creates another box containing an input field used to set the initial height after a take-off operation. The minimum height is set to 1,1 meters and the increment/decrement value is 0,1 meters.
     \subsubsection{getFlightMode()}
     \begin{verbatim}
         bool getFlightMode() const;
     \end{verbatim}
+    This getter returns a boolean representing the flight mode. The returned value is "true" when the drone working surface is orthogonal to ground (Vertical), "false" if that surface is parallel to ground (Horizontal).
     \subsubsection{getInitialHeight()}
     \begin{verbatim}
         float getInitialHeight() const;
     \end{verbatim}
+    This getter returns a float value representing the the drone initial height after take-off.
+    \subsubsection{setFlightMode(...)}
+    \begin{verbatim}
+    void setFlightMode(const bool &flightMode);
+    \end{verbatim}
+    This setter configures the drone working surface orientation.
     \subsubsection{setInitialHeight(...)}
     \begin{verbatim}
         void setInitialHeight(const float &initialHeight);
     \end{verbatim}
-    \subsubsection{setFlightMode(...)}
-    \begin{verbatim}
-        void setFlightMode(const bool &flightMode);
-    \end{verbatim}
-    
+    This setter sets the desired drone initial height after a take-off operation. 
 	\subsection{The ScribbleArea class}
 	Internal status codes.
 	\subsection{The MainWindow class}
@@ -1134,9 +1139,9 @@
 	    bool getFlightMode() const;
 	    float getInitialHeight() const { 
 	        return initialHeightSpinBox->value(); 
-	    }
-	    void setInitialHeight(const float &initialHeight);
+	    }	    
 	    void setFlightMode(const bool &flightMode);
+	    void setInitialHeight(const float &initialHeight);
 	
 	private:
 	    void createFlightModeSettings();
