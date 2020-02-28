@@ -27,9 +27,9 @@ class AircraftSettings : public QDialog {
 public:
     AircraftSettings();
     bool getFlightMode() const;
-    float getInitialHeight() const { return initialHeightSpinBox->value(); }
-    void setInitialHeight(const float &initialHeight);
+    float getInitialHeight() const { return initialHeightSpinBox->value(); }    
     void setFlightMode(const bool &flightMode);
+    void setInitialHeight(const float &initialHeight);
     
 private:
     void createFlightModeSettings();
