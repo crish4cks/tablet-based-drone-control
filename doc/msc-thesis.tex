@@ -994,7 +994,32 @@
 	\subsubsection{sendTcpData()}
 	\begin{verbatim}
 	    void sendTcpData();
-	\end{verbatim}	
+	\end{verbatim}
+	% slots
+	\subsubsection{readTcpData()}
+	\begin{verbatim}
+	    void readTcpData();
+	\end{verbatim}
+    \subsubsection{completeHandshake()}
+    \begin{verbatim}
+        void completeHandshake();
+    \end{verbatim}
+    \subsubsection{cleanup()}
+    \begin{verbatim}
+        void cleanup();	
+    \end{verbatim}
+    % signal
+    \subsubsection{onboardStatusChanged(...)}
+    \begin{verbatim}
+        void onboardStatusChanged(const int &statusCode);
+    \end{verbatim}
+    % private
+    \subsubsection{pointIsValid(...)}
+    \begin{verbatim}
+        bool pointIsValid(const int &x, const int &y) const;
+    \end{verbatim}
+    
+		
 	\subsection{The MainWindow class}
 	\begin{figure}[h]
 		\centering
@@ -1002,7 +1027,59 @@
 		\caption{The MainWindow class and its methods}
 		\label{figure:uml_main_window}
 	\end{figure}
-	
+    % Constructor
+    \subsubsection{MainWindow(...)}
+    % Private slots
+	\subsubsection{networkSettings()}
+	\begin{verbatim}
+	    void networkSettings();
+	\end{verbatim}
+	\subsubsection{aircraftSettings()}
+	\begin{verbatim}
+	    void aircraftSettings();
+	\end{verbatim}
+	\subsubsection{startConn()}
+	\begin{verbatim}
+	    void startConn();
+	\end{verbatim}
+	\subsubsection{stopConn()}
+	\begin{verbatim}
+	    void stopConn();
+	\end{verbatim}
+	\subsubsection{updateConnState()}
+	\begin{verbatim}
+	    void updateConnState();
+	\end{verbatim}
+	\subsubsection{updateOnboardStatusLed(...)}
+	\begin{verbatim}
+	    void updateOnboardStatusLed(int statusCode);
+	\end{verbatim}
+	\subsubsection{enableAircraftActions(...)}
+	\begin{verbatim}
+	    void enableAircraftActions(int statusCode);
+	\end{verbatim}
+	\subsubsection{enableAircraftSettings(...)}
+	\begin{verbatim}
+	    void enableAircraftSettings(int statusCode);
+	\end{verbatim}
+	\subsubsection{blinkOnError()}
+	\begin{verbatim}
+	    void blinkOnError();
+	\end{verbatim}
+	% Private
+	\subsubsection{saveSettings()}
+	\begin{verbatim}
+	    void saveSettings() const;
+	\end{verbatim}
+	\subsubsection{loadSettings()}
+	\begin{verbatim}
+	    void loadSettings();
+	\end{verbatim}
+	\subsubsection{updateFlightModeLabel()}
+	\begin{verbatim}
+	    void updateFlightModeLabel();
+	\end{verbatim}
+		
 	
 	\chapter{Scribbling Server} \label{chapter:scribbling_server}
 	\section{Features}
