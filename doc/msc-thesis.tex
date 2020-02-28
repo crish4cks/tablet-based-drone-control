@@ -942,6 +942,59 @@
 		\label{figure:uml_scribble_area}
 	\end{figure}
 	Internal status codes.
+	\subsubsection{ScribbleArea(...)}
+	\subsubsection{getLastPoint()}
+	\begin{verbatim}
+	    pair<int,int> getLastPoint() const;
+	\end{verbatim}
+	\subsubsection{getConnState()}
+	\begin{verbatim}
+	    int getConnState() const;
+	\end{verbatim}
+	\subsubsection{setCursorSamplingFactor(...)}
+	\begin{verbatim}
+	    void setCursorSamplingFactor(const int &cursorSamplingFactor);
+	\end{verbatim}
+	\subsubsection{setScaleFactor(...)}
+	\begin{verbatim}
+	    void setScaleFactor(const int &scaleFactor);
+	\end{verbatim}
+	\subsubsection{setFlightMode(...)}
+	\begin{verbatim}
+	    void setFlightMode(const bool &flightMode);
+	\end{verbatim}
+	\subsubsection{setInitialHeight(...)}
+	\begin{verbatim}
+	    void setInitialHeight(const float &initialHeight);
+	\end{verbatim}
+	\subsubsection{startTcpConn(...)}
+	\begin{verbatim}
+	    void startTcpConn(const QString &ip_addr, const int &tcp_port);
+	\end{verbatim}
+	\subsubsection{stopTcpConn()}
+	\begin{verbatim}
+	    void stopTcpConn();
+	\end{verbatim}
+	\subsubsection{sendTakeOffCmd()}
+	\begin{verbatim}
+	    void sendTakeOffCmd();
+	\end{verbatim}
+	\subsubsection{sendLandingCmd()}
+	\begin{verbatim}
+	    void sendLandingCmd();
+	\end{verbatim}
+	\subsubsection{sendMousePressEvent()}
+	\begin{verbatim}
+	    void sendMousePressEvent();
+	\end{verbatim}
+	\subsubsection{sendMouseReleaseEvent()}
+	\begin{verbatim}
+	    void sendMouseReleaseEvent();
+	\end{verbatim}
+	\subsubsection{sendTcpData()}
+	\begin{verbatim}
+	    void sendTcpData();
+	\end{verbatim}	
 	\subsection{The MainWindow class}
 	\begin{figure}[h]
 		\centering
