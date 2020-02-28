@@ -896,7 +896,7 @@
 	The AircraftSettings class implements the Aircraft settings window described in subsection \ref{subsection:aircraft_settings_window}.
 	\begin{figure}[h]
 		\centering
-		\includegraphics[scale=0.35]{./figures/uml_aircraft_settings.png}
+		\includegraphics[scale=0.3]{./figures/uml_aircraft_settings.png}
 		\caption{The AircraftSettings class and its methods}
 		\label{figure:uml_aircraft_settings}
 	\end{figure}
@@ -916,7 +916,7 @@
     \begin{verbatim}
         bool getFlightMode() const;
     \end{verbatim}
-    This getter returns a boolean representing the flight mode. The returned value is "true" when the drone working surface is orthogonal to ground (Vertical), "false" if that surface is parallel to ground (Horizontal).
+    This getter returns a boolean representing the flight mode. The returned value is "true" when the drone working surface is orthogonal to ground (\textit{Vertical}), "false" if that surface is parallel to ground (\textit{Horizontal}).
     \subsubsection{getInitialHeight()}
     \begin{verbatim}
         float getInitialHeight() const;
@@ -935,34 +935,65 @@
     
     \newpage 
 	\subsection{The ScribbleArea class}
+	We can state that the ScribbleArea class is the heart of the application because it handles all the mouse events on the drawing area and sends the corresponding data to the server. This class is the result of a certain number of additional integrations to the original version \footnote{the original version is part of the Qt Scribble Example}, therefore only those functionalities will be described in the following. [INTERNAL STATUS CODES]
 	\begin{figure}[h]
 		\centering
-		\includegraphics[scale=0.7]{./figures/uml_scribble_area.png}
+		\includegraphics[scale=0.75]{./figures/uml_scribble_area.png}
 		\caption{The ScribbleArea class and its methods}
 		\label{figure:uml_scribble_area}
 	\end{figure}
-	Internal status codes.
 	\subsubsection{ScribbleArea(...)}
+	The code here below shows the operations performed by the object constructor. The mouse tracking functionality is enabled in order to allow the widget to receive mouse events even if no buttons are pressed \footnote{this feature is required by the cursor tooltip}. Then, default signals of a TCP socket are connected to some slots of the current object.
+	\begin{verbatim}
+	    ScribbleArea::ScribbleArea(QWidget *parent) : QWidget(parent) {
+	        setAttribute(Qt::WA_StaticContents);
+	
+	        // Enable mouse tracking
+	        setMouseTracking(true);
+	
+	        // Connect default signals of the tcp_socket object
+	        // to the right slots of the current object
+	        connect(&tcp_socket, 
+	                SIGNAL(readyRead()), 
+	                this, 
+	                SLOT(readTcpData()));
+	                
+	        connect(&tcp_socket, 
+	                SIGNAL(connected()), 
+	                this, 
+	                SLOT(completeHandshake()));
+	                
+	        connect(&tcp_socket, 
+	                SIGNAL(disconnected()), 
+	                this, 
+	                SLOT(cleanup()));
+	    }
+	\end{verbatim}
 	\subsubsection{getLastPoint()}
 	\begin{verbatim}
 	    pair<int,int> getLastPoint() const;
 	\end{verbatim}
+	This method returns a pair structure of integer values representing the current position of the cursor \footnote{coordinates expressed in pixels} with respect to the reference system of the drawing area.
 	\subsubsection{getConnState()}
 	\begin{verbatim}
 	    int getConnState() const;
 	\end{verbatim}
+	This getter returns a non-negative integer value representing a TCP socket state \footnote{For more details on socket states refer to https://doc.qt.io/qt-5/qabstractsocket.html\#SocketState-enum}.
 	\subsubsection{setCursorSamplingFactor(...)}
 	\begin{verbatim}
 	    void setCursorSamplingFactor(const int &cursorSamplingFactor);
 	\end{verbatim}
+	This setter sets the value of the desired cursor sampling factor. Integer values in the interval [1,10] are allowed.
 	\subsubsection{setScaleFactor(...)}
 	\begin{verbatim}
 	    void setScaleFactor(const int &scaleFactor);
 	\end{verbatim}
+	This setter sets the value of the desired scale factor in px/m.
 	\subsubsection{setFlightMode(...)}
 	\begin{verbatim}
 	    void setFlightMode(const bool &flightMode);
 	\end{verbatim}
+	This setter sets the value of the desired flight mode.
 	\subsubsection{setInitialHeight(...)}
 	\begin{verbatim}
 	    void setInitialHeight(const float &initialHeight);
