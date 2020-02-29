@@ -1046,6 +1046,8 @@
 	\end{verbatim}
 	This method behaves like the previous one, but in this case a left mouse button release notification is sent.
 	\subsubsection{sendTcpData()}
+	The source code of this member function is shown in the listing here below. The outer 'if' statement performs some actions according to the value of the \textit{flightMode} variable. In both cases, if the JSON object to be sent has its \textit{msgType} field already set with the \textit{TAKE\_OFF} value, x and y coordinate variables are zeroed and z is set with the initial height previously chosen by the user. When \textit{flightMode = \textbf{false}} (x-y plane), the values assigned to x and y are those corresponding to Qt coordinate system, while z is set to the initial height after a take-off. Otherwise, if \textit{flightMode = \textbf{true}} (y-z plane), the coordinate system is modified as shown in figure \ref{figure:y_z_reference}. The instructions following the outer 'if' statement are needed to fill the JSON object with the remaining fields and to send it in a compact format as an ASCII string to the server.
+	 
 	\begin{verbatim}
 	    void ScribbleArea::sendTcpData() {
 	        int x, y, z;
@@ -1115,6 +1117,77 @@
 	        data = QJsonObject();  
 	    }
 	\end{verbatim}
+	\begin{figure}[ht]
+		\centering
+		\begin{tikzpicture}	
+		    \draw[thick,->] (0,0) node[anchor=north west] {(0,0)} -- (3,0) node[anchor=north west] {x \textsubscript{qt}};
+		    \draw[thick,->] (0,0) -- (0,-3) node[anchor=north west] {y \textsubscript{qt}};
+		    \begin{scope}[shift={(7,-3)}]
+		        \draw[thick,->] (0,0) node[anchor=south west] {(0,0)} -- (3,0) node[anchor=north west] {y \textsubscript{drone}};
+		        \draw[thick,->] (0,0) -- (0,3) node[anchor=south east] {z \textsubscript{drone}};
+		    \end{scope}	
+		\end{tikzpicture}
+        \caption{The Qt coordinate system (on left) and the drone one (on right)}
+		\label{figure:y_z_reference}
+	\end{figure}
+    The relation between the two coordinate systems is
+    \begin{numcases}{}
+    y_{drone} = x_{qt}\\
+    z_{drone} = -y_{qt} + h_{window} + h_{init}
+    \end{numcases}
+    where $\mathnormal{h_{window}}$ is the vertical size of the drawing area and $\mathnormal{h_{init}}$ represents the initial height after a take-off, expressed in pixels. For the sake of simplicity, let's call
+    \begin{numcases}{}
+    x_{qt} = y'\\
+    y_{qt} = z'
+    \end{numcases}
+    so that
+    \begin{numcases}{}
+    y_{drone} = y'\\
+    z_{drone} = -z' + h_{window} + h_{init}
+    \end{numcases}
+    We can formalize the initial relation with the help of matrix algebra:
+    \begin{equation}
+    \begin{bmatrix}
+    y_{drone}\\
+    z_{drone}
+    \end{bmatrix}=
+    \begin{bmatrix}
+    1 & 0  \\
+    0 & -1
+    \end{bmatrix}
+    \begin{bmatrix}
+    y' \\
+    z'
+    \end{bmatrix}+
+    \begin{bmatrix}
+    0 \\
+    h_{window} + h_{init}
+    \end{bmatrix}
+    \end{equation}
+    This last equation can be rewritten as
+    \begin{equation}
+    \begin{bmatrix}
+    y_{drone}\\
+    z_{drone}
+    \end{bmatrix}=
+    \begin{bmatrix}
+    1 & 0  \\
+    0 & \cos \theta
+    \end{bmatrix}
+    \begin{bmatrix}
+    y' \\
+    z'
+    \end{bmatrix}+
+    \begin{bmatrix}
+    0 \\
+    h_{window} + h_{init}
+    \end{bmatrix}
+    \end{equation}
+    where $\theta$ is the angle described by a three-dimensional rotation of 180$^{\circ}$ over the $\mathnormal{y'}$ axis \footnote{this operation is equivalent to vertically flipping the Qt coordinate system}.\\
+    We have just demonstrated that the drone coordinate system for the y-z plane can be obtained from the one of the drawing area by performing a rotation on the $\mathnormal{y'}$ axis followed by a translation on the $\mathnormal{z'}$ axis:
+    \begin{equation}
+    \mathbf{d} = \mathcal{R}_{y'} \mathbf{q} + \mathbf{t_{z'}}
+    \end{equation} 
 	% slots
 	\subsubsection{readTcpData()}
 	\begin{verbatim}
