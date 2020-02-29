@@ -921,7 +921,7 @@
     \begin{verbatim}
         float getInitialHeight() const;
     \end{verbatim}
-    This getter returns a float value representing the the drone initial height after take-off.
+    This getter returns a float value representing the the drone initial height after a take-off.
     \subsubsection{setFlightMode(...)}
     \begin{verbatim}
     void setFlightMode(const bool &flightMode);
@@ -931,7 +931,7 @@
     \begin{verbatim}
         void setInitialHeight(const float &initialHeight);
     \end{verbatim}
-    This setter sets the desired drone initial height after a take-off operation.
+    This setter sets the desired drone initial height after a take-off.
     
     \newpage 
 	\subsection{The ScribbleArea class}
@@ -983,48 +983,137 @@
 	\begin{verbatim}
 	    void setCursorSamplingFactor(const int &cursorSamplingFactor);
 	\end{verbatim}
-	This setter sets the value of the desired cursor sampling factor. Integer values in the interval [1,10] are allowed.
+	This setter stores the value of the desired cursor sampling factor. Integer values in the interval [1,10] are allowed.
 	\subsubsection{setScaleFactor(...)}
 	\begin{verbatim}
 	    void setScaleFactor(const int &scaleFactor);
 	\end{verbatim}
-	This setter sets the value of the desired scale factor in px/m.
+	This setter stores the value of the desired scale factor in px/m.
 	\subsubsection{setFlightMode(...)}
 	\begin{verbatim}
 	    void setFlightMode(const bool &flightMode);
 	\end{verbatim}
-	This setter sets the value of the desired flight mode.
+	This setter stores the value of the drone working surface orientation.
 	\subsubsection{setInitialHeight(...)}
 	\begin{verbatim}
 	    void setInitialHeight(const float &initialHeight);
 	\end{verbatim}
+    This setter stores the value of the initial height after a take-off.
 	\subsubsection{startTcpConn(...)}
 	\begin{verbatim}
-	    void startTcpConn(const QString &ip_addr, const int &tcp_port);
+	    void ScribbleArea::startTcpConn(const QString &ip_addr, const int &tcp_port) {
+	        tcp_socket.connectToHost(QHostAddress(ip_addr), tcp_port);
+	    }
 	\end{verbatim}
+	This method starts a TCP connection with the server running on the onboard computer.
 	\subsubsection{stopTcpConn()}
 	\begin{verbatim}
-	    void stopTcpConn();
+	    void ScribbleArea::stopTcpConn() {
+	        if(tcp_socket.state() == QTcpSocket::ConnectedState)
+	            tcp_socket.disconnectFromHost();
+	    }
 	\end{verbatim}
+	This method closes a previously established TCP connection.
 	\subsubsection{sendTakeOffCmd()}
 	\begin{verbatim}
-	    void sendTakeOffCmd();
+	    void ScribbleArea::sendTakeOffCmd() {
+	        if(tcp_socket.state() == QTcpSocket::ConnectedState) {
+	            data.insert(QString("msgType"), QJsonValue("TAKE_OFF"));
+	            sendTcpData();
+	        } 
+	    }
 	\end{verbatim}
+	This method is triggered by a take-off action in the MainWindow class. It sends a take-off command to the server by setting the \textit{msgType} field of a \textit{QJsonObject} variable and making use of the \emph{sendTcpData()} method.
 	\subsubsection{sendLandingCmd()}
 	\begin{verbatim}
 	    void sendLandingCmd();
 	\end{verbatim}
+	This method acts in the same way of the previous one, except for the type of action performed. In this case a landing command is sent.
 	\subsubsection{sendMousePressEvent()}
 	\begin{verbatim}
-	    void sendMousePressEvent();
+	    void ScribbleArea::sendMousePressEvent() {
+	        if(tcp_socket.state() == QTcpSocket::ConnectedState) {
+	            data.insert(QString("msgType"), QJsonValue("MOUSE_EVENT"));
+	            data.insert(QString("mouseLeftButton"), QJsonValue("PRSD"));
+	            sendTcpData();
+	        }
+	    }
 	\end{verbatim}
+	This method is called by the \emph{mousePressEvent} handler of this class. It leans on the \emph{sendTcpData()} method to notify the server when a left mouse button press event occurs.
 	\subsubsection{sendMouseReleaseEvent()}
 	\begin{verbatim}
 	    void sendMouseReleaseEvent();
 	\end{verbatim}
+	This method behaves like the previous one, but in this case a left mouse button release notification is sent.
 	\subsubsection{sendTcpData()}
 	\begin{verbatim}
-	    void sendTcpData();
+	    void ScribbleArea::sendTcpData() {
+	        int x, y, z;
+	
+	        // Set the coordinate values and the flying mode    
+	        if(flightMode) {    // y-z plane
+	            if(data.contains(QString("msgType")) && 
+	            data.value(QString("msgType")).toString() == QString("TAKE_OFF")) 
+	            {
+	                // Reset coordinates
+	                x = 0;
+	                y = 0;
+	                z = initialHeight * scaleFactor;  
+	            }
+	            else {
+	                x = 0;
+	                y = this->getLastPoint().first;
+	                z = this->size().height() - 
+	                    this->getLastPoint().second + 
+	                    initialHeight * scaleFactor;
+	            }
+	            data.insert(QString("flightMode"), QJsonValue("VERTICAL"));
+	        }
+	        else {              // x-y plane
+	            if(data.contains(QString("msgType")) && 
+	            data.value(QString("msgType")).toString() == QString("TAKE_OFF")) 
+	            {
+	                // Reset coordinates
+	                x = 0;
+	                y = 0;
+	                z = initialHeight * scaleFactor;
+	            }
+	            else {
+	                x = this->getLastPoint().first;
+	                y = this->getLastPoint().second;
+	                z = initialHeight * scaleFactor;
+	            }
+	            data.insert(QString("flightMode"), QJsonValue("HORIZONTAL"));
+	        }
+	    
+	        // Check if the msgType param has already been set (i.e. MOUSE_EVENT, 
+	        // TAKE_OFF, LANDING or HANDSHAKE)
+	        // If not, it means that we have to set it with the POSITION value 
+	        if(!data.contains(QString("msgType")))
+	            data.insert(QString("msgType"), QJsonValue("POSITION"));
+	        
+	        // Set the remaining parameters   
+	        data.insert(QString("x"), QJsonValue(x));
+	        data.insert(QString("y"), QJsonValue(y));
+	        data.insert(QString("z"), QJsonValue(z));
+	        data.insert(QString("scaleFactor"), QJsonValue(scaleFactor));
+	    
+	        // Write data on the socket
+	        QJsonDocument doc(data);	    
+	        if(flightMode) {    // y-z plane
+	            if((tcp_socket.state() == QTcpSocket::ConnectedState) && 
+	                pointIsValid(y, z))
+	                tcp_socket.write(doc.toJson(QJsonDocument::Compact));
+	        }
+	        else {              // x-y plane
+	            if((tcp_socket.state() == QTcpSocket::ConnectedState) && 
+	                pointIsValid(x, y))
+	                tcp_socket.write(doc.toJson(QJsonDocument::Compact));
+	        }
+	        
+	        // Clear the JSON object once data has been sent
+	        data = QJsonObject();  
+	    }
 	\end{verbatim}
 	% slots
 	\subsubsection{readTcpData()}
