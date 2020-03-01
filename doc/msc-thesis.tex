@@ -935,7 +935,7 @@
     
     \newpage 
 	\subsection{The ScribbleArea class}
-	We can state that the ScribbleArea class is the heart of the application because it handles all the mouse events on the drawing area and sends the corresponding data to the server. This class is the result of a certain number of additional integrations to the original version \footnote{the original version is part of the Qt Scribble Example}, therefore only those functionalities will be described in the following. [INTERNAL STATUS CODES]
+	We can state that the ScribbleArea class is the heart of the application because it handles all the mouse events on the drawing area and sends the corresponding data to the server. This class is the result of a certain number of additional integrations to the original version \footnote{the original version is part of the Qt Scribble Example}, therefore only those functionalities will be described in the following.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.75]{./figures/uml_scribble_area.png}
@@ -1183,35 +1183,131 @@
     h_{window} + h_{init}
     \end{bmatrix}
     \end{equation}
-    where $\theta$ is the angle described by a three-dimensional rotation of 180$^{\circ}$ over the $\mathnormal{y'}$ axis \footnote{this operation is equivalent to vertically flipping the Qt coordinate system}.\\
+    where $\theta$ is the angle described by a three-dimensional rotation of 180$^{\circ}$ around the $\mathnormal{y'}$ axis \footnote{this operation is equivalent to vertically flipping the Qt coordinate system}.\\
     We have just demonstrated that the drone coordinate system for the y-z plane can be obtained from the one of the drawing area by performing a rotation on the $\mathnormal{y'}$ axis followed by a translation on the $\mathnormal{z'}$ axis:
     \begin{equation}
     \mathbf{d} = \mathcal{R}_{y'} \mathbf{q} + \mathbf{t_{z'}}
     \end{equation} 
 	% slots
 	\subsubsection{readTcpData()}
+	This slot is activated by the \textit{tcp\_socket} object through the \emph{readyRead()} signal \footnote{a signal emitted once every time new data is available for reading from the socket}.
 	\begin{verbatim}
-	    void readTcpData();
+	    void ScribbleArea::readTcpData() {
+	        // Read data from the socket
+	        QByteArray response;
+	        response = tcp_socket.readAll();
+	    
+	        QJsonDocument doc = QJsonDocument::fromJson(response);
+	        QJsonObject responseObject = doc.object();
+	    
+	        // Retrieve server status from JSON    
+	        QString onboardStatus = responseObject.value("status").toString();
+	        
+	        int errorCode = 0;
+	    
+	        // Emit a signal according to the server status
+	        if(onboardStatus == QString("INIT")) {
+	            onboardStatusCode = 0;
+	            emit onboardStatusChanged(onboardStatusCode);  
+	        }
+	        else if(onboardStatus == QString("READY")) {
+	            onboardStatusCode = 1;
+	            emit onboardStatusChanged(onboardStatusCode);
+	        }
+	        else if(onboardStatus == QString("BUSY")) {
+	            onboardStatusCode = 2;
+	            emit onboardStatusChanged(onboardStatusCode);   
+	        }
+	        else {    // {"status":"ERROR"}
+	            onboardStatusCode = 3;
+	            emit onboardStatusChanged(onboardStatusCode);
+	            
+	            // Retrieve error code from JSON
+	            errorCode = responseObject.value("errorCode").toInt();
+	            
+	            // Retrieve error message from JSON
+	            QString errorMsg = responseObject.value("errorMsg").toString();
+	            
+	            // Launch error pop-up window
+	            QMessageBox errMsgBox;
+	            errMsgBox.setWindowTitle("Fatal error!");
+	            errMsgBox.setIcon(QMessageBox::Critical);
+	            errMsgBox.setText(QString("Please, switch to manual 
+	                              controls\n[errorCode = %1, 
+	                              errorMsg: %2]").arg(errorCode).arg(errorMsg));
+	            errMsgBox.exec();
+	        }
+	    
+	        // Print onboard TCP server response on command line
+	        cout << response.toStdString() << endl;
+	    }
 	\end{verbatim}
+	The method retrieves a string representing the server internal status and associates to it a non-negative integer value by modifying the \textit{onboardStatusCode} private field. Then, a signal carrying this value is emitted. In case of error, a pop-up window is launched to alert the user.
     \subsubsection{completeHandshake()}
     \begin{verbatim}
-        void completeHandshake();
+        void ScribbleArea::completeHandshake() {
+            // Enable KeepAlive option
+            tcp_socket.setSocketOption(QAbstractSocket::KeepAliveOption, 1);
+        
+            // Complete the handshake
+            data.insert(QString("msgType"), QJsonValue("HANDSHAKE"));
+            sendTcpData();
+        }
     \end{verbatim}
+    This slot is activated by the \textit{tcp\_socket} object via the \emph{connected()} signal. It enables the \textit{keepAlive} option for the socket, sets the \textit{msgType} field and exploits the \emph{sendTcpData()} method to transmit the JSON object. This method completes the three-way handshake treated in subsection \ref{subsection:connection}.
     \subsubsection{cleanup()}
     \begin{verbatim}
-        void cleanup();	
+        void cleanup();
     \end{verbatim}
+    This slot is triggered when a \emph{disconnected()} signal is emitted by the \textit{tcp\_socket} object. It disables all mouse actions on the drawing area when the client is disconnected.
     % signal
     \subsubsection{onboardStatusChanged(...)}
     \begin{verbatim}
         void onboardStatusChanged(const int &statusCode);
     \end{verbatim}
+    This signal is emitted by the \emph{readTcpData()} member function and is connected to some slots of the MainWindow class.
     % private
     \subsubsection{pointIsValid(...)}
     \begin{verbatim}
         bool pointIsValid(const int &x, const int &y) const;
     \end{verbatim}
+    This method checks if the coordinates of a point fall inside the drawing area. If not, the returned value is "false".
+    \subsubsection{Mouse event handlers}
+    \begin{verbatim}
+        void ScribbleArea::mouseMoveEvent(QMouseEvent *event) {
+            // Display mouse coordinates as tooltip
+            if(flightMode) {    // y-z plane
+                QToolTip::showText(event->globalPos(), 
+                                   QString::number(event->pos().x()) + ", " +
+                                   QString::number(this->size().height() - 
+                                   event->pos().y() + 
+                                   initialHeight * scaleFactor), 
+                                   this, 
+                                   rect());      
+            }
+            else {              // x-y plane     
+                QToolTip::showText(event->globalPos(), 
+                QString::number(event->pos().x()) + ", " +
+                QString::number(event->pos().y()),
+                this, 
+                rect());
+            }
     
+            if((event->buttons() & Qt::LeftButton) && scribbling && 
+               (onboardStatusCode == 1)) {
+                drawLineTo(event->pos()); 
+    
+                // Sample every 'cursorSamplingFactor' points and send data
+                if((mouseMoveEventCounter % cursorSamplingFactor) == 0)
+                    sendTcpData();
+    
+                // Reset counter if the maximum value is reached
+                if(mouseMoveEventCounter < numeric_limits<int>::max())
+                    mouseMoveEventCounter++;
+                else mouseMoveEventCounter = 0;
+            }
+        }
+    \end{verbatim}
 		
 	\subsection{The MainWindow class}
 	\begin{figure}[h]
