@@ -1132,34 +1132,41 @@
 	\end{figure}
     The relation between the two coordinate systems is
     \begin{numcases}{}
+    x_{drone} = -z_{qt}\\
     y_{drone} = x_{qt}\\
     z_{drone} = -y_{qt} + h_{window} + h_{init}
     \end{numcases}
     where $\mathnormal{h_{window}}$ is the vertical size of the drawing area and $\mathnormal{h_{init}}$ represents the initial height after a take-off, expressed in pixels. For the sake of simplicity, let's call
     \begin{numcases}{}
     x_{qt} = y'\\
-    y_{qt} = z'
+    y_{qt} = z'\\
+    z_{qt} = x'
     \end{numcases}
     so that
     \begin{numcases}{}
+    x_{drone} = x'\\
     y_{drone} = y'\\
     z_{drone} = -z' + h_{window} + h_{init}
     \end{numcases}
     We can formalize the initial relation with the help of matrix algebra:
     \begin{equation}
     \begin{bmatrix}
+    x_{drone}\\
     y_{drone}\\
     z_{drone}
     \end{bmatrix}=
     \begin{bmatrix}
-    1 & 0  \\
-    0 & -1
+    0 & 0 & -1\\
+    1 & 0 & 0\\
+    0 & -1 & 0
     \end{bmatrix}
     \begin{bmatrix}
-    y' \\
-    z'
+    x_{qt}\\
+    y_{qt}\\
+    z_{qt}
     \end{bmatrix}+
     \begin{bmatrix}
+    0 \\
     0 \\
     h_{window} + h_{init}
     \end{bmatrix}
@@ -1167,26 +1174,35 @@
     This last equation can be rewritten as
     \begin{equation}
     \begin{bmatrix}
+    x_{drone}\\
     y_{drone}\\
     z_{drone}
     \end{bmatrix}=
     \begin{bmatrix}
-    1 & 0  \\
-    0 & \cos \theta
+    \cos \gamma & 0 & \sin \gamma\\
+    0 & 1 & 0\\
+    - \sin \gamma & 0 & \cos \gamma 
     \end{bmatrix}
     \begin{bmatrix}
-    y' \\
-    z'
+    \cos \theta & - \sin \theta & 0\\
+    \sin \theta & \cos \theta & 0\\
+    0 & 0 & 1
+    \end{bmatrix}
+    \begin{bmatrix}
+    x_{qt}\\
+    y_{qt}\\
+    z_{qt}
     \end{bmatrix}+
     \begin{bmatrix}
-    0 \\
+    0\\
+    0\\
     h_{window} + h_{init}
     \end{bmatrix}
     \end{equation}
-    where $\theta$ is the angle described by a three-dimensional rotation of 180$^{\circ}$ around the $\mathnormal{y'}$ axis \footnote{this operation is equivalent to vertically flipping the Qt coordinate system}.\\
+    where $\theta$ is the angle described by a three-dimensional rotation \footnote{the thir coordinate is zero, so we can} of 180$^{\circ}$ around the $\mathnormal{y'}$ axis \footnote{this operation is equivalent to vertically flipping the Qt coordinate system}.\\
     We have just demonstrated that the drone coordinate system for the y-z plane can be obtained from the one of the drawing area by performing a rotation on the $\mathnormal{y'}$ axis followed by a translation on the $\mathnormal{z'}$ axis:
     \begin{equation}
-    \mathbf{d} = \mathcal{R}_{y'} \mathbf{q} + \mathbf{t_{z'}}
+    \mathbf{d} = \mathcal{R}_{y} \mathcal{R}_{z} \mathbf{q} + \mathbf{t_{z}}
     \end{equation} 
 	% slots
 	\subsubsection{readTcpData()}
