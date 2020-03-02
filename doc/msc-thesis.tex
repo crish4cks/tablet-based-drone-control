@@ -1124,12 +1124,14 @@
 		    \draw[thick,->] (0,0) -- (0,-3) node[anchor=north west] {y\textsubscript{qt}};
 		    \draw (2.3, 2pt) -- (2.3, -2pt) node[anchor=south] {$w_{d}$};
 		    \draw (2pt, -1.6) -- (-2pt, -1.6) node[anchor=east] {$h_{d}$};
+		    \draw[blue, dashed] (0,-1.6) -- (2.3,-1.6) node[anchor= north west] {($w_{d}$, $h_{d}$)} -- (2.3,0);
 		    \begin{scope}[shift={(7,-3)}]
-		        \draw[thick,->] node[anchor=north east] {(0,0, h\textsubscript{i})} (0,0) -- (1,1) node[anchor=north west] {x\textsubscript{world}};
+		        \draw[thick,->] node[anchor=north east] {(0,0,$h_{i}$)} (0,0) -- (1,1) node[anchor=north west] {x\textsubscript{world}};
 		        \draw[thick,->] (0,0) -- (3,0) node[anchor=north west] {y\textsubscript{world}};
 		        \draw[thick,->] (0,0) -- (0,3) node[anchor=south east] {z\textsubscript{world}};
-		        \draw (2.3, 2pt) -- (2.3, -2pt) node[anchor=south] {$w_{d}$};
+		        \draw (2.3, 2pt) -- (2.3, -2pt) node[anchor=north] {$w_{d}$};
 		        \draw (2pt, 1.6) -- (-2pt, 1.6) node[anchor=east] {$h_{i} + h_{d}$};
+		        \draw[blue, dashed] (0,1.6) -- (2.3,1.6) node[anchor= south west] {($w_{d}$, $h_{i} + h_{d}$)} -- (2.3,0);
 		    \end{scope}	
 		\end{tikzpicture}
         \caption{The Qt coordinate system (on left) and the drone one (on right)}
@@ -1270,7 +1272,7 @@
     \end{verbatim}
     This method checks if the coordinates of a point fall inside the drawing area. If not, the returned value is "false".
     \subsubsection{Mouse event handlers}
-    
+    All the handlers have been modified to satisfy a further condition before to execute their own code: the drone must be in air and awaiting for a command. This can be achieved by checking if the \textit{onboardStatusCode} private field is equal to 1. If the condition is not matched, all the actions on the drawing area are disabled. In the code fragment here below is shown the \emph{mouseMoveEvent} handler. The first 'if' statement is used to display a cursor tooltip that shows pixel values according to the working surface orientation.
     \begin{verbatim}
         void ScribbleArea::mouseMoveEvent(QMouseEvent *event) {
             // Display mouse coordinates as tooltip
@@ -1291,10 +1293,11 @@
                 rect());
             }
             
-            // Check if the left mouse button is pressed and the
-            // aircraft is ready in air    
+            // Check if there if there is a mouse movement (with the left
+            // mouse button pressed) and the aircraft is ready in air    
             if((event->buttons() & Qt::LeftButton) && scribbling && 
                (onboardStatusCode == 1)) {
+               // Draw a point
                 drawLineTo(event->pos()); 
     
                 // Sample every 'cursorSamplingFactor' points and send data
