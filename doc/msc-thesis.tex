@@ -1046,7 +1046,7 @@
 	\end{verbatim}
 	This method behaves like the previous one, but in this case a left mouse button release notification is sent.
 	\subsubsection{sendTcpData()}
-	The source code of this member function is shown in the listing here below. The outer 'if' statement performs some actions according to the value of the \textit{flightMode} variable. In both cases, if the JSON object to be sent has its \textit{msgType} field already set with the \textit{TAKE\_OFF} value, x and y coordinate variables are zeroed and z is set with the initial height previously chosen by the user. When \textit{flightMode = \textbf{false}} (x-y plane), the values assigned to x and y are those corresponding to Qt coordinate system, while z is set to the initial height after a take-off. Otherwise, if \textit{flightMode = \textbf{true}} (y-z plane), the coordinate system is modified as shown in figure \ref{figure:y_z_reference}. The instructions following the outer 'if' statement are needed to fill the JSON object with the remaining fields and to send it in a compact format as an ASCII string to the server.
+	The source code of this member function is shown in the listing here below. The outer 'if' statement performs some actions according to the value of the \textit{flightMode} variable. In both cases, if the JSON object to be sent has its \textit{msgType} field already set with the \textit{TAKE\_OFF} value, x and y coordinate variables are zeroed and z is set with the initial height previously chosen by the user. When \textit{flightMode = \textbf{false}} (x-y plane), the values assigned to x and y are those corresponding to the Qt coordinate system, while z is set to the initial height after a take-off. Otherwise, if \textit{flightMode = \textbf{true}} (y-z plane), the coordinate system is modified as shown in figure \ref{figure:y_z_reference}. The instructions following the outer 'if' statement are needed to fill the JSON object with the remaining fields and to send it in a compact format as an ASCII string to the server.
 	 
 	\begin{verbatim}
 	    void ScribbleArea::sendTcpData() {
@@ -1120,40 +1120,44 @@
 	\begin{figure}[ht]
 		\centering
 		\begin{tikzpicture}	
-		    \draw[thick,->] (0,0) node[anchor=north west] {(0,0)} -- (3,0) node[anchor=north west] {x \textsubscript{qt}};
-		    \draw[thick,->] (0,0) -- (0,-3) node[anchor=north west] {y \textsubscript{qt}};
+		    \draw[thick,->] (0,0) node[anchor=north west] {(0,0)} -- (3,0) node[anchor=north west] {x\textsubscript{qt}};
+		    \draw[thick,->] (0,0) -- (0,-3) node[anchor=north west] {y\textsubscript{qt}};
+		    \draw (2.3, 2pt) -- (2.3, -2pt) node[anchor=south] {$w_{d}$};
+		    \draw (2pt, -1.6) -- (-2pt, -1.6) node[anchor=east] {$h_{d}$};
 		    \begin{scope}[shift={(7,-3)}]
-		        \draw[thick,->] (0,0) node[anchor=south west] {(0,0)} -- (3,0) node[anchor=north west] {y \textsubscript{drone}};
-		        \draw[thick,->] (0,0) -- (0,3) node[anchor=south east] {z \textsubscript{drone}};
+		        \draw[thick,->] node[anchor=north east] {(0,0, h\textsubscript{i})} (0,0) -- (1,1) node[anchor=north west] {x\textsubscript{world}};
+		        \draw[thick,->] (0,0) -- (3,0) node[anchor=north west] {y\textsubscript{world}};
+		        \draw[thick,->] (0,0) -- (0,3) node[anchor=south east] {z\textsubscript{world}};
+		        \draw (2.3, 2pt) -- (2.3, -2pt) node[anchor=south] {$w_{d}$};
+		        \draw (2pt, 1.6) -- (-2pt, 1.6) node[anchor=east] {$h_{i} + h_{d}$};
 		    \end{scope}	
 		\end{tikzpicture}
         \caption{The Qt coordinate system (on left) and the drone one (on right)}
 		\label{figure:y_z_reference}
 	\end{figure}
-    The relation between the two coordinate systems is
+    When the drone operates on the y-z plane, the relations between the Qt coordinate system and the one representing the physical world can be written as
     \begin{numcases}{}
-    x_{drone} = -z_{qt}\\
-    y_{drone} = x_{qt}\\
-    z_{drone} = -y_{qt} + h_{window} + h_{init}
+    x_{world} = 0\\
+    y_{world} = x_{qt}\\
+    z_{world} = -y_{qt} + h_{d} + h_{i}
     \end{numcases}
-    where $\mathnormal{h_{window}}$ is the vertical size of the drawing area and $\mathnormal{h_{init}}$ represents the initial height after a take-off, expressed in pixels. For the sake of simplicity, let's call
+    with constraints
     \begin{numcases}{}
-    x_{qt} = y'\\
-    y_{qt} = z'\\
-    z_{qt} = x'
+    x_{qt} \in [0, w_{d}]\\
+    y_{qt} \in [0, h_{d}]
     \end{numcases}
-    so that
+    where $\mathnormal{w_{d}}$ and $\mathnormal{h_{d}}$ are respectively the width and the height of the drawing area, while $\mathnormal{h_{i}}$ represents the initial height after a take-off \footnote{all these quantities are expressed in pixels}.\\ For consistency's sake, we can suppose to have a $z_{qt}$ axis with an outgoing orientation with respect to the sheet, so that 
     \begin{numcases}{}
-    x_{drone} = x'\\
-    y_{drone} = y'\\
-    z_{drone} = -z' + h_{window} + h_{init}
+    x_{world} = -z_{qt}\\
+    y_{world} = x_{qt}\\
+    z_{world} = -y_{qt} + h_{d} + h_{i}
     \end{numcases}
-    We can formalize the initial relation with the help of matrix algebra:
+    We can formalize these relations with the help of matrix algebra:
     \begin{equation}
     \begin{bmatrix}
-    x_{drone}\\
-    y_{drone}\\
-    z_{drone}
+    x_{world}\\
+    y_{world}\\
+    z_{world}
     \end{bmatrix}=
     \begin{bmatrix}
     0 & 0 & -1\\
@@ -1168,42 +1172,19 @@
     \begin{bmatrix}
     0 \\
     0 \\
-    h_{window} + h_{init}
+    h_{d} + h_{i}
     \end{bmatrix}
     \end{equation}
-    This last equation can be rewritten as
+    The world coordinate system for the y-z plane can be obtained from the one of the drawing area through a linear transformation followed by a translation:
     \begin{equation}
-    \begin{bmatrix}
-    x_{drone}\\
-    y_{drone}\\
-    z_{drone}
-    \end{bmatrix}=
-    \begin{bmatrix}
-    \cos \gamma & 0 & \sin \gamma\\
-    0 & 1 & 0\\
-    - \sin \gamma & 0 & \cos \gamma 
-    \end{bmatrix}
-    \begin{bmatrix}
-    \cos \theta & - \sin \theta & 0\\
-    \sin \theta & \cos \theta & 0\\
-    0 & 0 & 1
-    \end{bmatrix}
-    \begin{bmatrix}
-    x_{qt}\\
-    y_{qt}\\
-    z_{qt}
-    \end{bmatrix}+
-    \begin{bmatrix}
-    0\\
-    0\\
-    h_{window} + h_{init}
-    \end{bmatrix}
+    \mathbf{w} = \mathcal{M} \mathbf{q} + \mathbf{t}
     \end{equation}
-    where $\theta$ is the angle described by a three-dimensional rotation \footnote{the thir coordinate is zero, so we can} of 180$^{\circ}$ around the $\mathnormal{y'}$ axis \footnote{this operation is equivalent to vertically flipping the Qt coordinate system}.\\
-    We have just demonstrated that the drone coordinate system for the y-z plane can be obtained from the one of the drawing area by performing a rotation on the $\mathnormal{y'}$ axis followed by a translation on the $\mathnormal{z'}$ axis:
-    \begin{equation}
-    \mathbf{d} = \mathcal{R}_{y} \mathcal{R}_{z} \mathbf{q} + \mathbf{t_{z}}
-    \end{equation} 
+    If we now set $\mathnormal{z_{qt}}$ equal to zero, we get the initial equations.\\ \\ 
+    There are two aspects that need to be highlighted:
+    \begin{enumerate}
+    	\item the drone performs a trajectory on the y-z plane, but we also need to consider the x axis in order to move the aircraft close to (or away from) a drawing surface
+    	\item $\mathnormal{z_{world}} \in$ [$h_{i}$, $h_{i}$+$h_{d}$], because we know that $\mathnormal{y_{qt}}$ $\in [0, h_{d}]$.
+    \end{enumerate}
 	% slots
 	\subsubsection{readTcpData()}
 	This slot is activated by the \textit{tcp\_socket} object through the \emph{readyRead()} signal \footnote{a signal emitted once every time new data is available for reading from the socket}.
@@ -1216,7 +1197,7 @@
 	        QJsonDocument doc = QJsonDocument::fromJson(response);
 	        QJsonObject responseObject = doc.object();
 	    
-	        // Retrieve server status from JSON    
+	        // Retrieve server status from JSON object   
 	        QString onboardStatus = responseObject.value("status").toString();
 	        
 	        int errorCode = 0;
@@ -1238,10 +1219,10 @@
 	            onboardStatusCode = 3;
 	            emit onboardStatusChanged(onboardStatusCode);
 	            
-	            // Retrieve error code from JSON
+	            // Retrieve error code from JSON object
 	            errorCode = responseObject.value("errorCode").toInt();
 	            
-	            // Retrieve error message from JSON
+	            // Retrieve error message from JSON object
 	            QString errorMsg = responseObject.value("errorMsg").toString();
 	            
 	            // Launch error pop-up window
@@ -1289,6 +1270,7 @@
     \end{verbatim}
     This method checks if the coordinates of a point fall inside the drawing area. If not, the returned value is "false".
     \subsubsection{Mouse event handlers}
+    
     \begin{verbatim}
         void ScribbleArea::mouseMoveEvent(QMouseEvent *event) {
             // Display mouse coordinates as tooltip
@@ -1308,7 +1290,9 @@
                 this, 
                 rect());
             }
-    
+            
+            // Check if the left mouse button is pressed and the
+            // aircraft is ready in air    
             if((event->buttons() & Qt::LeftButton) && scribbling && 
                (onboardStatusCode == 1)) {
                 drawLineTo(event->pos()); 
