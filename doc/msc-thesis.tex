@@ -1122,15 +1122,16 @@
 		\begin{tikzpicture}	
 		    \draw[thick,->] (0,0) node[anchor=north west] {(0,0)} -- (3,0) node[anchor=north west] {x\textsubscript{qt}};
 		    \draw[thick,->] (0,0) -- (0,-3) node[anchor=north west] {y\textsubscript{qt}};
-		    \draw (2.3, 2pt) -- (2.3, -2pt) node[anchor=south] {$w_{d}$};
-		    \draw (2pt, -1.6) -- (-2pt, -1.6) node[anchor=east] {$h_{d}$};
+		     \draw[thick, lightgray,->] (0,0) -- (-1,-1) node[anchor=north east] {z\textsubscript{qt}};
+		    \draw (2.3, 1pt) -- (2.3, -1pt) node[anchor=south] {$w_{d}$};
+		    \draw (1pt, -1.6) -- (-1pt, -1.6) node[anchor=east] {$h_{d}$};
 		    \draw[blue, dashed] (0,-1.6) -- (2.3,-1.6) node[anchor= north west] {($w_{d}$, $h_{d}$)} -- (2.3,0);
 		    \begin{scope}[shift={(7,-3)}]
 		        \draw[thick,->] node[anchor=north east] {(0,0,$h_{i}$)} (0,0) -- (1,1) node[anchor=north west] {x\textsubscript{world}};
 		        \draw[thick,->] (0,0) -- (3,0) node[anchor=north west] {y\textsubscript{world}};
 		        \draw[thick,->] (0,0) -- (0,3) node[anchor=south east] {z\textsubscript{world}};
-		        \draw (2.3, 2pt) -- (2.3, -2pt) node[anchor=north] {$w_{d}$};
-		        \draw (2pt, 1.6) -- (-2pt, 1.6) node[anchor=east] {$h_{i} + h_{d}$};
+		        \draw (2.3, 1pt) -- (2.3, -1pt) node[anchor=north] {$w_{d}$};
+		        \draw (1pt, 1.6) -- (-1pt, 1.6) node[anchor=east] {$h_{i} + h_{d}$};
 		        \draw[blue, dashed] (0,1.6) -- (2.3,1.6) node[anchor= south west] {($w_{d}$, $h_{i} + h_{d}$)} -- (2.3,0);
 		    \end{scope}	
 		\end{tikzpicture}
