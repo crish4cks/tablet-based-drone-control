@@ -1314,6 +1314,7 @@
     \end{verbatim}
 		
 	\subsection{The MainWindow class}
+	This is the top-level class of the Scribbling Client application. It builds the main window of the user interface and interacts with the other classes. Like for the Scribble Area, this class has been obtained by adding some functionalities to the original version. So, even in this case, only the additional integrations will be treated in the following paragraphs.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.6]{./figures/uml_main_window.png}
@@ -1322,6 +1323,133 @@
 	\end{figure}
     % Constructor
     \subsubsection{MainWindow(...)}
+    The object constructor performs several actions. It creates and places all the graphical objects being part of the user interface and sets a certain number of default properties for them. The source code with some descriptions is shown in the listing here below.
+    \begin{verbatim}
+    MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
+        // Create two QWidget object representing
+        // main and status widgets
+        QWidget *mainWidget = new QWidget(this);
+        QWidget *statusWidget = new QWidget(mainWidget);
+    
+        // Enable mouse tracking
+        setMouseTracking(true);
+        
+        // Create a label to show the TCP connection state and
+        // and align it on right
+        connLabel = new QLabel(statusWidget);
+        connLabel->setAlignment(Qt::AlignRight);
+        
+        // Create a QRadioButton object and change its style to make it look
+        // like a virtual LED; this is used to show the server status  
+        onboardStatusLed = new QRadioButton(statusWidget);
+        onboardStatusLed->setStyleSheet("QRadioButton::indicator {width: 15px; 
+                                         height: 15px; border-radius: 9px;} \
+                                         QRadioButton::indicator:unchecked {
+                                         background-color: #B5B2B1; 
+                                         border: 2px solid gray;} \
+                                         QRadioButton::indicator:checked { 
+                                         background-color: #B5B2B1; 
+                                         border: 2px solid gray;}");
+        
+        // Create a label to show the current flight mode and
+        // align it on center
+        flightModeLabel = new QLabel(statusWidget);
+        flightModeLabel->setAlignment(Qt::AlignCenter);
+        flightModeLabel->setStyleSheet("font-size: 10pt; font-weight: bold;");
+    
+        // Create a new ScribbleArea object
+        scribbleArea = new ScribbleArea(this);
+    
+        // Create a grid layout to position the elements
+        // on the main widget
+        QGridLayout *glayout = new QGridLayout(mainWidget);
+        glayout->addWidget(onboardStatusLed, 0, 0, 1, 1);
+        glayout->addWidget(connLabel, 0, 2, 1, 1);
+        glayout->addWidget(flightModeLabel, 0, 1, 1, 1);
+        glayout->addWidget(statusWidget, 0, 2, 1, 1);
+        glayout->addWidget(scribbleArea, 1, 0, 1, 3);
+    
+        // Set default dimensions for the status widget
+        statusWidget->setMaximumHeight(15);
+        statusWidget->setMaximumWidth(800);
+    
+        // Set layout for the main widget
+        mainWidget->setLayout(glayout);
+        
+        // Set the main widget as central
+        // widget for the main window    
+        setCentralWidget(mainWidget);
+    
+        // Create GUI actions and menus
+        createActions();
+        createMenus();
+    
+        // Create a new QTimer object and connect its timeout
+        // signal to the updateConnState slot of this object
+        updateConnStateTimer = new QTimer(this);
+        connect(updateConnStateTimer, 
+                &QTimer::timeout, 
+                this, 
+                &MainWindow::updateConnState);    
+        
+        // Trigger the updateConnState private slot every 0.5 seconds to 
+        // retrieve the connection state starting from now        
+        updateConnStateTimer->start(500);
+    
+        // Receive a signal from the scribbleArea object to update
+        // the onboard computer status led on the GUI
+        connect(scribbleArea, 
+                SIGNAL(onboardStatusChanged(int)), 
+                this, 
+                SLOT(updateOnboardStatusLed(int)));
+    
+        // Receive a signal from the scribbleArea object to update 
+        // aircraft actions menu
+        connect(scribbleArea, 
+                SIGNAL(onboardStatusChanged(int)), 
+                this, 
+                SLOT(enableAircraftActions(int)));
+    
+        // Receive a signal from the scribbleArea object to 
+        // enable/disable aircraft settings
+        connect(scribbleArea, 
+                SIGNAL(onboardStatusChanged(int)), 
+                this, 
+                SLOT(enableAircraftSettings(int)));
+    
+        // Create a new QTimer object to and connect its
+        // timeout signal to the blinkOnError slot of
+        // the current object
+        blinkOnErrorTimer = new QTimer(this);
+        connect(blinkOnErrorTimer, 
+                &QTimer::timeout, 
+                this, 
+                &MainWindow::blinkOnError);
+    
+        // Disable 'Connect' menu action
+        connectAct->setEnabled(false);
+        
+        // Enable 'Disconnect' menu action
+        disconnectAct->setEnabled(true);
+    
+        // Disable 'Take-off' and 'Landing' menu actions
+        takeOffAct->setEnabled(false);
+        landingAct->setEnabled(false);
+    
+        // Create a new NetworkSettings object
+        netSettings = new NetworkSettings();
+        
+        // Create a new AircraftSettings object
+        aircftSettings = new AircraftSettings();
+    
+        // Load previously saved settings (if any)
+        loadSettings();    
+
+        // Set window title and default dimensions    
+        setWindowTitle(tr("Scribbling Client"));
+        resize(800, 600);
+    }
+    \end{verbatim}
     % Private slots
 	\subsubsection{networkSettings()}
 	\begin{verbatim}
