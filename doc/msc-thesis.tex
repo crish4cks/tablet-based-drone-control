@@ -513,7 +513,6 @@
 		\label{table:server_error_codes}
 	\end{table}
 	
-	\newpage
 	\chapter{Onboard SDK APIs} \label{chapter:osdk}
 	This chapter describes the subset of APIs integrated into the server-side application executed on the onboard computer \autocite{osdkAPIs}. This subset of APIs involves control actions and functions for retrieving feedback data from the drone. As we will see shortly, the use of these functionalities requires a basic initial setup and the control authority on the aircraft.
 	\section{Initial setup}
@@ -720,13 +719,19 @@
     If a fatal error occurs, the status LED starts to blink in yellow and a pop-up window appears. The pop-up window invites the user to switch to manual controls and includes some details concerning the error.
     \begin{figure}[h]
     	\centering
-    	\includegraphics[scale=0.65]{./figures/scribbling_client_errors.png}
+    	\includegraphics[scale=0.7]{./figures/scribbling_client_errors.png}
     	\caption{Example of error pop-up window}
     	\label{figure:scribbling_client_errors}
     \end{figure}\\
     For example, figure \ref{figure:scribbling_client_errors} shows a take-off error with the corresponding error code. In this kind of situations, the only thing to do is to perform a manual landing operation in case the aircraft is in air, then exit from the client interface and restart the server on the onboard computer.
+    \newpage
 	\section{Code overview}
-	This section analyzes the most important parts of the Scribbling Client source code.
+	This section analyzes the most important parts of the Scribbling Client source code. A brief introduction on some key concepts concerning Qt libraries is given in order to make the reading more fluent.
+	\begin{center}
+		\smartdiagramset{set color list={blue!50!cyan,green!50!lime!60,magenta!60},uniform connection color=true}\smartdiagram[constellation diagram]{Main\\Window,Network\\Settings,Aircraft\\Settings,Scribble\\Area}
+		\captionof{figure}{A diagram representing the classes that make up the client}
+		\label{figure:client_classes}
+	\end{center}
 	\subsection{The Qt 5 library}
 	Qt \footnote{https://www.qt.io/} is an open source widget library for creating graphical user interfaces and multi-platform applications. It can be used on all major desktop platforms and on most mobile and embedded platforms. The Scribbling Client makes use of the Qt 5 libraries and requires the GCC C++ compiler \footnote{https://gcc.gnu.org/} to be installed. The Qt library is written in C++, therefore basic C++ skills are required to develop Qt applications but, at the same time, there are some new concepts that need to be explained, because preparatory for the understanding of the client source code.
 	\subsubsection{Default coordinate system}
@@ -750,19 +755,18 @@
 	As we can see, multiple slots can be connected to one signal. In this case, when the signal is emitted, the slots are executed one after the other according to the order they have been previously connected.
 	\begin{figure}[h]
 		\centering
-		\includegraphics[scale=0.5]{./figures/signals_and_slots.png}
+		\includegraphics[scale=0.55]{./figures/signals_and_slots.png}
 		\caption{Qt's signals and slots mechanism \autocite{qtSignalsSlots}}
 		\label{figure:signals_and_slots}
 	\end{figure}
 	\subsection{The NetworkSettings class} \label{subsection:network_settings_class}
-    The NetworkSettings class implements the Network settings window shown in subsection \ref{subsection:network_settings_window}.
+    The NetworkSettings class implements the Network settings dialog window shown in subsection \ref{subsection:network_settings_window}.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.35]{./figures/uml_network_settings.png}
 		\caption{The NetworkSettings class and its methods}
 		\label{figure:uml_network_settings}
 	\end{figure}
-    
     \subsubsection{NetworkSettings()}
     The object constructor performs the following operations:
     \begin{itemize}
@@ -891,9 +895,10 @@
     \begin{verbatim}
         void setSamplingFactor(int sampling_factor);
     \end{verbatim}
-    This setter sets the desired cursor sampling factor for the client.    
+    This setter sets the desired cursor sampling factor for the client.
+    %\newpage    
 	\subsection{The AircraftSettings class}
-	The AircraftSettings class implements the Aircraft settings window described in subsection \ref{subsection:aircraft_settings_window}.
+	The AircraftSettings class implements the Aircraft settings dialog window described in subsection \ref{subsection:aircraft_settings_window}.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.3]{./figures/uml_aircraft_settings.png}
@@ -933,7 +938,7 @@
     \end{verbatim}
     This setter sets the desired drone initial height after a take-off.
     
-    \newpage 
+    %\newpage 
 	\subsection{The ScribbleArea class}
 	We can state that the ScribbleArea class is the heart of the application because it handles all the mouse events on the drawing area and sends the corresponding data to the server. This class is the result of a certain number of additional integrations to the original version \footnote{the original version is part of the Qt Scribble Example}, therefore only those functionalities will be described in the following.
 	\begin{figure}[h]
@@ -1046,8 +1051,7 @@
 	\end{verbatim}
 	This method behaves like the previous one, but in this case a left mouse button release notification is sent.
 	\subsubsection{sendTcpData()}
-	The source code of this member function is shown in the listing here below. The outer 'if' statement performs some actions according to the value of the \textit{flightMode} variable. In both cases, if the JSON object to be sent has its \textit{msgType} field already set with the \textit{TAKE\_OFF} value, x and y coordinate variables are zeroed and z is set with the initial height previously chosen by the user. When \textit{flightMode = \textbf{false}} (x-y plane), the values assigned to x and y are those corresponding to the Qt coordinate system, while z is set to the initial height after a take-off. Otherwise, if \textit{flightMode = \textbf{true}} (y-z plane), the coordinate system is modified as shown in figure \ref{figure:y_z_reference}. The instructions following the outer 'if' statement are needed to fill the JSON object with the remaining fields and to send it in a compact format as an ASCII string to the server.
-	 
+	The source code of this member function is shown in the listing here below. The outer 'if' statement performs some actions according to the value of the \textit{flightMode} variable. In both cases, if the JSON object to be sent has its \textit{msgType} field already set with the \textit{TAKE\_OFF} value, x and y coordinate variables are zeroed and z is set with the initial height previously chosen by the user. When \textit{flightMode = \textbf{false}} (x-y plane), the values assigned to x and y are those corresponding to the Qt coordinate system, while z is set to the initial height after a take-off. Otherwise, if \textit{flightMode = \textbf{true}} (y-z plane), the coordinate system is modified as shown in figure \ref{figure:y_z_reference}. The instructions following the outer 'if' statement are needed to fill the JSON object with the remaining fields and to send it in a compact format as an ASCII string to the server.	 
 	\begin{verbatim}
 	    void ScribbleArea::sendTcpData() {
 	        int x, y, z;
@@ -1360,7 +1364,7 @@
         // Create a new ScribbleArea object
         scribbleArea = new ScribbleArea(this);
     
-        // Create a grid layout to position the elements
+        // Create a grid layout and position each element
         // on the main widget
         QGridLayout *glayout = new QGridLayout(mainWidget);
         glayout->addWidget(onboardStatusLed, 0, 0, 1, 1);
