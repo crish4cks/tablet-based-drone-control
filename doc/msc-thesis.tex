@@ -25,6 +25,7 @@
 % Colori personalizzati
 \definecolor{capri}{rgb}{0.0, 0.75, 1.0}
 \definecolor{myyellow}{rgb}{0.8, 0.8, 0.0}
+\definecolor{darkgreen}{rgb}{0.2,0.7,0.2}
 
 % Diagrammi
 \usepackage{tikz}
@@ -1006,9 +1007,9 @@
     This setter stores the value of the initial height after a take-off.
 	\subsubsection{startTcpConn(...)}
 	\begin{verbatim}
-	    void ScribbleArea::startTcpConn(const QString &ip_addr, const int &tcp_port) {
-	        tcp_socket.connectToHost(QHostAddress(ip_addr), tcp_port);
-	    }
+	void ScribbleArea::startTcpConn(const QString &ip_addr, const int &tcp_port) {
+	    tcp_socket.connectToHost(QHostAddress(ip_addr), tcp_port);
+	}
 	\end{verbatim}
 	This method starts a TCP connection with the server running on the onboard computer.
 	\subsubsection{stopTcpConn()}
@@ -1153,7 +1154,7 @@
     x_{qt} \in [0, w_{d}]\\
     y_{qt} \in [0, h_{d}]
     \end{numcases}
-    where $\mathnormal{w_{d}}$ and $\mathnormal{h_{d}}$ are respectively the width and the height of the drawing area, while $\mathnormal{h_{i}}$ represents the initial height after a take-off \footnote{all these quantities are expressed in pixels}.\\ For consistency's sake, we can suppose to have a $z_{qt}$ axis with an outgoing orientation with respect to the sheet, so that 
+    where $\mathnormal{w_{d}}$ and $\mathnormal{h_{d}}$ are respectively the width and the height of the drawing area, while $\mathnormal{h_{i}}$ represents the initial height after a take-off \footnote{all these quantities are expressed in pixels}.\\ For consistency's sake, we can suppose to add a $z_{qt}$ axis having an outgoing orientation with respect to the sheet, so that 
     \begin{numcases}{}
     x_{world} = -z_{qt}\\
     y_{world} = x_{qt}\\
@@ -1277,7 +1278,7 @@
     \end{verbatim}
     This method checks if the coordinates of a point fall inside the drawing area. If not, the returned value is "false".
     \subsubsection{Mouse event handlers}
-    All the handlers have been modified to satisfy a further condition before to execute their own code: the drone must be in air and awaiting for a command. This can be achieved by checking if the \textit{onboardStatusCode} private field is equal to 1. If the condition is not matched, all the actions on the drawing area are disabled. In the code fragment here below is shown the \emph{mouseMoveEvent} handler. The first 'if' statement is used to display a cursor tooltip that shows pixel values according to the working surface orientation. Then, another 'if' statement is used to draw the trace on the drawing area when the left mouse button is pressed and the cursor is moving. A counter and a sampling factor are used to implement a sort of downsampling mechanism to reduce the number of TCP packets to be sent to the server per unit of time.
+    All the handlers have been modified to satisfy a further condition before to execute their own code: the drone must be in air and awaiting for a command. This can be achieved by checking if the \textit{onboardStatusCode} private field is equal to 1. If the condition is not matched, all the actions on the drawing area are disabled. In the code fragment here below is shown the \emph{mouseMoveEvent} handler. The first 'if' statement is used to display a cursor tooltip that shows pixel values according to the working surface orientation. Then, another 'if' statement is used to draw the trace on the drawing area when the left mouse button is pressed and the cursor is moving. A counter and a sampling factor are employed to implement a sort of downsampling mechanism to reduce the number of TCP packets to be sent to the server per unit of time.
     \begin{verbatim}
         void ScribbleArea::mouseMoveEvent(QMouseEvent *event) {
             // Display mouse coordinates as tooltip
@@ -1455,25 +1456,74 @@
     }
     \end{verbatim}
     % Private slots
-	\subsubsection{networkSettings()}
+	\subsubsection{networkSettings()}    
+    This slot shows the Network Settings dialog window. If a TCP connection is already established, the dialog window is launched, but all the interactions with it are disabled. When the 'Save' button is clicked, all the field values are stored into the right private fields and saved on a configuration file via the \emph{saveSettings()} method. Otherwise, if the user does not confirm the changes, the previous values are restored using the \emph{loadSettings()} method. The \emph{exec()} method shows the window as "modal". This means that the user is forced to close the window in order to interact with other windows of the same application.
 	\begin{verbatim}
-	    void networkSettings();
+	    void MainWindow::networkSettings() {
+	        // If the client is connected, disable Network Settings window
+	        if(scribbleArea->getConnState() == QTcpSocket::ConnectedState)
+	            netSettings->setEnabled(false);
+	        else netSettings->setEnabled(true);
+	    
+	        // Check if the user has clicked on 'Save'
+	        // to confirm the changes
+	        if(netSettings->exec() == QDialog::Accepted) {
+	            ip_addr = netSettings->getOnboardIPAddress();
+	            tcp_port = netSettings->getOnboardTcpPort();
+	    
+	            scale_factor = netSettings->getScaleFactor();
+	            scribbleArea->setScaleFactor(scale_factor);
+	    
+	            sampling_factor = netSettings->getSamplingFactor();
+	            scribbleArea->setCursorSamplingFactor(sampling_factor);
+	    
+	            saveSettings();
+	        }
+	        else loadSettings();
+	    }
 	\end{verbatim}
-	\subsubsection{aircraftSettings()}
+	\subsubsection{aircraftSettings()}	
 	\begin{verbatim}
 	    void aircraftSettings();
 	\end{verbatim}
-	\subsubsection{startConn()}
+	This slot shows the Aircraft Settings dialog window. The actions performed are the same as those of the \emph{networkSettings} slot.
+	\subsubsection{startConn()}	
 	\begin{verbatim}
 	    void startConn();
 	\end{verbatim}
-	\subsubsection{stopConn()}
+	This slot starts a connection with the server. It makes use of the \emph{startTcpConn} method defined within the ScribbleArea class.
+	\subsubsection{stopConn()}	
 	\begin{verbatim}
 	    void stopConn();
 	\end{verbatim}
+	This slot stops a previously established connection with the server. It makes use of the \emph{stopTcpConn} method defined within the ScribbleArea class.
 	\subsubsection{updateConnState()}
+	This slot changes value and style of the connection label. This method is triggered every 0,5 seconds by a \textit{QTimer} object. When the client is connected, the label displays the word CONNECTED in \textcolor{darkgreen}{green}, the \textit{Connect} menu action is disabled and the \textit{Disconnect} one is enabled. Otherwise, the label shows the word DISCONNECTED in \textcolor{red}{red}, the \textit{Connect} menu action is enabled, while \textit{Disconnect}, \textit{Take-off} and \textit{Landing} menu actions are disabled.
 	\begin{verbatim}
-	    void updateConnState();
+	    void MainWindow::updateConnState() {
+	        if(scribbleArea->getConnState() == QTcpSocket::ConnectedState) {
+	            connLabel->setStyleSheet("font-size: 9pt; 
+	                                      font-weight: bold; 
+	                                      color: green;");
+	            connLabel->setText("CONNECTED");
+	            if(connectAct->isEnabled() && !disconnectAct->isEnabled()) {
+	                connectAct->setEnabled(false);
+	                disconnectAct->setEnabled(true);
+	            }
+	        }
+	        else { 
+	            connLabel->setStyleSheet("font-size: 9pt; 
+	                                      font-weight: bold; 
+	                                      color: red;");
+	            connLabel->setText("DISCONNECTED");
+	            if(!connectAct->isEnabled() && disconnectAct->isEnabled()) {
+	                connectAct->setEnabled(true);
+	                disconnectAct->setEnabled(false);
+	            }
+	            takeOffAct->setEnabled(false);
+	            landingAct->setEnabled(false);
+	        }
+	    }
 	\end{verbatim}
 	\subsubsection{updateOnboardStatusLed(...)}
 	\begin{verbatim}
@@ -1505,7 +1555,8 @@
 	    void updateFlightModeLabel();
 	\end{verbatim}
 	\subsubsection{Final notes}
-	There are some other minor changes, for example stopTcpConn() in closeEvent handler and other default values changed (pen color and thickness).	Don't forget createActions() and createMenu()!!!
+	There are some other minor changes, for example stopTcpConn() in closeEvent handler and other default values changed (pen color and thickness).\\
+	The private slots ... are connected to QAction objects which are associated to the respective menu voices. The appropriate entries have been added in createActions() and createMenu() methods.
 	
 	\chapter{Scribbling Server} \label{chapter:scribbling_server}
 	\section{Features}
