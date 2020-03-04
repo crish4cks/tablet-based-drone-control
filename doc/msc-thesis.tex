@@ -1539,6 +1539,13 @@
 	\begin{verbatim}
 	    void enableAircraftActions(int statusCode);
 	\end{verbatim}
+	This slot enables or disables \textit{Take-off} and \textit{Landing} menu actions according to the value carried by the \textit{onboardStatusChanged} signal:
+	\begin{itemize}
+		\item \textit{statusCode} = 0 $\implies$ \textit{Take-off} action = enabled, \textit{Landing} action = disabled
+		\item \textit{statusCode} = 1 $\implies$ \textit{Take-off} action = disabled, \textit{Landing} action = enabled
+		\item \textit{statusCode} = 2 $\implies$ both actions are disabled
+		\item \textit{statusCode} = 3 $\implies$ both actions remain in their previous state.		
+	\end{itemize}
 	\subsubsection{enableAircraftSettings(...)}
 	\begin{verbatim}
 	    void enableAircraftSettings(int statusCode);
