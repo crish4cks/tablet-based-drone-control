@@ -234,7 +234,7 @@ void MainWindow::updateOnboardStatusLed(int statusCode) {
                                          QRadioButton::indicator:unchecked { background-color: lime; border: 2px solid gray;} \
                                          QRadioButton::indicator:checked { background-color: lime; border: 2px solid gray;}");   
     }  
-    else if(statusCode == 2){
+    else if(statusCode == 2) {
         onboardStatusLed->setStyleSheet("QRadioButton::indicator {width: 15px; height: 15px; border-radius: 9px;} \
                                          QRadioButton::indicator:unchecked { background-color: #BD0000; border: 2px solid gray;} \
                                          QRadioButton::indicator:checked { background-color: #BD0000; border: 2px solid gray;}");       
@@ -366,7 +366,7 @@ void MainWindow::createActions() {
     aircraftSettingsAct = new QAction(tr("&Settings..."), this);
     connect(aircraftSettingsAct, &QAction::triggered, this, &MainWindow::aircraftSettings);
     
-    takeOffAct = new QAction(tr("&Take off"), this);
+    takeOffAct = new QAction(tr("&Take-off"), this);
     connect(takeOffAct, &QAction::triggered, scribbleArea, &ScribbleArea::sendTakeOffCmd);
     
     landingAct = new QAction(tr("&Landing"), this);
