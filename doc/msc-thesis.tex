@@ -198,13 +198,13 @@
     \end{description}
 
     \section{Future challenges} 
-    The future perspectives of UAV technology touch several aspects \autocite{HS2018}.
+    The future perspectives of UAV technology involve several aspects \autocite{HS2018}.
     A very important first point concerns the energy management of battery-powered drones. It is known that increasing the capacity of a battery, its weight increases, with a consequent greater energy consumption by the drone.
     In this context, several alternatives are being studied. Two of these are wireless charging and solar energy power supply.\\
     Another aspect to consider is related to collision avoidance, either with static obstacles or with moving objects.
     Even in this case there are several techniques which aim to solve the problem. The most effective one seems to be the vision-based solution, which uses images provided in real time by small cameras mounted on the drone, in combination with computer vision algorithms. This kind of approach seems to work fine even indoors.\\
     A third relevant point is the one related to the so-called FANETs \footnote{Flying Ad-Hoc Networks}, namely networks whose nodes are drones. As you can imagine, these networks are characterized by a rapid variation of the communication links quality, since the nodes are in constant movement at relatively high speeds. Therefore, it is necessary to implement new protocols to fix these issues.\\
-    The last crucial point is the security of these networks. There is the need to develop a set of strategies to prevent issues deriving from cyber attacks.
+    The last crucial point is security. There is the need to develop a set of strategies to prevent issues deriving from cyber attacks.
  	
 	
 	\chapter{Hardware development platform} \label{chapter:hw_platform_chapter}
@@ -413,7 +413,7 @@
 	    }
 	\end{verbatim}
 	\subsubsection{"MOUSE\_EVENT"}
-	The first of the two JSON objects represents a left mouse button click event or a touch, in case we are using a touchscreen. The second one represents the corresponding release event. If the application field is the aerial writing, the "PRSD" event allows to draw the drone closer to a writing surface so that it can start writing on that surface using a marker or a color jet. The "RLSD" event ensures the drone is moved back to the initial distance from the surface, awaiting instructions. Here, all the fields are processed by the server-side software.
+	The first of the two JSON objects represents a left mouse button click event or a touch, in case we are using a touch screen. The second one represents the corresponding release event. If the application field is the aerial writing, the "PRSD" event allows to draw the drone closer to a writing surface so that it can start writing on that surface using a marker or a color jet. The "RLSD" event ensures the drone is moved back to the initial distance from the surface, awaiting instructions. Here, all the fields are processed by the server-side software.
 	\begin{verbatim}
 	    {
 	        "flightMode":"VERTICAL",
@@ -1498,7 +1498,7 @@
 	\end{verbatim}
 	This slot stops a previously established connection with the server. It makes use of the \emph{stopTcpConn} method defined within the ScribbleArea class.
 	\subsubsection{updateConnState()}
-	This slot changes value and style of the connection label. This method is triggered every 0,5 seconds by a \textit{QTimer} object. When the client is connected, the label displays the word CONNECTED in \textcolor{darkgreen}{green}, the \textit{Connect} menu action is disabled and the \textit{Disconnect} one is enabled. Otherwise, the label shows the word DISCONNECTED in \textcolor{red}{red}, the \textit{Connect} menu action is enabled, while \textit{Disconnect}, \textit{Take-off} and \textit{Landing} menu actions are disabled.
+	This slot changes value and style of the connection label. This method is triggered every 500 milliseconds by a \textit{QTimer} object. When the client is connected, the label displays the word CONNECTED in \textcolor{darkgreen}{green}, the \textit{Connect} menu action is disabled and the \textit{Disconnect} one is enabled. Otherwise, the label shows the word DISCONNECTED in \textcolor{red}{red}, the \textit{Connect} menu action is enabled, while \textit{Disconnect}, \textit{Take-off} and \textit{Landing} menu actions are disabled.
 	\begin{verbatim}
 	    void MainWindow::updateConnState() {
 	        if(scribbleArea->getConnState() == QTcpSocket::ConnectedState) {
@@ -1529,6 +1529,12 @@
 	\begin{verbatim}
 	    void updateOnboardStatusLed(int statusCode);
 	\end{verbatim}
+	This slot is triggered by the \textit{onboardStatusChanged} signal defined within the \textit{ScribbleArea} class. It changes the colour of the server status LED according to a non-negative integer value carried by the signal:
+	\begin{itemize}
+		\item \textit{statusCode} = 0 or \textit{statusCode} = 1 $\implies$ LED colour = \textcolor{green}{green}
+		\item \textit{statusCode} = 2 $\implies$ LED colour = \textcolor{red}{red}
+		\item \textit{statusCode} = 3 $\implies$ LED colour = \textcolor{myyellow}{blinking yellow}.
+	\end{itemize}
 	\subsubsection{enableAircraftActions(...)}
 	\begin{verbatim}
 	    void enableAircraftActions(int statusCode);
@@ -1554,9 +1560,14 @@
 	\begin{verbatim}
 	    void updateFlightModeLabel();
 	\end{verbatim}
+	\subsubsection{createActions() and createMenus()}
+	\begin{verbatim}
+	    void createActions();
+	    void createMenus();
+	\end{verbatim}
 	\subsubsection{Final notes}
-	There are some other minor changes, for example stopTcpConn() in closeEvent handler and other default values changed (pen color and thickness).\\
-	The private slots ... are connected to QAction objects which are associated to the respective menu voices. The appropriate entries have been added in createActions() and createMenu() methods.
+	There are some other minor changes/quirks, for example stopTcpConn() in closeEvent handler and other default values changed .\\
+	The private slots ... are connected to QAction objects which are associated to the respective menu voices. The appropriate entries have been added in createActions() and createMenu() methods. 
 	
 	\chapter{Scribbling Server} \label{chapter:scribbling_server}
 	\section{Features}
@@ -1718,7 +1729,9 @@
 	\newpage
 	\phantomsection
 	\chapter{Credits}
-	TODO.	
+	This document was created using the \LaTeX{} markup language, with the help of TeXstudio \footnote{https://www.texstudio.org/}. Some charts and diagrams were built using \texttt{tikz} and \texttt{smartdiagram} packages, both included into the Tex Live distribution.\\ \\
+	Gimp \footnote{https://www.gimp.org/} and Dia \footnote{https://wiki.gnome.org/Apps/Dia} were used for image manipulation, Violet \footnote{http://alexdp.free.fr/violetumleditor/page.php} for creating UML \footnote{Unified Modeling Language} class diagrams. \\ \\
+	The laptop used to develop the thesis project is the same employed to write this document and test the Scribbling Client: a Dell Inspiron 7537 equipped with touch screen and running GNU/Linux Slackware64 14.2 \footnote{http://www.slackware.com/}, with Qt version 5.9.6.
 		
 	\newpage
 	\phantomsection
@@ -3230,7 +3243,7 @@
 	    connect(aircraftSettingsAct, &QAction::triggered, this, 
 	            &MainWindow::aircraftSettings);
 	
-	    takeOffAct = new QAction(tr("&Take off"), this);
+	    takeOffAct = new QAction(tr("&Take-off"), this);
 	    connect(takeOffAct, &QAction::triggered, scribbleArea, 
 	            &ScribbleArea::sendTakeOffCmd);
 	
