@@ -460,10 +460,10 @@ void MainWindow::saveSettings() const {
 
     settings.beginGroup("Aircraft");
     settings.setValue("flight_mode", flightMode);
-    settings.setValue("initial_height", initialHeight);
+    settings.setValue("initial_height", QString::number(initialHeight));
     settings.endGroup();
     
-    settings.beginGroup("Manifold");
+    settings.beginGroup("Server");
     settings.setValue("ip_addr", ip_addr);
     settings.setValue("tcp_port", tcp_port);
     settings.setValue("scale_factor", scale_factor);
@@ -485,7 +485,7 @@ void MainWindow::loadSettings() {
     initialHeight = settings.value("initial_height", 1.1).toFloat();
     settings.endGroup();
     
-    settings.beginGroup("Manifold");
+    settings.beginGroup("Server");
     ip_addr = settings.value("ip_addr", "0.0.0.0").toString();
     tcp_port = settings.value("tcp_port", 5000).toInt();
     scale_factor = settings.value("scale_factor", 8).toInt();
