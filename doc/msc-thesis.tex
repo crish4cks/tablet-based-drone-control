@@ -1533,7 +1533,7 @@
 	\begin{itemize}
 		\item \textit{statusCode} = 0 or \textit{statusCode} = 1 $\implies$ LED colour = \textcolor{green}{green}
 		\item \textit{statusCode} = 2 $\implies$ LED colour = \textcolor{red}{red}
-		\item \textit{statusCode} = 3 $\implies$ LED colour = \textcolor{myyellow}{blinking yellow}.
+		\item \textit{statusCode} = 3 $\implies$ LED colour = \textcolor{myyellow}{blinking yellow} \footnote{a timer is activated and the \textit{blinkOnError()} method is called every 1000 milliseconds}.
 	\end{itemize}
 	\subsubsection{enableAircraftActions(...)}
 	\begin{verbatim}
@@ -1550,31 +1550,63 @@
 	\begin{verbatim}
 	    void enableAircraftSettings(int statusCode);
 	\end{verbatim}
+	This slot enables the Aircraft Settings dialog window only when the drone is on ground awaiting for a command. This kind of situation corresponds to have \textit{statusCode} = 0.
 	\subsubsection{blinkOnError()}
 	\begin{verbatim}
 	    void blinkOnError();
 	\end{verbatim}
+	This slot changes the colour of the server status LED and executes its own code at intervals of one second when a \textit{QTimer} object sends a timeout signal. The code of this method starts to be executed when the \textit{updateOnboardStatusLed(...)} slot is triggered with \textit{statusCode} = 3.
 	% Private
 	\subsubsection{saveSettings()}
 	\begin{verbatim}
 	    void saveSettings() const;
 	\end{verbatim}
+	This method saves all changes made by the user to a configuration file. On Linux operating systems \footnote{for other platforms refer to the following notes https://doc.qt.io/qt-5/qsettings.html\#platform-specific-notes} the configuration file location is \texttt{\$HOME/.config/uniud.it/scribbling\_client.conf}. A configuration file sample could be the following one:
+	\begin{verbatim}
+	    [Aircraft]
+	    flight_mode=true
+	    initial_height=4
+	
+	    [Client]
+	    sampling_factor=5
+	
+	    [Server]
+	    ip_addr=10.42.0.1
+	    scale_factor=100
+	    tcp_port=5000
+	\end{verbatim}
 	\subsubsection{loadSettings()}
 	\begin{verbatim}
 	    void loadSettings();
 	\end{verbatim}
+	This method loads all the settings previously saved by the user. If a setting is not found or the configuration file doesn't exist yet, default values are loaded.
 	\subsubsection{updateFlightModeLabel()}
 	\begin{verbatim}
 	    void updateFlightModeLabel();
 	\end{verbatim}
-	\subsubsection{createActions() and createMenus()}
+	This method modifies the label representing the drone working surface orientation:
+	\begin{itemize}
+		\item \textbf{[x-y]} $\implies$ working surface parallel to ground
+		\item \textbf{[y-z]} $\implies$ working surface orthogonal to ground.
+	\end{itemize}
+	\subsubsection{createActions() and  createMenus()}
 	\begin{verbatim}
 	    void createActions();
 	    void createMenus();
 	\end{verbatim}
+	Some of the slots described above are connected to objects of type \textit{QAction} whom, in turn, are added to an object of type \textit{QMenu} \footnote{a slot is connected to a signal coming from an action associated to a menu item}.
+	For example, in order to implement the \textit{Connect} menu action we need to add the following lines into the \textit{createActions()} method:
+	\begin{verbatim}
+	    connectAct = new QAction(tr("&Connect"), this);
+	    connect(connectAct, &QAction::triggered, this, &MainWindow::startConn);
+	\end{verbatim}
+	Then, we need to add also the following lines into the \textit{createMenus()} method:
+	\begin{verbatim}
+	    onboardMenu = new QMenu(tr("&Manifold"), this);
+	    onboardMenu->addAction(connectAct);
+	\end{verbatim}
 	\subsubsection{Final notes}
-	There are some other minor changes/quirks, for example stopTcpConn() in closeEvent handler and other default values changed .\\
-	The private slots ... are connected to QAction objects which are associated to the respective menu voices. The appropriate entries have been added in createActions() and createMenu() methods. 
+	The full Scribbling Client source code presents some minor changes that are not listed here, as they are considered not relevant for the discussion.
 	
 	\chapter{Scribbling Server} \label{chapter:scribbling_server}
 	\section{Features}
@@ -3347,10 +3379,10 @@
 	
 	    settings.beginGroup("Aircraft");
 	    settings.setValue("flight_mode", flightMode);
-	    settings.setValue("initial_height", initialHeight);
+	    settings.setValue("initial_height", QString::number(initialHeight));
 	    settings.endGroup();
 	
-	    settings.beginGroup("Manifold");
+	    settings.beginGroup("Server");
 	    settings.setValue("ip_addr", ip_addr);
 	    settings.setValue("tcp_port", tcp_port);
 	    settings.setValue("scale_factor", scale_factor);
@@ -3372,7 +3404,7 @@
 	    initialHeight = settings.value("initial_height", 1.1).toFloat();
 	    settings.endGroup();
 	
-	    settings.beginGroup("Manifold");
+	    settings.beginGroup("Server");
 	    ip_addr = settings.value("ip_addr", "0.0.0.0").toString();
 	    tcp_port = settings.value("tcp_port", 5000).toInt();
 	    scale_factor = settings.value("scale_factor", 8).toInt();
