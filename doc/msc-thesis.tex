@@ -922,7 +922,7 @@
     \begin{verbatim}
         bool getFlightMode() const;
     \end{verbatim}
-    This getter returns a boolean representing the flight mode. The returned value is "true" when the drone working surface is orthogonal to ground (\textit{Vertical}), "false" if that surface is parallel to ground (\textit{Horizontal}).
+    This getter returns a boolean representing the flight mode. The returned value is "true" when the drone working surface is orthogonal to the ground (\textit{Vertical}), "false" if that surface is parallel to the ground (\textit{Horizontal}).
     \subsubsection{getInitialHeight()}
     \begin{verbatim}
         float getInitialHeight() const;
@@ -1185,7 +1185,7 @@
     \end{equation}
     The world coordinate system for the y-z plane can be obtained from the one of the drawing area through a linear transformation followed by a translation:
     \begin{equation}
-    \mathbf{w} = \mathcal{M} \mathbf{q} + \mathbf{t}
+    \mathbf{w} = \mathcal{L} \mathbf{q} + \mathbf{t}
     \end{equation}
     If we now set $\mathnormal{z_{qt}}$ equal to zero, we get the initial equations.\\ \\ 
     There are two aspects that need to be highlighted:
@@ -1550,7 +1550,7 @@
 	\begin{verbatim}
 	    void enableAircraftSettings(int statusCode);
 	\end{verbatim}
-	This slot enables the Aircraft Settings dialog window only when the drone is on ground awaiting for a command. This kind of situation corresponds to have \textit{statusCode} = 0.
+	This slot enables the Aircraft Settings dialog window only when the drone is on the ground awaiting for a command. This kind of situation corresponds to have \textit{statusCode} = 0.
 	\subsubsection{blinkOnError()}
 	\begin{verbatim}
 	    void blinkOnError();
@@ -1561,7 +1561,7 @@
 	\begin{verbatim}
 	    void saveSettings() const;
 	\end{verbatim}
-	This method saves all changes made by the user to a configuration file. On Linux operating systems \footnote{for other platforms refer to the following notes https://doc.qt.io/qt-5/qsettings.html\#platform-specific-notes} the configuration file location is \texttt{\$HOME/.config/uniud.it/scribbling\_client.conf}. A configuration file sample could be the following one:
+	This method saves all changes made by the user to a configuration file. On Linux operating systems \footnote{for other platforms refer to https://doc.qt.io/qt-5/qsettings.html\#platform-specific-notes} the configuration file location is \texttt{\$HOME/.config/uniud.it/scribbling\_client.conf}. A configuration file sample could be the following one:
 	\begin{verbatim}
 	    [Aircraft]
 	    flight_mode=true
@@ -1586,27 +1586,27 @@
 	\end{verbatim}
 	This method modifies the label representing the drone working surface orientation:
 	\begin{itemize}
-		\item \textbf{[x-y]} $\implies$ working surface parallel to ground
-		\item \textbf{[y-z]} $\implies$ working surface orthogonal to ground.
+		\item \textbf{[x-y]} $\implies$ working surface parallel to the ground
+		\item \textbf{[y-z]} $\implies$ working surface orthogonal to the ground.
 	\end{itemize}
 	\subsubsection{createActions() and  createMenus()}
 	\begin{verbatim}
 	    void createActions();
 	    void createMenus();
 	\end{verbatim}
-	Some of the slots described above are connected to objects of type \textit{QAction} whom, in turn, are added to an object of type \textit{QMenu} \footnote{a slot is connected to a signal coming from an action associated to a menu item}.
-	For example, in order to implement the \textit{Connect} menu action we need to add the following lines into the \textit{createActions()} method:
+	Some of the slots described above are connected to objects of type \textit{QAction} whom, in turn, are added to an object of type \textit{QMenu} \footnote{a slot is connected to a signal coming from an action linked to a menu item}.
+	For example, in order to implement the \textit{Connect} menu action we need to add the following lines within the \textit{createActions()} method:
 	\begin{verbatim}
 	    connectAct = new QAction(tr("&Connect"), this);
 	    connect(connectAct, &QAction::triggered, this, &MainWindow::startConn);
 	\end{verbatim}
-	Then, we need to add also the following lines into the \textit{createMenus()} method:
+	Then, we need to add also the following lines within the \textit{createMenus()} method:
 	\begin{verbatim}
 	    onboardMenu = new QMenu(tr("&Manifold"), this);
 	    onboardMenu->addAction(connectAct);
 	\end{verbatim}
-	\subsubsection{Final notes}
-	The full Scribbling Client source code presents some minor changes that are not listed here, as they are considered not relevant for the discussion.
+	\subsection{Final notes}
+	It should be borne in mind that the full Scribbling Client source code presents some minor changes that are not listed here, as they are considered not relevant for discussion purposes.
 	
 	\chapter{Scribbling Server} \label{chapter:scribbling_server}
 	\section{Features}
@@ -1643,10 +1643,10 @@
 		\begin{tabular}{cc}
 			\rowcolor{capri}
 			\head{State} & \head{Short description} \\
-			INIT & Initial state, drone on ground \\
+			INIT & Initial state, drone on the ground \\
 			\rowcolor{gray!15}
 			BUSY & Drone performing a task \\
-			READY & Drone in air, waiting for a command\\
+			READY & Drone in air, awaiting for a command\\
 			\rowcolor{gray!15}
 			ERROR & Error state \\
 		\end{tabular}
@@ -1693,21 +1693,77 @@
 	    \begin{tikzpicture}	
 	        \draw[thick,->] (0,0) node[anchor=north west] {(0,0)} -- (3,0) node[anchor=north west] {x \textsubscript{qt}};
 	        \draw[thick,->] (0,0) -- (0,-3) node[anchor=north west] {y \textsubscript{qt}};
-	        \begin{scope}[shift={(7,-3)}]
-	            \draw[thick,->] (0,0) node[anchor=south west] {(0,0)} -- (3,0) node[anchor=north west] {y \textsubscript{drone}};
-	            \draw[thick,->] (0,0) -- (0,3) node[anchor=south east] {x \textsubscript{drone}};
+	        \draw[thick, lightgray,->] (0,0) -- (-1,-1) node[anchor=north east] {z\textsubscript{qt}};
+	        \draw (2.3, 1pt) -- (2.3, -1pt) node[anchor=south] {$w_{d}$};
+	        \draw (1pt, -1.6) -- (-1pt, -1.6) node[anchor=east] {$h_{d}$};
+	        \draw[red, dashed] (0,-1.6) -- (2.3,-1.6) node[anchor= north west] {($w_{d}$,$h_{d}$)} -- (2.3,0);
+	        \begin{scope}[shift={(7,0)}]
+	            \draw[thick,->] (-0.4,0) -- (0,0) node[anchor=north west] {(0,0,0)} -- (3,0) node[anchor=north west] {y \textsubscript{world}};
+	            \draw[thick,->] (0,-2.5) -- (0,0.5) node[anchor=south east] {x \textsubscript{world}};
+	            \draw[thick,->] (0,0,-0.5) -- (0,0) -- (-1,-1) node[anchor=north east] {z\textsubscript{world}};
+	            \draw (2.3, 1pt) -- (2.3, -1pt) node[anchor=south] {$w_{d}$};
+	            \draw (1pt, -1.6) -- (-1pt, -1.6) node[anchor=east] {$-h_{d}$};
+	            \draw[red, dashed] (0,-1.6) -- (2.3,-1.6) node[anchor=north west] {($-h_{d}$,$w_{d}$,0)} -- (2.3,0);
 	        \end{scope}	
 	    \end{tikzpicture}
-	    \caption{The Qt coordinate system (on left) and the drone one (on right)}
+	    \caption{The Qt coordinate system (on left) and the world reference system (on right)}
 	    \label{figure:x_y_reference}
 	\end{figure}
-    Abbiamo una rotazione di 90 gradi in senso antiorario del sistema di riferimento.
+    Abbiamo una rotazione di 90 gradi in senso antiorario del sistema di riferimento attorno all'asse z.
     \begin{numcases}{}
-    x_{drone} = -y_{qt}\\
-    y_{drone} = x_{qt}
+    x_{world} = -y_{qt}\\
+    y_{world} = x_{qt}\\
+    z_{world} = 0
     \end{numcases}
+    with constraints
+    \begin{numcases}{}
+    x_{qt} \in [0, w_{d}]\\
+    y_{qt} \in [0, h_{d}]
+    \end{numcases}
+    For consistency's sake...
+    \begin{numcases}{}
+    x_{world} = -y_{qt}\\
+    y_{world} = x_{qt}\\
+    z_{world} = z_{qt}
+    \end{numcases}
+    Using matrix algebra we obtain:
     \begin{equation}
-    \mathbf{d} = \mathcal{R}_{xy} \mathbf{q}
+    \begin{bmatrix}
+    	x_{world}\\
+    	y_{world}\\
+    	z_{world}
+    \end{bmatrix}=
+    \begin{bmatrix}
+    	0 & -1 & 0\\
+    	1 & 0 & 0\\
+    	0 & 0 & 1
+    \end{bmatrix}
+    \begin{bmatrix}
+    	x_{qt}\\
+    	y_{qt}\\
+    	z_{qt}
+    \end{bmatrix}
+    \end{equation}
+    Can be rewritten as
+    \begin{equation}
+    \begin{bmatrix}
+    x_{world}\\
+    y_{world}\\
+    z_{world}
+    \end{bmatrix}=
+    \begin{bmatrix}
+    \cos \theta & -\sin \theta & 0\\
+    \sin \theta & \cos \theta & 0\\
+    0 & 0 & 1
+    \end{bmatrix}
+    \begin{bmatrix}
+    x_{qt}\\
+    y_{qt}\\
+    z_{qt}
+    \end{bmatrix}
+    \end{equation}
+    \begin{equation}
+    \mathbf{d} = \mathcal{R}_{z} \mathbf{q}
     \end{equation}
     \begin{equation}
     \mathbf{d} = 
@@ -1719,20 +1775,6 @@
     \mathbf{q} =
     \begin{bmatrix}
     x_{qt}\\
-    y_{qt}
-    \end{bmatrix}
-    \end{equation}
-    \begin{equation}
-    \begin{bmatrix}
-    x_{drone}\\
-    y_{drone}
-    \end{bmatrix}=
-    \begin{bmatrix}
-    \cos \theta & -\sin \theta  \\
-    \sin \theta & \cos \theta
-    \end{bmatrix}
-    \begin{bmatrix}
-    x_{qt} \\
     y_{qt}
     \end{bmatrix}
     \end{equation}
