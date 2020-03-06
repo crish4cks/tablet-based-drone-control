@@ -37,7 +37,8 @@
 
 % Diagrammi di flusso
 \tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black, fill=red!30]
-\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=orange!30]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered,
+text width=3cm, draw=black, fill=orange!30]
 \tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=green!30]
 \tikzstyle{io} = [trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=blue!30]
 \tikzstyle{arrow} = [thick,->,>=stealth]
@@ -1617,6 +1618,9 @@
 	
 	\chapter{Scribbling Server} \label{chapter:scribbling_server}
 	\section{Features}
+	\begin{itemize}
+		\item platform agnostic fake server
+	\end{itemize}
 	\section{Processing flow}
 	\begin{figure}[ht]
 		\centering
@@ -1626,24 +1630,24 @@
 	        \node (main2) [process, below of=main1] {Setup OSDK};
 	        \node (main3) [process, below of=main2] {Start TCP server};
 	        \node (handler1) [decision, right of=main1, xshift=6cm, yshift=0.5cm] {New conn?};
-	        \node (handler2) [process, below of=handler1, yshift=-0.5cm] {Obtain ctrl authority};
+	        \node (handler2) [process, below of=handler1, yshift=-0.5cm] {Obtain control authority};
 	        \node (handler3) [process, below of=handler2] {Complete handshake};
 	        \node (handler4) [io, below of=handler3] {Notify client};
 	        \node (handler5) [decision, below of=handler4, yshift=-0.5cm] {New cmd?};
 	        \node (handler6) [process, below of=handler5, yshift=-0.5cm] {Parse JSON object};
 	        \node (handler7) [decision, below of= handler6] {Error?};	        
-	        \node (handler8) [process, below of=handler7] {Coords transformation};
-	        \node (handler9) [process, below of=handler8] {Update status};
+	        \node (handler8) [process, below of=handler7] {Coordinates transformation};
+	        \node (handler9) [process, below of=handler8] {Update server status (BUSY)};
 	        \node (handler10) [io, below of=handler9] {Notify client};
 	        
 	        \node (handler11) [process, below of=handler10] {Perform action};
 	        \node (handler12) [decision, below of=handler11, yshift=-0.5cm] {Error?};
-	        \node (handler13) [process, left of=handler8, xshift=-3cm] {Update status};
+	        \node (handler13) [process, left of=handler8, xshift=-3cm] {Update server status (READY or INIT)};
 	        \node (handler14) [io, left of=handler7, xshift=-3cm] {Notify client};
-	        \node (handler15) [process, right of=handler3, xshift=3cm] {Release ctrl authority};
-	        \node (handler16) [process, right of=handler8, xshift=3cm] {Update status};
+	        \node (handler15) [process, right of=handler3, xshift=3cm] {Release control authority};
+	        \node (handler16) [process, right of=handler8, xshift=3cm] {Update server status (ERROR)};
 	        \node (handler17) [io, right of=handler9, xshift=3cm] {Notify client};
-	        \node (handler18) [startstop, right of=handler10, xshift=3cm] {Stalled};
+	        \node (handler18) [startstop, right of=handler10, xshift=3cm] {Stalemate};
 	        
 	        \draw [arrow] (start) -- (main1);
 	        \draw [arrow] (main1) -- (main2);
@@ -1668,10 +1672,10 @@
 	        \draw [arrow] (handler10) -- (handler11);
 	        \draw [arrow] (handler11) -- (handler12);
 	        \draw [arrow] (handler12.south) -- ++(0,-5mm) node[anchor=east, xshift=-2mm, yshift=3mm] {no} -| (handler13);
-	        \draw[arrow] (handler12.east) -- ++ (6.5cm,0) -- ++ (0,10.5cm) -- ++ (-3cm,0);	        	        
+	        \draw[arrow] (handler12.east) node[anchor=north, xshift=3mm,  yshift=-1mm] {yes}-- ++ (6.5cm,0) -- ++ (0,10.5cm) -- ++(-3cm,0);	        	        
 	        \draw [arrow] (handler13) -- (handler14);
 	        \draw [arrow] (handler14) |- (handler5);	        
-	        \draw [arrow] (handler15) -- ++ (0,6.5cm) -- ++ (-3cm,0);	        
+	        \draw [arrow] (handler15) -- ++ (0,6.5cm) -- ++ (-3cm,0);	           
 	        \draw [arrow] (handler16) -- (handler17);
 	        \draw [arrow] (handler17) -- (handler18);
 	    \end{tikzpicture}
