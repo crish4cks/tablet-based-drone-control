@@ -29,11 +29,18 @@
 
 % Diagrammi
 \usepackage{tikz}
-\usetikzlibrary{automata, positioning, arrows}
+\usetikzlibrary{automata, positioning, shapes.geometric, arrows}
 
-% Diagramma smart
+% Diagrammi smart
 \usepackage{smartdiagram}
 \usepackage{metalogo}
+
+% Diagrammi di flusso
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black, fill=red!30]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=orange!30]
+\tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=green!30]
+\tikzstyle{io} = [trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=blue!30]
+\tikzstyle{arrow} = [thick,->,>=stealth]
 
 % Listati codice sorgente
 \usepackage{color}
@@ -1611,7 +1618,66 @@
 	\chapter{Scribbling Server} \label{chapter:scribbling_server}
 	\section{Features}
 	\section{Processing flow}
-	Diagram.
+	\begin{figure}[ht]
+		\centering
+	    \begin{tikzpicture}[node distance=2cm, scale=0.7, every node/.style={transform shape}]
+	        \node (start) [startstop] {Start};
+	        \node (main1) [process, below of=start] {Initialization};
+	        \node (main2) [process, below of=main1] {Setup OSDK};
+	        \node (main3) [process, below of=main2] {Start TCP server};
+	        \node (handler1) [decision, right of=main1, xshift=6cm, yshift=0.5cm] {New conn?};
+	        \node (handler2) [process, below of=handler1, yshift=-0.5cm] {Obtain ctrl authority};
+	        \node (handler3) [process, below of=handler2] {Complete handshake};
+	        \node (handler4) [io, below of=handler3] {Notify client};
+	        \node (handler5) [decision, below of=handler4, yshift=-0.5cm] {New cmd?};
+	        \node (handler6) [process, below of=handler5, yshift=-0.5cm] {Parse JSON object};
+	        \node (handler7) [decision, below of= handler6] {Error?};	        
+	        \node (handler8) [process, below of=handler7] {Coords transformation};
+	        \node (handler9) [process, below of=handler8] {Update status};
+	        \node (handler10) [io, below of=handler9] {Notify client};
+	        
+	        \node (handler11) [process, below of=handler10] {Perform action};
+	        \node (handler12) [decision, below of=handler11, yshift=-0.5cm] {Error?};
+	        \node (handler13) [process, left of=handler8, xshift=-3cm] {Update status};
+	        \node (handler14) [io, left of=handler7, xshift=-3cm] {Notify client};
+	        \node (handler15) [process, right of=handler3, xshift=3cm] {Release ctrl authority};
+	        \node (handler16) [process, right of=handler8, xshift=3cm] {Update status};
+	        \node (handler17) [io, right of=handler9, xshift=3cm] {Notify client};
+	        \node (handler18) [startstop, right of=handler10, xshift=3cm] {Stalled};
+	        
+	        \draw [arrow] (start) -- (main1);
+	        \draw [arrow] (main1) -- (main2);
+	        \draw [arrow] (main2) -- (main3);
+	        \draw [arrow]
+	        (main3.south) -- ++(0,-5mm)  -- ++(3.5cm,0) 
+	        |- node [black, near end, yshift=0.75em] {} (handler1);
+	        \draw [arrow]
+	        (handler1.east) node[anchor=north, xshift=3mm, yshift=-1mm] {no} -- ++(5mm,0) -- ++(0,2cm)
+	        -| node [black, near end, yshift=0.75em] {} (handler1);
+	        \draw [arrow] (handler1) -- node[anchor=east, xshift=-2mm] {yes} (handler2);
+	        \draw [arrow] (handler2) -- (handler3);
+	        \draw [arrow] (handler3) -- (handler4);
+	        \draw [arrow] (handler4) -- (handler5);
+	        \draw [arrow] (handler5) -- node[anchor=east, xshift=-2mm] {yes} (handler6);
+	        \draw [arrow] (handler5.east) node[anchor=north, xshift=3mm, yshift=-1mm] {no} -| (handler15);
+	        \draw [arrow] (handler6) -- (handler7);
+            \draw [arrow] (handler7) -- node[anchor=east, xshift=-2mm] {no} (handler8);
+            \draw [arrow] (handler7.east) node[anchor=north, xshift=3mm,  yshift=-1mm] {yes} -| (handler16);
+	        \draw [arrow] (handler8) -- (handler9);
+	        \draw [arrow] (handler9) -- (handler10);		        
+	        \draw [arrow] (handler10) -- (handler11);
+	        \draw [arrow] (handler11) -- (handler12);
+	        \draw [arrow] (handler12.south) -- ++(0,-5mm) node[anchor=east, xshift=-2mm, yshift=3mm] {no} -| (handler13);
+	        \draw[arrow] (handler12.east) -- ++ (6.5cm,0) -- ++ (0,10.5cm) -- ++ (-3cm,0);	        	        
+	        \draw [arrow] (handler13) -- (handler14);
+	        \draw [arrow] (handler14) |- (handler5);	        
+	        \draw [arrow] (handler15) -- ++ (0,6.5cm) -- ++ (-3cm,0);	        
+	        \draw [arrow] (handler16) -- (handler17);
+	        \draw [arrow] (handler17) -- (handler18);
+	    \end{tikzpicture}
+	    \label{figure:server_processing_flow}
+	    \caption{The Scribbling Server processing flow diagram}
+	\end{figure}
 	
 	\section{The state machine}
 		\begin{figure}[ht]
@@ -1765,30 +1831,17 @@
     \begin{equation}
     \mathbf{d} = \mathcal{R}_{z} \mathbf{q}
     \end{equation}
-    \begin{equation}
-    \mathbf{d} = 
-    \begin{bmatrix}
-     x_{drone}\\
-     y_{drone}
-    \end{bmatrix}
-    \quad
-    \mathbf{q} =
-    \begin{bmatrix}
-    x_{qt}\\
-    y_{qt}
-    \end{bmatrix}
-    \end{equation}
     \begin{numcases}{}  	
-    \text{xOffset [m]} = \frac{\text{(- yDroneNew + yDroneOld) [px]}}{\text{scaleFactor [px/m]}}\\
-    \text{yOffset [m]} = \frac{\text{(xDroneNew - xDroneOld) [px]}}{\text{scaleFactor [px/m]}}\\
+    \text{xOffset [m]} = \frac{\text{(- yWorldNew + yWorldOld) [px]}}{\text{scaleFactor [px/m]}}\\
+    \text{yOffset [m]} = \frac{\text{(xWorldNew - xWorldOld) [px]}}{\text{scaleFactor [px/m]}}\\
     \text{zOffset [m]} = \text{0}
     \end{numcases}
     \subsubsection{y-z plane}
     For the y-z plane there is no need to perform any transformation, because it has already been done by the client. The only thing to do is to calculate the offsets:
     \begin{numcases}{}
     \text{xOffset [m]} = \text{0}\\  	
-    \text{yOffset [m]} = \frac{\text{(yDroneNew - yDroneOld) [px]}}{\text{scaleFactor [px/m]}}\\
-    \text{zOffset [m]} = \frac{\text{(zDroneNew - zDroneOld) [px]}}{\text{scaleFactor [px/m]}}
+    \text{yOffset [m]} = \frac{\text{(yWorldNew - yWorldOld) [px]}}{\text{scaleFactor [px/m]}}\\
+    \text{zOffset [m]} = \frac{\text{(zWorldNew - zWorldOld) [px]}}{\text{scaleFactor [px/m]}}
     \end{numcases}
     
 	\subsection{Performing an action}
