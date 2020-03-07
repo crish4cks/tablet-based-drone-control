@@ -1139,6 +1139,7 @@ text width=3cm, draw=black, fill=orange!30]
 		    \draw (2.3, 1pt) -- (2.3, -1pt) node[anchor=south] {$w_{d}$};
 		    \draw (1pt, -1.6) -- (-1pt, -1.6) node[anchor=east] {$h_{d}$};
 		    \draw[blue, dashed] (0,-1.6) -- (2.3,-1.6) node[anchor= north west] {($w_{d}$,$h_{d}$)} -- (2.3,0);
+		    \path[fill=blue,opacity=0.1] (0,0) -- (2.3,0) -- (2.3,-1.6) -- (0,-1.6);
 		    \begin{scope}[shift={(7,-3)}]
 		        \draw[thick,->] node[anchor=north east] {(0,0,$h_{i}$)} (0,0) -- (1,1) node[anchor=north west] {x\textsubscript{world}};
 		        \draw[thick,->] (0,0) -- (3,0) node[anchor=north west] {y\textsubscript{world}};
@@ -1146,6 +1147,7 @@ text width=3cm, draw=black, fill=orange!30]
 		        \draw (2.3, 1pt) -- (2.3, -1pt) node[anchor=north] {$w_{d}$};
 		        \draw (1pt, 1.6) -- (-1pt, 1.6) node[anchor=east] {$h_{i} + h_{d}$};
 		        \draw[blue, dashed] (0,1.6) -- (2.3,1.6) node[anchor= south west] {(0,$w_{d}$,$h_{i}+h_{d}$)} -- (2.3,0);
+		        \path[fill=blue,opacity=0.1] (0,0) -- (2.3,0) -- (2.3,1.6) -- (0,1.6);
 		    \end{scope}	
 		\end{tikzpicture}
         \caption{The Qt coordinate system (on left) and the world reference system (on right)}
@@ -1193,7 +1195,7 @@ text width=3cm, draw=black, fill=orange!30]
     \end{equation}
     The world coordinate system for the y-z plane can be obtained from the one of the drawing area through a linear transformation followed by a translation:
     \begin{equation}
-    \mathbf{w} = \mathcal{L} \mathbf{q} + \mathbf{t}
+    \mathbf{w} = \mathcal{M} \mathbf{q} + \mathbf{t}
     \end{equation}
     If we now set $\mathnormal{z_{qt}}$ equal to zero, we get the initial equations.\\ \\ 
     There are two aspects that need to be highlighted:
@@ -1617,12 +1619,12 @@ text width=3cm, draw=black, fill=orange!30]
 	It should be borne in mind that the full Scribbling Client source code presents some minor changes that are not listed here, as they are considered not relevant for discussion purposes.
 	
 	\chapter{Scribbling Server} \label{chapter:scribbling_server}
-	The first part of this chapter gives some information about the Scribbling Server operation principle. Then, a second part is dedicated to the analysis of the most relevant portions of the source code. The source code listing of the server is shown in Appendix \ref{appendix:scribbling_server_sources}.
+	The first part of this chapter gives some information about the Scribbling Server operating principle. Then, a second part is dedicated to the analysis of the most relevant portions of the source code. The source code listing of the server can be found in Appendix \ref{appendix:scribbling_server_sources}.
 	\section{Features}
 	The Scribbling Server allows to:
 	\begin{itemize}
 		\item exchange data with the client over a TCP connection
-		\item parse data and send the appropriate commands to the drone via the OSDK
+		\item parse data and send the appropriate commands to the drone using the OSDK
 		\item send a notification to the client every time the status changes or an error occurs.
 	\end{itemize}
     In addition it provides:
@@ -1632,7 +1634,8 @@ text width=3cm, draw=black, fill=orange!30]
 		\item a platform agnostic fake server to simulate the communication with the client, without the need to have the drone.
 	\end{itemize}
 	\section{Processing flow}
-	\begin{figure}[ht]
+	Figure \ref{figure:server_processing_flow} shows a flowchart representing the algorithm underlying the server functioning. The branch on the left includes a declaration and initialization section of some global variables and the instructions contained in the main function of the source code. Here, the really important tasks to be executed are the setup of the OSDK and the TCP server startup. Once the TCP server is active, the processing flow involves only the right side of the flowchart.
+	\begin{figure}[h]
 		\centering
 	    \begin{tikzpicture}[node distance=2cm, scale=0.5, every node/.style={transform shape}]
 	        \node (start) [startstop] {Start};
@@ -1692,9 +1695,9 @@ text width=3cm, draw=black, fill=orange!30]
 	        \draw [arrow] (handler17) -- (handler18);
 	        \draw [arrow] (handler3) -- (handler19);
 	        \draw [arrow] (handler19) -- (handler4);
-	    \end{tikzpicture}
-	    \label{figure:server_processing_flow}
+	    \end{tikzpicture}	    
 	    \caption{The Scribbling Server processing flow diagram}
+	    \label{figure:server_processing_flow}
 	\end{figure}
 	
 	\section{The state machine}
@@ -1716,7 +1719,7 @@ text width=3cm, draw=black, fill=orange!30]
 		(busy) edge[above] node [rotate=-90] {failure} (error)
 		(ready) edge[bend left, below] node{move, landing} (busy);
 		\end{tikzpicture}
-		\caption{The Scribbling Server state machine diagram}
+		\caption{The Scribbling Server state diagram}
 		\label{figure:scribbling_server_state_machine}
 	\end{figure}
 	
@@ -1730,7 +1733,7 @@ text width=3cm, draw=black, fill=orange!30]
 			INIT & Initial state, drone on the ground \\
 			\rowcolor{gray!15}
 			BUSY & Drone performing a task \\
-			READY & Drone in air, awaiting for a command\\
+			READY & Drone in air awaiting for a command\\
 			\rowcolor{gray!15}
 			ERROR & Error state \\
 		\end{tabular}
@@ -1744,6 +1747,9 @@ text width=3cm, draw=black, fill=orange!30]
 	\subsubsection{JSON parser}
 	Given the constraints regarding the available storage space on the onboard computer, the choice of the JSON parser has fallen on the Jsmn library, created by Serge Zaitsev \autocite{jsmn}. This library is made of one single header file and doesn't need superfluous dependencies.
 	\subsection{Initialization}
+	Variabili globali e strutture dati.
+	\subsection{OSDK setup}
+	Cenno al setup già visto nel capitolo 4.
 	\subsection{Connection handshake}
 	Send back the current status to the client also checking if a manual take-off or landing operation has occured.
 	\subsection{JSON parsing}
@@ -1781,6 +1787,7 @@ text width=3cm, draw=black, fill=orange!30]
 	        \draw (2.3, 1pt) -- (2.3, -1pt) node[anchor=south] {$w_{d}$};
 	        \draw (1pt, -1.6) -- (-1pt, -1.6) node[anchor=east] {$h_{d}$};
 	        \draw[red, dashed] (0,-1.6) -- (2.3,-1.6) node[anchor= north west] {($w_{d}$,$h_{d}$)} -- (2.3,0);
+	        \path[fill=red,opacity=0.1] (0,0) -- (2.3,0) -- (2.3,-1.6) -- (0,-1.6);
 	        \begin{scope}[shift={(7,0)}]
 	            \draw[thick,->] (-0.4,0) -- (0,0) node[anchor=north west] {(0,0,0)} -- (3,0) node[anchor=north west] {y \textsubscript{world}};
 	            \draw[thick,->] (0,-2.5) -- (0,0.5) node[anchor=south east] {x \textsubscript{world}};
@@ -1788,6 +1795,7 @@ text width=3cm, draw=black, fill=orange!30]
 	            \draw (2.3, 1pt) -- (2.3, -1pt) node[anchor=south] {$w_{d}$};
 	            \draw (1pt, -1.6) -- (-1pt, -1.6) node[anchor=east] {$-h_{d}$};
 	            \draw[red, dashed] (0,-1.6) -- (2.3,-1.6) node[anchor=north west] {($-h_{d}$,$w_{d}$,0)} -- (2.3,0);
+	            \path[fill=red,opacity=0.1] (0,0) -- (2.3,0) -- (2.3,-1.6) -- (0,-1.6);
 	        \end{scope}	
 	    \end{tikzpicture}
 	    \caption{The Qt coordinate system (on left) and the world reference system (on right)}
