@@ -1617,14 +1617,24 @@ text width=3cm, draw=black, fill=orange!30]
 	It should be borne in mind that the full Scribbling Client source code presents some minor changes that are not listed here, as they are considered not relevant for discussion purposes.
 	
 	\chapter{Scribbling Server} \label{chapter:scribbling_server}
+	The first part of this chapter gives some information about the Scribbling Server operation principle. Then, a second part is dedicated to the analysis of the most relevant portions of the source code. The source code listing of the server is shown in Appendix \ref{appendix:scribbling_server_sources}.
 	\section{Features}
+	The Scribbling Server allows to:
 	\begin{itemize}
-		\item platform agnostic fake server
+		\item exchange data with the client over a TCP connection
+		\item parse data and send the appropriate commands to the drone via the OSDK
+		\item send a notification to the client every time the status changes or an error occurs.
+	\end{itemize}
+    In addition it provides:
+	\begin{itemize}
+		\item the automatic detection of manual take-off and landing operations
+		\item real-time logging functionalities
+		\item a platform agnostic fake server to simulate the communication with the client, without the need to have the drone.
 	\end{itemize}
 	\section{Processing flow}
 	\begin{figure}[ht]
 		\centering
-	    \begin{tikzpicture}[node distance=2cm, scale=0.7, every node/.style={transform shape}]
+	    \begin{tikzpicture}[node distance=2cm, scale=0.5, every node/.style={transform shape}]
 	        \node (start) [startstop] {Start};
 	        \node (main1) [process, below of=start] {Initialization};
 	        \node (main2) [process, below of=main1] {Setup OSDK};
@@ -1632,8 +1642,9 @@ text width=3cm, draw=black, fill=orange!30]
 	        \node (handler1) [decision, right of=main1, xshift=6cm, yshift=0.5cm] {New conn?};
 	        \node (handler2) [process, below of=handler1, yshift=-0.5cm] {Obtain control authority};
 	        \node (handler3) [process, below of=handler2] {Complete handshake};
-	        \node (handler4) [io, below of=handler3] {Notify client};
-	        \node (handler5) [decision, below of=handler4, yshift=-0.5cm] {New cmd?};
+	        \node (handler19) [process, below of=handler3] {Update server status (READY or INIT)};
+	        \node (handler4) [io, below of=handler19] {Notify client};
+	        \node (handler5) [decision, below of=handler4, yshift=-0.5cm] {New data?};
 	        \node (handler6) [process, below of=handler5, yshift=-0.5cm] {Parse JSON object};
 	        \node (handler7) [decision, below of= handler6] {Error?};	        
 	        \node (handler8) [process, below of=handler7] {Coordinates transformation};
@@ -1647,7 +1658,8 @@ text width=3cm, draw=black, fill=orange!30]
 	        \node (handler15) [process, right of=handler3, xshift=3cm] {Release control authority};
 	        \node (handler16) [process, right of=handler8, xshift=3cm] {Update server status (ERROR)};
 	        \node (handler17) [io, right of=handler9, xshift=3cm] {Notify client};
-	        \node (handler18) [startstop, right of=handler10, xshift=3cm] {Stalemate};
+	        \node (handler18) [startstop, right of=handler10, xshift=3cm] {Stall};
+	        
 	        
 	        \draw [arrow] (start) -- (main1);
 	        \draw [arrow] (main1) -- (main2);
@@ -1660,7 +1672,7 @@ text width=3cm, draw=black, fill=orange!30]
 	        -| node [black, near end, yshift=0.75em] {} (handler1);
 	        \draw [arrow] (handler1) -- node[anchor=east, xshift=-2mm] {yes} (handler2);
 	        \draw [arrow] (handler2) -- (handler3);
-	        \draw [arrow] (handler3) -- (handler4);
+	        %\draw [arrow] (handler3) -- (handler4);
 	        \draw [arrow] (handler4) -- (handler5);
 	        \draw [arrow] (handler5) -- node[anchor=east, xshift=-2mm] {yes} (handler6);
 	        \draw [arrow] (handler5.east) node[anchor=north, xshift=3mm, yshift=-1mm] {no} -| (handler15);
@@ -1678,6 +1690,8 @@ text width=3cm, draw=black, fill=orange!30]
 	        \draw [arrow] (handler15) -- ++ (0,6.5cm) -- ++ (-3cm,0);	           
 	        \draw [arrow] (handler16) -- (handler17);
 	        \draw [arrow] (handler17) -- (handler18);
+	        \draw [arrow] (handler3) -- (handler19);
+	        \draw [arrow] (handler19) -- (handler4);
 	    \end{tikzpicture}
 	    \label{figure:server_processing_flow}
 	    \caption{The Scribbling Server processing flow diagram}
@@ -3551,7 +3565,7 @@ text width=3cm, draw=black, fill=orange!30]
 	}
 	\end{lstlisting}
 	
-	\chapter{Scribbling Server source code listing}
+	\chapter{Scribbling Server source code listing} \label{appendix:scribbling_server_sources}
 	\begin{lstlisting}[language=C++, caption=scribbling\_server.cpp]
  /*
 	* Scribbling Server version 0.1
