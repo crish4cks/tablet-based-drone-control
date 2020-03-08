@@ -1728,7 +1728,7 @@ text width=3cm, draw=black, fill=orange!30]
 		\label{figure:scribbling_server_state_machine}
 	\end{figure}
 	So, long story short, every time we want to perform an action with the aircraft, we need to jump from a green colored state to another going through the red state. If, for some reason, the OSDK APIs fail or the JSON parser returns an error, the server stalls and we flow into the "ERROR" state.
-	\begin{table}
+	\begin{table}[ht]
 		\renewcommand{\arraystretch}{1.5}
 		\centering
 		\sffamily
@@ -1746,11 +1746,12 @@ text width=3cm, draw=black, fill=orange!30]
 		\label{table:server_states_description}
 	\end{table}
 	\section{Code overview}
+	The Scribbling Server program is mostly written in C. Next paragraphs discuss the most relevant parts of the source code.
 	\subsection{External libraries}
-	Apart from the OSDK, the Scribbling Server makes use of other two libraries:
+	Apart from OSDK APIs, the Scribbling Server makes use of two other libraries:
 	\begin{itemize}
-		\item Socketlib, for the communication with the client
-		\item Jsmn, to parse JSON objects carried by TCP packets.
+		\item \emph{Socketlib}, for the communication with the client
+		\item \emph{Jsmn}, to parse JSON objects carried by TCP packets.
     \end{itemize}			
 	\subsubsection{TCP socket library}
 	Socketlib \autocite{socketlib} is an open source library, developed by Professor Pier Luca Montessoro\footnote{http://www.montessoro.it/}, which aim is to provide a set of C functions to simplify the use of Unix sockets. The library allows to write both TCP and UDP\footnote{User Datagram Protocol} client/server applications with a minimal code footprint. The Scribbling Server makes use of some of the TCP functions provided by this library.
