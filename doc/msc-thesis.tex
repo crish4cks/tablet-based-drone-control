@@ -122,6 +122,8 @@ text width=3cm, draw=black, fill=orange!30]
 \usepackage[a-1b]{pdfx}
 \usepackage[pdfa]{hyperref}
 
+\hypersetup{hidelinks}
+
 \begin{document}
 	\frontmatter
 	\include{titlepage}
@@ -147,7 +149,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\chapter*{\centering Abstract}
 	This thesis describes in detail the development of a software application for a tablet-based drone control. The main purpose is the aerial writing, namely the possibility for the user to drive a drone in order to reproduce on a plain surface the gestures done by the user himself.\\
 	The whole application consists essentially of two different pieces of software, a client-side part and a server-side part.\\
-	The client is a simple and intuitive GUI \footnote{Graphical User Interface}, equipped with a drawing area, from which the user can easily control the drone. \\ 
+	The client is a simple and intuitive GUI\footnote{Graphical User Interface}, equipped with a drawing area, from which the user can easily control the drone. \\ 
 	The server is a background process running on the drone onboard computer. It exchanges data with the client and sends the appropriate commands to drive the drone.\\
 	Although the goal of this project is mainly the aerial writing, I can state that the code can be easily extended to support other applications.\\
 	For example, think about a drone equipped with a robotic arm used for bringing an object from one point to another. The drone has to be moved close to the object, it has to recognize the object and catch it using the arm.\\
@@ -161,14 +163,14 @@ text width=3cm, draw=black, fill=orange!30]
 	I believe that everyone, at least once in a lifetime, has dreamt to fly. The Greek mythology testifies to us the legend of Icarus, who tried in vain to escape from Crete by wearing a pair of wings that his father built from feathers and wax.\\
 	In the past, human beings have continually tried to pursue this goal. We've all read about the historical feat accomplished by the Wright brothers in 1900.\\
 	After the first flight, the bar was raised again, and the next step was to invent an unmanned aircraft.\\
-	UAV \footnote{Unmanned Aerial Vehicle, commonly known as drone} technology, like several other invenctions, started its evolution in the military field. Drones were mainly used on missions whose target was located in places difficult to reach and, more in general, to avoid situations that could be dangerous for humans.\\
+	UAV\footnote{Unmanned Aerial Vehicle, commonly known as drone} technology, like several other invenctions, started its evolution in the military field. Drones were mainly used on missions whose target was located in places difficult to reach and, more in general, to avoid situations that could be dangerous for humans.\\
 	In the last decade we have observed a proliferation of drones also in civil applications, such as real-time monitoring, precision agriculture, delivery of goods and so on, and so forth.\\
 	Several people claim that one of the possible evolutions of the drone technology is the one that will bring to a revolution of the vehicles traffic, introducing unpiloted aircrafts able to carry people.\\ \\
     Generally speaking, a modern drone is composed by different parts:
     \begin{itemize}
     	\item a frame: the skeleton, the bearing structure of the aircraft
     	\item a flight controller: the brain of the drone, it usually runs a firmware which controls the various functionalities of the vehicle and, in some cases, it can be used in pair with an onboard computer
-    	\item an ESC \footnote{Electronic Speed Controller}: an electronic circuit responsible to monitor and regulate the speed of the drone during the flight phase
+    	\item an ESC\footnote{Electronic Speed Controller}: an electronic circuit responsible to monitor and regulate the speed of the drone during the flight phase
     	\item a certain number of motors and propellers (usually four)
     	\item a transceiver used for receiving commands from a remote controller and sending back some data to the user
     	\item various sensors, such as a GPS module, a gyroscope or a camera
@@ -176,7 +178,7 @@ text width=3cm, draw=black, fill=orange!30]
     \end{itemize}
 	On the first part of this thesis I will briefly talk about the current drone applications and the possible future developments (ch. 1).\\
 	Subsequently, I will dedicate a chapter to show some details on the hardware platform used during the thesis development period (ch. 2).\\
-	The third chapter will cover the software architecture of the project with a high level of abstraction. The fourth chapter will describe the subset of the DJI \footnote{https://www.dji.com} Onboard Software Development Kit APIs \footnote{Application Programming Interfaces} used in this project.\\
+	The third chapter will cover the software architecture of the project with a high level of abstraction. The fourth chapter will describe the subset of the DJI\footnote{https://www.dji.com} Onboard Software Development Kit APIs\footnote{Application Programming Interfaces} used in this project.\\
 	The fifth and sixth chapters will try to go in more detail, analyzing the functionalities and the internal structure of client and server, as well as the most relevant portions of their source code.\\
 	Eventually, the seventh chapter will be dedicated to discuss the experimental results obtained from simulations and flight tests.\\ \\
 	All the material concerning the thesis work can be found on the following git repository: 
@@ -211,7 +213,7 @@ text width=3cm, draw=black, fill=orange!30]
     In this context, several alternatives are being studied. Two of these are wireless charging and solar energy power supply.\\
     Another aspect to consider is related to collision avoidance, either with static obstacles or with moving objects.
     Even in this case there are several techniques which aim to solve the problem. The most effective one seems to be the vision-based solution, which uses images provided in real time by small cameras mounted on the drone, in combination with computer vision algorithms. This kind of approach seems to work fine even indoors.\\
-    A third relevant point is the one related to the so-called FANETs \footnote{Flying Ad-Hoc Networks}, namely networks whose nodes are drones. As you can imagine, these networks are characterized by a rapid variation of the communication links quality, since the nodes are in constant movement at relatively high speeds. Therefore, it is necessary to implement new protocols to fix these issues.\\
+    A third relevant point is the one related to the so-called FANETs\footnote{Flying Ad-Hoc Networks}, namely networks whose nodes are drones. As you can imagine, these networks are characterized by a rapid variation of the communication links quality, since the nodes are in constant movement at relatively high speeds. Therefore, it is necessary to implement new protocols to fix these issues.\\
     The last crucial point is security. There is the need to develop a set of strategies to prevent issues deriving from cyber attacks.
  	
 	
@@ -238,11 +240,11 @@ text width=3cm, draw=black, fill=orange!30]
 		\label{figure:dji_m100}
 	\end{figure}\\
     According to technical specifications \autocite{m100Man}, the M100 can reach a maximum speed of 17 m/s in GPS mode, without any payload and in absence of wind. The maximum speeds of ascent and descent are set respectively to 5 m/s and 4 m/s.\\
-    The estimated hovering time with one standard battery \footnote{model TB47D with a capacity of 4500 mAh} varies from 22 minutes without any payload, to 13 minutes with a payload of 1 Kg. The hovering time with two standard batteries increases up to about 33 minutes without payload.\\
-    Performances can be improved using batteries with a greater charge capacity \footnote{for example, the TB48D has a capacity of 5700 mAh}.
+    The estimated hovering time with one standard battery\footnote{model TB47D with a capacity of 4500 mAh} varies from 22 minutes without any payload, to 13 minutes with a payload of 1 Kg. The hovering time with two standard batteries increases up to about 33 minutes without payload.\\
+    Performances can be improved using batteries with a greater charge capacity\footnote{for example, the TB48D has a capacity of 5700 mAh}.
     
     \section{Onboard computer}
-	The onboard computer (figure \ref{figure:manifold}) is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04. The OSDK APIs \footnote{DJI Onboard SDK, it will be discussed later in this paper} allow the onboard computer to exchange data with the drone through a serial interface.
+	The onboard computer (figure \ref{figure:manifold}) is an embedded platform running a manufacturer customized version of GNU/Linux Ubuntu 14.04. The OSDK APIs\footnote{DJI Onboard SDK, it will be discussed later in this paper} allow the onboard computer to exchange data with the drone through a serial interface.
 	\begin{figure}[h]
         \centering
 			\includegraphics[scale=0.34]{./figures/manifold.jpg}
@@ -251,8 +253,8 @@ text width=3cm, draw=black, fill=orange!30]
 	\end{figure}\\
     Here below there is a summary of the hardware specifications \autocite{manifoldMan}:
     \begin{itemize}
-    	\item \textbf{Processors}: ARM Cortex-A15 \footnote{32-bit quad-core processor with CPU clock rate up to 2.5 GHz}, low-power NVIDIA Kepler-based GeForce graphics processor, image-signal processor, ultra low-power audio processor 
-    	\item \textbf{RAM}: 2GB of DDR3L \footnote{The 'L' refers to the low-voltage standard of 1.35 V} memory
+    	\item \textbf{Processors}: ARM Cortex-A15\footnote{32-bit quad-core processor with CPU clock rate up to 2.5 GHz}, low-power NVIDIA Kepler-based GeForce graphics processor, image-signal processor, ultra low-power audio processor 
+    	\item \textbf{RAM}: 2GB of DDR3L\footnote{The 'L' refers to the low-voltage standard of 1.35 V} memory
     	\item \textbf{Storage}: 16GB eMMC 4.51
     	\item \textbf{Network}: 10/100/1000 BASE-T Ethernet controller
     	\item \textbf{Audio}: combo audio jack (mic/headphone)
@@ -270,7 +272,7 @@ text width=3cm, draw=black, fill=orange!30]
     \end{figure}
 
     \section{Remote controller}
-    The remote controller (figure \ref{figure:remote_controller}) lets the user to control the drone manually and integrates also a video downlink. The presence of a USB port allows to connect the controller to an Android tablet in order to manage the gimbal and the camera and check the current aircraft status \footnote{we used the DJI GO App}.\\
+    The remote controller (figure \ref{figure:remote_controller}) lets the user to control the drone manually and integrates also a video downlink. The presence of a USB port allows to connect the controller to an Android tablet in order to manage the gimbal and the camera and check the current aircraft status\footnote{we used the DJI GO App}.\\
     The left control stick and the right one are used to make the drone move vertically and horizontally. The motors can be armed (or disarmed) by simultaneously positioning the left stick towards south-west and the right stick towards south-east.\\
     Finally, a flight mode switch, located on the top side, allows to choose between three flight modes. The one we are interested in is the so-called \emph{F-Mode} which allows us to control the aircraft through the SDK provided by DJI.
     \begin{figure}[h]
@@ -345,8 +347,8 @@ text width=3cm, draw=black, fill=orange!30]
 		\item control the aircraft
 		\item retrieve information
 	\end{itemize}
-    The first task is about accessing the aircraft components and setting up the SDK. The second and third tasks can be performed by providing objects which are instances of a well-defined set of subclasses. For example, if we are interested in moving the drone, we will definitely use the \emph{Control} subclass. If, on the other hand, we are interested in taking a photo or retrieving telemetry data, we will use \emph{Camera} and \emph{Broadcast} \footnote{The \emph{Subscribe} class doesn't support the DJI Matrice 100} subclasses respectively.\\
-    Another important aspect to consider is how the Onboard SDK interacts with the aircraft. Figure \ref{figure:osdk_layer_communication} provides an overall scheme collocating the SDK as an intermediate software layer between our high-level application and the UART \footnote{Universal Asynchronous Receiver-Transmitter} driver.
+    The first task is about accessing the aircraft components and setting up the SDK. The second and third tasks can be performed by providing objects which are instances of a well-defined set of subclasses. For example, if we are interested in moving the drone, we will definitely use the \emph{Control} subclass. If, on the other hand, we are interested in taking a photo or retrieving telemetry data, we will use \emph{Camera} and \emph{Broadcast}\footnote{The \emph{Subscribe} class doesn't support the DJI Matrice 100} subclasses respectively.\\
+    Another important aspect to consider is how the Onboard SDK interacts with the aircraft. Figure \ref{figure:osdk_layer_communication} provides an overall scheme collocating the SDK as an intermediate software layer between our high-level application and the UART\footnote{Universal Asynchronous Receiver-Transmitter} driver.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.5]{./figures/osdk_layer_aircraft_communication.png}
@@ -354,7 +356,7 @@ text width=3cm, draw=black, fill=orange!30]
 		\label{figure:osdk_layer_communication}
 	\end{figure}	
 	\section{The client/server protocol}
-	Client and server communicate through sockets by exchanging messages which content is encapsulated into TCP \footnote{Transmission Control Protocol} packets. In this way we obtain a reliable communication link between the two endpoints, since the TCP protocol performs several checks on packets. At the same time, we are sure that all the packets are received in the same order they were sent. The communication can be subdivided in three stages: connection, exchange of data and disconnection.
+	Client and server communicate through sockets by exchanging messages which content is encapsulated into TCP\footnote{Transmission Control Protocol} packets. In this way we obtain a reliable communication link between the two endpoints, since the TCP protocol performs several checks on packets. At the same time, we are sure that all the packets are received in the same order they were sent. The communication can be subdivided in three stages: connection, exchange of data and disconnection.
 	\subsection{Connection} \label{subsection:connection}
 	We can think about the connection stage as a sort of three-way handshake followed by a status message sent from the server. When the client establishes a connection with the server, the client socket immediately changes its own state to \textit{"connected"} and a special method is triggered in order to send the so-called handshake message to the server (figure \ref{figure:client_server_handshake}).
 	\begin{figure}[h]
@@ -365,7 +367,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\end{figure}
     This message marks the end of the handshake phase and carries some additional information that will be used by the server-side software. At this point the server replies by sending back to the client a message containing its own current status and if no errors occured, the two endpoints can start the real communication.
     \subsection{Exchange of data} \label{section:exchange_of_data}
-    Suppose the server is waiting to receive a command. The client can send a message containing the command to be executed by the drone. The server receives this message and immediately sends a notification to the client informing it that its status has just changed to \textit{"BUSY"}. At this point the server processes the command and sends the right instructions to the drone \footnote{Here the OSDK APIs come into play} which executes them and then lets the server prosecute its execution flow. In the meantime, the client remains stuck waiting for the server to complete the task. Once finished, the server changes its status to \textit{"READY"} and sends back a notification to unlock the client and allow it to go on with the next command.\\
+    Suppose the server is waiting to receive a command. The client can send a message containing the command to be executed by the drone. The server receives this message and immediately sends a notification to the client informing it that its status has just changed to \textit{"BUSY"}. At this point the server processes the command and sends the right instructions to the drone\footnote{Here the OSDK APIs come into play} which executes them and then lets the server prosecute its execution flow. In the meantime, the client remains stuck waiting for the server to complete the task. Once finished, the server changes its status to \textit{"READY"} and sends back a notification to unlock the client and allow it to go on with the next command.\\
     This sequence of actions is shown in figure \ref{figure:client_server_exchange_data} and describes, albeit in a simplified way, how client and server communicate.
     \begin{figure}[h]
     	\centering
@@ -377,13 +379,13 @@ text width=3cm, draw=black, fill=orange!30]
     If the client disconnects, the server obviously continues to run. In the event that the client reconnects, the server sends back its current status, as explained previously. It should be taken into account that, in the meantime, the server may have changed its status and therefore, upon reconnection, the client must be updated on the new status of the server. Such a situation occurs, for example, when you want to pilot the drone by switching from the GUI mode with the client to the manual one with the remote controller and vice versa.
 	\section{Client}
 	As already mentioned, the client consists of a graphical interface through which the user can pilot the drone by drawing a trajectory at will.\\
-	While the user describes a trace on the GUI, the client sends the corresponding data in real time to the server which, in turn, makes the drone move through the Onboard SDK APIs. A generic message is made up of a JSON \footnote{https://www.json.org/json-en.html} object containing an unordered set of comma-separated fields in the \emph{<key:value>} format. These fields are read and processed by the server. Basically, every single TCP packet sent to the server carries a payload containing an ASCII \footnote{American Standard Code for Information Interchange} string representing a JSON object in a compact format.
+	While the user describes a trace on the GUI, the client sends the corresponding data in real time to the server which, in turn, makes the drone move through the Onboard SDK APIs. A generic message is made up of a JSON\footnote{https://www.json.org/json-en.html} object containing an unordered set of comma-separated fields in the \emph{<key:value>} format. These fields are read and processed by the server. Basically, every single TCP packet sent to the server carries a payload containing an ASCII\footnote{American Standard Code for Information Interchange} string representing a JSON object in a compact format.
 	\subsection{Message format}
 	A message is formed by a variable number of fields, depending on the action to be taken. Here below is shown a list of parameters with the corresponding description.
 	\subsubsection{"msgType"}
 	A string indicating the message type. The allowed values for this parameter are: "HANDSHAKE", "TAKE\_OFF", "MOUSE\_EVENT", "POSITION" and "LANDING".
 	\subsubsection{"flightMode"}
-	A string indicating the drone working surface orientation. The allowed values are "HORIZONTAL" and "VERTICAL". If we choose the first value, the drone moves on a surface parallel to the ground (x-y plane) \footnote{We use the NEU (North-East-Up) world coordinate system}. Otherwise, the drone describes a trajectory on a surface orthogonal to the ground (y-z plane).	
+	A string indicating the drone working surface orientation. The allowed values are "HORIZONTAL" and "VERTICAL". If we choose the first value, the drone moves on a surface parallel to the ground (x-y plane)\footnote{We use the NEU (North-East-Up) world coordinate system}. Otherwise, the drone describes a trajectory on a surface orthogonal to the ground (y-z plane).	
 	\subsubsection{"mouseLeftButton"}
 	A string describing some events concerning the GUI drawing area. The allowed values for this parameter are: "PRSD" (pressed) and "RLSD" (released). The first value can represent a left mouse button click event or a touch, depending on whether we use a mouse or we place a finger or a pen on the touch screen. The second one represents the corresponding release event. The "mouseLeftButton" field is present only if the "msgType" parameter is set with the "MOUSE\_EVENT" value.
 	\subsubsection{"scaleFactor"}
@@ -409,7 +411,7 @@ text width=3cm, draw=black, fill=orange!30]
 	    }
 	\end{verbatim}
 	\subsubsection{"TAKE\_OFF"}
-	This kind of message sends a take-off command to the server. Like for the handshake message, the only fields considered are "msgType" and "scaleFactor", the others are discarded.
+	This kind of message sends a take-off command to the server.The only fields considered are "msgType", "scaleFactor" and "z", the others are discarded.
 	\begin{verbatim}
 	    {
 	        "flightMode":"VERTICAL",
@@ -536,7 +538,7 @@ text width=3cm, draw=black, fill=orange!30]
 	    LinuxSetup(int argc, char **argv, bool enableAdvancedSensing = false);
 	    DJI::OSDK::Vehicle* getVehicle();
 	\end{verbatim}
-	Here below is shown an example of setup procedure \footnote{for more details refer to "Onboard-SDK/sample/platform/linux/common/dji\_linux\_helpers.cpp"}:
+	Here below is shown an example of setup procedure\footnote{for more details refer to "Onboard-SDK/sample/platform/linux/common/dji\_linux\_helpers.cpp"}:
 	\begin{verbatim}
 	    int main(int argc, char *argv[]) {
 	        Vehicle *vehiclePtr;
@@ -560,7 +562,7 @@ text width=3cm, draw=black, fill=orange!30]
 	    ACK::ErrorCode releaseCtrlAuthority(int timeout);
 	\end{verbatim}
 	The \textit{timeout} parameter indicates the time assigned to obtain the return value from the single method. In most cases, one second should be enough. The return value is a struct of type \textit{ACK::ErrorCode}.\\
-	A simple usage example of the two methods is the following \footnote{for more details refer to "Onboard-SDK/osdk-core/api/inc/dji\_vehicle.cpp"}:
+	A simple usage example of the two methods is the following\footnote{for more details refer to "Onboard-SDK/osdk-core/api/inc/dji\_vehicle.cpp"}:
 	\begin{verbatim}
 	    vehiclePtr->obtainCtrlAuthority(1);
 	    
@@ -568,9 +570,9 @@ text width=3cm, draw=black, fill=orange!30]
 	    
 	    vehiclePtr->releaseCtrlAuthority(1);
 	\end{verbatim}
-	The correct use of the control authority is very important to manage the way we want to drive the drone. If we are piloting the drone manually with the remote controller \footnote{the flight mode switch must be set to "F"} and we want to switch to API mode, we have to obtain the authority from APIs. Similarly, if we want to do the opposite, we have to release the control authority through the APIs in order to allow the remote controller to regain the control of the aircraft.
+	The correct use of the control authority is very important to manage the way we want to drive the drone. If we are piloting the drone manually with the remote controller\footnote{the flight mode switch must be set to "F"} and we want to switch to API mode, we have to obtain the authority from APIs. Similarly, if we want to do the opposite, we have to release the control authority through the APIs in order to allow the remote controller to regain the control of the aircraft.
 	\section{Drone actions}
-	The Onboard SDK provides some helpful additions \footnote{the sources are located in "Onboard-SDK/sample/platform/linux/flight-control/"} to the core APIs to try to simplify the drone control operations. These functions are built on top of \emph{Control}, \emph{Broadcast} and \emph{Subscription} classes.
+	The Onboard SDK provides some helpful additions\footnote{the sources are located in "Onboard-SDK/sample/platform/linux/flight-control/"} to the core APIs to try to simplify the drone control operations. These functions are built on top of \emph{Control}, \emph{Broadcast} and \emph{Subscription} classes.
 	\subsection{Take-off}
 	The take-off phase consists of arming the motors and bringing the drone to a fixed height of about 1,2 meters with respect to the ground.\\
 	These operations are performed by the \emph{monitoredTakeOff} function:
@@ -601,7 +603,7 @@ text width=3cm, draw=black, fill=orange!30]
 	    }
 	\end{verbatim}
 	\subsection{Move}
-	The OSDK provides a function called \emph{moveByPositionOffset} whose aim is to move the drone from one point to another according to the coordinate offsets passed as arguments \footnote{offsets are relative displacements expressed in meters}. This function controls the position of the drone and, at the same time, obtains a feedback on its position by using the telemetry. The prototype is shown here below:
+	The OSDK provides a function called \emph{moveByPositionOffset} whose aim is to move the drone from one point to another according to the coordinate offsets passed as arguments\footnote{offsets are relative displacements expressed in meters}. This function controls the position of the drone and, at the same time, obtains a feedback on its position by using the telemetry. The prototype is shown here below:
 	\begin{verbatim}
 	    bool moveByPositionOffset(Vehicle *vehiclePtr, 
 	                              float xOffsetDesired,
@@ -611,7 +613,7 @@ text width=3cm, draw=black, fill=orange!30]
 	                              float posThresholdInM,
 	                              float yawThresholdInDeg);
 	\end{verbatim}
-	\emph{posThresholdInM} and \emph{yawThresholdInDeg} are not mandatory arguments \footnote{the default values for these arguments are stored in flight\_control\_sample.hpp}. Furthermore, the \emph{yawDesired} argument can be set to zero, if we are not interested in making the drone turn on itself. The return argument can assume two possible values: \textit{ACK::SUCCESS}, equal to 0 or \textit{ACK::FAILURE}, equal to 1 \footnote{these variables are defined in "Onboard-SDK/osdk-core/api/src/dji\_ack.cpp"}.\\
+	\emph{posThresholdInM} and \emph{yawThresholdInDeg} are not mandatory arguments\footnote{the default values for these arguments are stored in flight\_control\_sample.hpp}. Furthermore, the \emph{yawDesired} argument can be set to zero, if we are not interested in making the drone turn on itself. The return argument can assume two possible values: \textit{ACK::SUCCESS}, equal to 0 or \textit{ACK::FAILURE}, equal to 1\footnote{these variables are defined in "Onboard-SDK/osdk-core/api/src/dji\_ack.cpp"}.\\
 	A basic usage of the function may be the following one:
 	\begin{verbatim}
 	    if(!moveByPositionOffset(vehiclePtr, xOffset, yOffset, zOffset, 0)) {
@@ -623,15 +625,15 @@ text width=3cm, draw=black, fill=orange!30]
 	\end{verbatim}
 	The algorithm under the hood consists of implementing a basic receding horizon control on position. A while loop is used to change the drone position, update the remaining distance from the target point with respect to the current position and check if that remaining distance is lower than a given threshold. If this last condition is matched and no errors occur, the while loop ends and the function returns an \textit{ACK::SUCCESS}.\\
 	After some flight simulations I noticed that this function worked fine only when the aircraft was moved on the x-y plane, but it didn't work very well when moving on the y-z plane. In fact, in this last case, if we try to draw a figure using the client, the result on the simulator window will be the same figure, but "flattened" with respect to the z axis. This suggests that the z axis is treated as a separate case with respect to the other two axes. From a physical point of view it is reasonable, because a vertical movement requires a greater force than a horizontal one to counteract the force of gravity.\\
-	In order to try to solve this issue, I modified the vanilla source code of flight\_control\_sample.hpp and flight\_control\_sample.cpp by adding a new function to control the drone velocity. I temporary called it \emph{moveByPositionOffset} \footnote{a source code listing is shown in Appendix \ref{appendix:osdk_tests}} and renamed the orginal one to \emph{moveByPositionOffsetOrig}, since their main structure is mostly the same. 
+	In order to try to solve this issue, I modified the vanilla source code of flight\_control\_sample.hpp and flight\_control\_sample.cpp by adding a new function to control the drone velocity. I temporary called it \emph{moveByPositionOffset}\footnote{a source code listing is shown in Appendix \ref{appendix:osdk_tests}} and renamed the orginal one to \emph{moveByPositionOffsetOrig}, since their main structure is mostly the same. 
 	\section{Telemetry data}
-	The DJI Matrice 100 integrates a telemetry system able to provide real-time sensors measurements and send back status data using a broadcast mechanism. This kind of communication system sends data packets at a preconfigured frequency \footnote{see section \ref{section:dji_assistant}, figure \ref{figure:dji_assistant_2_6}}.
+	The DJI Matrice 100 integrates a telemetry system able to provide real-time sensors measurements and send back status data using a broadcast mechanism. This kind of communication system sends data packets at a preconfigured frequency\footnote{see section \ref{section:dji_assistant}, figure \ref{figure:dji_assistant_2_6}}.
 	\subsection{Current position}
 	Let's say we want to know the current position and the height of our aircraft. These information can be obtained by using the \emph{getGlobalPosition} method:
 	\begin{verbatim}
 	    Telemetry::GlobalPosition DataBroadcast::getGlobalPosition();
 	\end{verbatim}
-	This method returns a struct containing various data including, for example, latitude, longitude and height \footnote{for more details refer to "Onboard-SDK/osdk-core/api/inc/dji\_telemetry.hpp" and "Onboard-SDK/osdk-core/api/src/dji\_broadcast.cpp"}. Here is a sample code snippet:  
+	This method returns a struct containing various data including, for example, latitude, longitude and height\footnote{for more details refer to "Onboard-SDK/osdk-core/api/inc/dji\_telemetry.hpp" and "Onboard-SDK/osdk-core/api/src/dji\_broadcast.cpp"}. Here is a sample code snippet:  
 	\begin{verbatim}
 	    Vehicle *vehiclePtr;
 	    Telemetry::GlobalPosition currentBroadcastGP;
@@ -654,7 +656,7 @@ text width=3cm, draw=black, fill=orange!30]
 	    ...
 	    int flightStatus = vehiclePtr->broadcast->getStatus().flight;
 	\end{verbatim}
-	A possible application of the flight status may be the one shown here below \footnote{for more detail refer to "Onboard-SDK/osdk-core/api/inc/dji\_status.hpp"}:
+	A possible application of the flight status may be the one shown here below\footnote{for more detail refer to "Onboard-SDK/osdk-core/api/inc/dji\_status.hpp"}:
 	\begin{verbatim}
 	    if(vehiclePtr->broadcast->getStatus().flight >= 
 	       DJI::OSDK::VehicleStatus::M100FlightStatus::TAKEOFF) 
@@ -679,11 +681,11 @@ text width=3cm, draw=black, fill=orange!30]
     \begin{itemize}
     	\item an indicator showing the TCP connection status with the server
     	\item an indicator showing the current working surface orientation
-    	\item a LED \footnote{to be more precise, a virtual LED, since we are not considering an electronic device} indicator showing the current server status
+    	\item a LED\footnote{to be more precise, a virtual LED, since we are not considering an electronic device} indicator showing the current server status
     	\item a pop-up window with an error code and the corresponding description, in case of error.
     \end{itemize}
 	\section{User interface}
-    The client user interface makes use of the Qt libraries and has been developed taking the "Scribble Example" \footnote{https://doc.qt.io/qt-5/qtwidgets-widgets-scribble-example.html} as a starting point. Network functionalities have been added to transmit data to the server and other widgets have been integrated to allow the user to obtain the best from the interface. The building instructions for the Qt libraries and the Scribbling Client are reported in Appendix \ref{appendix:build_qt5} and Appendix \ref{appendix:build_scribbling_client} respectively.
+    The client user interface makes use of the Qt libraries and has been developed taking the "Scribble Example"\footnote{https://doc.qt.io/qt-5/qtwidgets-widgets-scribble-example.html} as a starting point. Network functionalities have been added to transmit data to the server and other widgets have been integrated to allow the user to obtain the best from the interface. The building instructions for the Qt libraries and the Scribbling Client are reported in Appendix \ref{appendix:build_qt5} and Appendix \ref{appendix:build_scribbling_client} respectively.
 	\subsection{Main window}
 	The main window looks like figure \ref{figure:scribbling_client}. Going from top to bottom we can notice the presence of a menu bar, a sort of status bar containing various indicators and a white drawing area.
 	\begin{figure}[h]
@@ -701,7 +703,7 @@ text width=3cm, draw=black, fill=orange!30]
     \end{itemize}
     The drone working surface can be parallel (\textbf{[x-y]}) or orthogonal (\textbf{[y-z]}) with respect to the ground. The LED indicator becomes \textcolor{green}{green} when the server is waiting for a command, \textcolor{red}{red} when the server is busy and emits a \textcolor{myyellow}{yellow} blinking light if an error occurs. As you can easily guess, the server status and the aircraft state are linked to each other.
 	\subsection{Network settings} \label{subsection:network_settings_window}
-	The \emph{Network Settings} window can be opened by clicking on the \emph{Options} voice of the top menu bar: \textit{\underline{O}ptions} $\rightarrow$ \textit{\underline{N}etwork \underline{S}ettings...}\\
+	The \emph{Network Settings} window can be opened by clicking on the \emph{Options} item of the top menu bar: \textit{\underline{O}ptions} $\rightarrow$ \textit{\underline{N}etwork \underline{S}ettings...}\\
 	Regarding the server, also known as Scribbling Server, we can configure the IP address, the TCP port and the scale factor. On the client side, the only parameter to be set is the cursor sampling factor. This value defines the amount of points to be transmitted to the server for a given displacement of the cursor on the drawing area. For example, if we set it to 5, it means that while we are tracing a trajectory on our drawing area, only one point every five is sent to the server. This is very important because allows, in some way, to modulate the communication overhead between the two endpoints.
 	\begin{figure}[h]
 		\centering
@@ -710,7 +712,7 @@ text width=3cm, draw=black, fill=orange!30]
 		\label{figure:network_settings}
 	\end{figure}
 	\subsection{Aircraft settings} \label{subsection:aircraft_settings_window}
-	We can access the \emph{Aircraft settings} window by clicking on the \emph{Aircraft} voice: \textit{\underline{A}ircraft} $\rightarrow$ \textit{\underline{S}ettings...}
+	We can access the \emph{Aircraft settings} window by clicking on the \emph{Aircraft} menu item: \textit{\underline{A}ircraft} $\rightarrow$ \textit{\underline{S}ettings...}
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.6]{./figures/aircraft_settings.png}
@@ -742,7 +744,7 @@ text width=3cm, draw=black, fill=orange!30]
 		\label{figure:client_classes}
 	\end{center}
 	\subsection{The Qt 5 library}
-	Qt \footnote{https://www.qt.io/} is an open source widget library for creating graphical user interfaces and multi-platform applications. It can be used on all major desktop platforms and on most mobile and embedded platforms. The Scribbling Client makes use of the Qt 5 libraries and requires the GCC C++ compiler \footnote{https://gcc.gnu.org/} to be installed. The Qt library is written in C++, therefore basic C++ skills are required to develop Qt applications but, at the same time, there are some new concepts that need to be explained, because preparatory for the understanding of the client source code.
+	Qt\footnote{https://www.qt.io/} is an open source widget library for creating graphical user interfaces and multi-platform applications. It can be used on all major desktop platforms and on most mobile and embedded platforms. The Scribbling Client makes use of the Qt 5 libraries and requires the GCC C++ compiler\footnote{https://gcc.gnu.org/} to be installed. The Qt library is written in C++, therefore basic C++ skills are required to develop Qt applications but, at the same time, there are some new concepts that need to be explained, because preparatory for the understanding of the client source code.
 	\subsubsection{Default coordinate system}
 	The default Qt coordinate system for a drawing area has its origin on the top-left corner of that area. The abscissa axis assumes increasing positive values when we move from left to right, while the ordinate axis does the same thing when we move from top to bottom. The class responsible to control the coordinate system is called \emph{QPainter}. 
 	\subsubsection{Event-driven programming}
@@ -780,7 +782,7 @@ text width=3cm, draw=black, fill=orange!30]
     The object constructor performs the following operations:
     \begin{itemize}
     	\item calls private methods \emph{createOnboardSettings()} and \emph{createClientSettings()} to build the configuration forms for Scribbling server and Scribbling client
-    	\item creates a \emph{QDialogButtonBox} object \footnote{confirmButtonBox is a pointer of type QDialogButtonBox} and connects its signals to the corresponding pre-defined slots of the current object, in order to handle click events related to "Save" and "Cancel" buttons
+    	\item creates a \emph{QDialogButtonBox} object\footnote{confirmButtonBox is a pointer of type QDialogButtonBox} and connects its signals to the corresponding pre-defined slots of the current object, in order to handle click events related to "Save" and "Cancel" buttons
     	\item creates a box with a vertical layout and adds server and client configuration forms to it.
     \end{itemize}
     \begin{verbatim}
@@ -915,7 +917,7 @@ text width=3cm, draw=black, fill=orange!30]
 		\label{figure:uml_aircraft_settings}
 	\end{figure}
     \subsubsection{AircraftSettings()}
-    Here, the object constructor performs exactly the same operations seen with the NetworkSettings class \footnote{see subsection \ref{subsection:network_settings_class}}. It calls private methods \emph{createFlightModeSettings()} and \emph{createInitialHeightSettings()} and builds up a vertical layout containing a first box with two radio buttons to select the flight mode and a second box with only one input field used to set the initial desired height after a take-off.
+    Here, the object constructor performs exactly the same operations seen with the NetworkSettings class\footnote{see subsection \ref{subsection:network_settings_class}}. It calls private methods \emph{createFlightModeSettings()} and \emph{createInitialHeightSettings()} and builds up a vertical layout containing a first box with two radio buttons to select the flight mode and a second box with only one input field used to set the initial desired height after a take-off.
     \subsubsection{createFlightModeSettings()}
     \begin{verbatim}
         void createFlightModeSettings();    
@@ -949,7 +951,7 @@ text width=3cm, draw=black, fill=orange!30]
     
     %\newpage 
 	\subsection{The ScribbleArea class}
-	We can state that the ScribbleArea class is the heart of the application because it handles all the mouse events on the drawing area and sends the corresponding data to the server. This class is the result of a certain number of additional integrations to the original version \footnote{the original version is part of the Qt Scribble Example}, therefore only those functionalities will be described in the following.
+	We can state that the ScribbleArea class is the heart of the application because it handles all the mouse events on the drawing area and sends the corresponding data to the server. This class is the result of a certain number of additional integrations to the original version\footnote{the original version is part of the Qt Scribble Example}, therefore only those functionalities will be described in the following.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.75]{./figures/uml_scribble_area.png}
@@ -957,7 +959,7 @@ text width=3cm, draw=black, fill=orange!30]
 		\label{figure:uml_scribble_area}
 	\end{figure}
 	\subsubsection{ScribbleArea(...)}
-	The code here below shows the operations performed by the object constructor. The mouse tracking functionality is enabled in order to allow the widget to receive mouse events even if no buttons are pressed \footnote{this feature is required by the cursor tooltip}. Then, default signals of a TCP socket are connected to some slots of the current object.
+	The code here below shows the operations performed by the object constructor. The mouse tracking functionality is enabled in order to allow the widget to receive mouse events even if no buttons are pressed\footnote{this feature is required by the cursor tooltip}. Then, default signals of a TCP socket are connected to some slots of the current object.
 	\begin{verbatim}
 	    ScribbleArea::ScribbleArea(QWidget *parent) : QWidget(parent) {
 	        setAttribute(Qt::WA_StaticContents);
@@ -987,12 +989,12 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{verbatim}
 	    pair<int,int> getLastPoint() const;
 	\end{verbatim}
-	This method returns a pair structure of integer values representing the current position of the cursor \footnote{coordinates expressed in pixels} with respect to the reference system of the drawing area.
+	This method returns a pair structure of integer values representing the current position of the cursor\footnote{coordinates expressed in pixels} with respect to the reference system of the drawing area.
 	\subsubsection{getConnState()}
 	\begin{verbatim}
 	    int getConnState() const;
 	\end{verbatim}
-	This getter returns a non-negative integer value representing a TCP socket state \footnote{For more details on socket states refer to https://doc.qt.io/qt-5/qabstractsocket.html\#SocketState-enum}.
+	This getter returns a non-negative integer value representing a TCP socket state\footnote{For more details on socket states refer to https://doc.qt.io/qt-5/qabstractsocket.html\#SocketState-enum}.
 	\subsubsection{setCursorSamplingFactor(...)}
 	\begin{verbatim}
 	    void setCursorSamplingFactor(const int &cursorSamplingFactor);
@@ -1164,7 +1166,7 @@ text width=3cm, draw=black, fill=orange!30]
     x_{qt} \in [0, w_{d}]\\
     y_{qt} \in [0, h_{d}]
     \end{numcases}
-    where $\mathnormal{w_{d}}$ and $\mathnormal{h_{d}}$ are respectively the width and the height of the drawing area, while $\mathnormal{h_{i}}$ represents the initial height after a take-off \footnote{all these quantities are expressed in pixels}.\\ For consistency's sake, we can suppose to add a $z_{qt}$ axis having an outgoing orientation with respect to the sheet, so that 
+    where $\mathnormal{w_{d}}$ and $\mathnormal{h_{d}}$ are respectively the width and the height of the drawing area, while $\mathnormal{h_{i}}$ represents the initial height after a take-off\footnote{all these quantities are expressed in pixels}.\\ For consistency's sake, we can suppose to add a $z_{qt}$ axis having an outgoing orientation with respect to the sheet, so that 
     \begin{numcases}{}
     x_{world} = -z_{qt}\\
     y_{world} = x_{qt}\\
@@ -1205,7 +1207,7 @@ text width=3cm, draw=black, fill=orange!30]
     \end{enumerate}
 	% slots
 	\subsubsection{readTcpData()}
-	This slot is activated by the \textit{tcp\_socket} object through the \emph{readyRead()} signal \footnote{a signal emitted once every time new data is available for reading from the socket}.
+	This slot is activated by the \textit{tcp\_socket} object through the \emph{readyRead()} signal\footnote{a signal emitted once every time new data is available for reading from the socket}.
 	\begin{verbatim}
 	    void ScribbleArea::readTcpData() {
 	        // Read data from the socket
@@ -1543,7 +1545,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{itemize}
 		\item \textit{statusCode} = 0 or \textit{statusCode} = 1 $\implies$ LED colour = \textcolor{green}{green}
 		\item \textit{statusCode} = 2 $\implies$ LED colour = \textcolor{red}{red}
-		\item \textit{statusCode} = 3 $\implies$ LED colour = \textcolor{myyellow}{blinking yellow} \footnote{a timer is activated and the \textit{blinkOnError()} method is called every 1000 milliseconds}.
+		\item \textit{statusCode} = 3 $\implies$ LED colour = \textcolor{myyellow}{blinking yellow}\footnote{a timer is activated and the \textit{blinkOnError()} method is called every 1000 milliseconds}.
 	\end{itemize}
 	\subsubsection{enableAircraftActions(...)}
 	\begin{verbatim}
@@ -1571,7 +1573,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{verbatim}
 	    void saveSettings() const;
 	\end{verbatim}
-	This method saves all changes made by the user to a configuration file. On Linux operating systems \footnote{for other platforms refer to https://doc.qt.io/qt-5/qsettings.html\#platform-specific-notes} the configuration file location is \texttt{\$HOME/.config/uniud.it/scribbling\_client.conf}. A configuration file sample could be the following one:
+	This method saves all changes made by the user to a configuration file. On Linux operating systems\footnote{for other platforms refer to https://doc.qt.io/qt-5/qsettings.html\#platform-specific-notes} the configuration file location is \texttt{\$HOME/.config/uniud.it/scribbling\_client.conf}. A configuration file sample could be the following one:
 	\begin{verbatim}
 	    [Aircraft]
 	    flight_mode=true
@@ -1604,7 +1606,7 @@ text width=3cm, draw=black, fill=orange!30]
 	    void createActions();
 	    void createMenus();
 	\end{verbatim}
-	Some of the slots described above are connected to objects of type \textit{QAction} whom, in turn, are added to an object of type \textit{QMenu} \footnote{a slot is connected to a signal coming from an action linked to a menu item}.
+	Some of the slots described above are connected to objects of type \textit{QAction} whom, in turn, are added to an object of type \textit{QMenu}\footnote{a slot is connected to a signal coming from an action linked to a menu item}.
 	For example, in order to implement the \textit{Connect} menu action we need to add the following lines within the \textit{createActions()} method:
 	\begin{verbatim}
 	    connectAct = new QAction(tr("&Connect"), this);
@@ -1634,7 +1636,7 @@ text width=3cm, draw=black, fill=orange!30]
 		\item a platform agnostic fake server to simulate the communication with the client, without the need to have the drone.
 	\end{itemize}
 	\section{Processing flow}
-	Figure \ref{figure:server_processing_flow} shows a flowchart representing the algorithm underlying the server functioning. The branch on the left includes a declaration and initialization section of some global variables and the instructions contained in the main function of the source code. Here, the really important tasks to be executed are the setup of the OSDK and the TCP server startup. Once the TCP server is active, the processing flow involves only the right side of the flowchart.
+	Figure \ref{figure:server_processing_flow} shows a flowchart representing the algorithm underlying the server functioning. The branch on the left includes a declaration and initialization section of some global variables and the instructions contained in the main function of the source code. Here, the really important tasks to be executed are the setup of the OSDK and the TCP server startup. Once the TCP server is active, the processing flow involves only the right side of the flowchart. When the client connects, the program obtains the control authority on the aircraft, completes the handshake phase, updates the server status according to the drone flying status, and sends the updated status back to the client.
 	\begin{figure}[h]
 		\centering
 	    \begin{tikzpicture}[node distance=2cm, scale=0.5, every node/.style={transform shape}]
@@ -1699,8 +1701,8 @@ text width=3cm, draw=black, fill=orange!30]
 	    \caption{The Scribbling Server processing flow diagram}
 	    \label{figure:server_processing_flow}
 	\end{figure}
-	
-	\section{The state machine}
+	At this point, if the client disconnects, the control authority is released and the program waits for a new incoming connection. Otherwise, if the client sends new data, the program parses the payload of the received packet to extract the various fields, performs a coordinate transformation\footnote{this step is always performed, but in some cases it is not necessary (e.g., if a landing command occurs)}, changes the server status to BUSY\footnote{server states are described in section \ref{section:scribbling_server_states}} and sends back a notification to disable all actions on the drawing area of the client. Then, the drone receives instructions to perform an action and, once it has finished, the program proceeds to the server status update and the client notification. If during some operations an error occurs, the server state changes to ERROR and an error message, with the corresponding details, is sent to the client. In this case the server program stalls and needs to be restarted.
+	\section{The state machine} \label{section:scribbling_server_states}
 		\begin{figure}[ht]
 		\centering
 		\begin{tikzpicture}[->, >= stealth', node distance = 5cm,
@@ -1743,7 +1745,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\subsection{External libraries}
 	Apart from the OSDK, I used two other libraries.
 	\subsubsection{TCP socket library}
-	Socketlib \autocite{socketlib} is an open source library, developed by Professor Pier Luca Montessoro \footnote{http://www.montessoro.it/}, which aim is to provide a set of C functions to simplify the use of Unix sockets. The library allows to write both TCP and UDP \footnote{User Datagram Protocol} client/server applications with a minimal code footprint. The Scribbling Server makes use of some of the TCP functions provided by this library.
+	Socketlib \autocite{socketlib} is an open source library, developed by Professor Pier Luca Montessoro\footnote{http://www.montessoro.it/}, which aim is to provide a set of C functions to simplify the use of Unix sockets. The library allows to write both TCP and UDP\footnote{User Datagram Protocol} client/server applications with a minimal code footprint. The Scribbling Server makes use of some of the TCP functions provided by this library.
 	\subsubsection{JSON parser}
 	Given the constraints regarding the available storage space on the onboard computer, the choice of the JSON parser has fallen on the Jsmn library, created by Serge Zaitsev \autocite{jsmn}. This library is made of one single header file and doesn't need superfluous dependencies.
 	\subsection{Initialization}
@@ -1754,8 +1756,8 @@ text width=3cm, draw=black, fill=orange!30]
 	Send back the current status to the client also checking if a manual take-off or landing operation has occured.
 	\subsection{JSON parsing}
 	Data is stored in structs.
-	\subsection{Coordinates transformation}
-	The coordinates transformation section is represented by the following code portion:
+	\subsection{Coordinate transformation}
+	The coordinate transformation section is represented by the following code portion:
 	\begin{verbatim}
 	    // Coordinate transformation from pixels to meters 
 	    if(strcmp(dataRcvd.flightMode, "VERTICAL") == 0) {    // y-z plane
@@ -1889,9 +1891,9 @@ text width=3cm, draw=black, fill=orange!30]
 	\newpage
 	\phantomsection
 	\chapter{Credits}
-	This document was created using the \LaTeX{} markup language, with the help of TeXstudio \footnote{https://www.texstudio.org/}. Some charts and diagrams were built using \texttt{tikz} and \texttt{smartdiagram} packages, both included into the Tex Live distribution.\\ \\
-	Gimp \footnote{https://www.gimp.org/} and Dia \footnote{https://wiki.gnome.org/Apps/Dia} were used for image manipulation, Violet \footnote{http://alexdp.free.fr/violetumleditor/page.php} for creating UML \footnote{Unified Modeling Language} class diagrams. \\ \\
-	The laptop used to develop the thesis project is the same employed to write this document and test the Scribbling Client: a Dell Inspiron 7537 equipped with touch screen and running GNU/Linux Slackware64 14.2 \footnote{http://www.slackware.com/}, with Qt version 5.9.6.
+	This document was created using the \LaTeX{} markup language, with the help of TeXstudio\footnote{https://www.texstudio.org/}. Some charts and diagrams were built using \texttt{tikz} and \texttt{smartdiagram} packages, both included into the Tex Live distribution.\\ \\
+	Gimp\footnote{https://www.gimp.org/} and Dia\footnote{https://wiki.gnome.org/Apps/Dia} were used for image manipulation, Violet\footnote{http://alexdp.free.fr/violetumleditor/page.php} for creating UML\footnote{Unified Modeling Language} class diagrams. \\ \\
+	The laptop used to develop the thesis project is the same employed to write this document and test the Scribbling Client: a Dell Inspiron 7537 equipped with touch screen and running GNU/Linux Slackware64 14.2\footnote{http://www.slackware.com/}, with Qt version 5.9.6.
 		
 	\newpage
 	\phantomsection
@@ -4666,12 +4668,12 @@ text width=3cm, draw=black, fill=orange!30]
 	\chapter{How to create a wireless access point with NetworkManager} \label{appendix:ad_hoc_network}
 	The configuration of a Wi-Fi access point on GNU/linux Ubuntu 14.04 requires the following steps \autocite{wifiAP}:
 	\begin{itemize}
-		\item Open the Dash \footnote{The start menu on the Unity desktop environment}, search for the \textit{Network} item and open it
+		\item Open the Dash\footnote{The start menu on the Unity desktop environment}, search for the \textit{Network} item and open it
 		\item Select the \textit{Wireless} voice and press on \textbf{Use as Hotspot}
 		\item At this point NetworkManger will start an AdHoc hotspot, stop it
 		\item Open the \textit{Network Connections} window by clicking on \textbf{Edit Connections} from the Network Indicator menu located at the top right of the screen
 		\item Select the \textit{Hotspot} voice in the \textit{Wi-Fi} section and click on \textbf{Edit}
-		\item Here it's possible to change the SSID \footnote{Service set ID}, if necessary
+		\item Here it's possible to change the SSID\footnote{Service set ID}, if necessary
 		\item If we need to add some security to the network, we can open the \textit{Edit Connections} window again and set a WPA2 password in the \textit{Wi-Fi Security} section, otherwise we can leave the \textit{Security} parameter set to \textbf{none}.
 		\item Turn on the \textit{Automatically connect to this network when it is available} voice in the \textit{General} section and save the settings
 		\item Open a terminal and launch the following command:
@@ -4743,13 +4745,13 @@ text width=3cm, draw=black, fill=orange!30]
         ./qt-opensource-linux-x64-5.13.1.run
         \end{verbatim}
         \item{Skip the registration phase}
-        \item{Keep the default installation folder (for example \textit{/home/<your-user>/Qt5.13.1})}
+        \item{Keep the default installation folder (for example \textit{/home/<your\_user>/Qt5.13.1})}
         \item The only component you need to select for a basic installation is \textbf{"Desktop gcc 64 bit"}
         \item{Confirm the default license and proceed with the installation}
-        \item{Once the installation has finished, add the following lines at the end of your\\ \textit{/home/<your-user>/.bashrc}}:
-        \begin{verbatim}export PATH=$PATH:/home/<your_user>/Qt5.13.1/5.13.1/gcc_64/bin/\end{verbatim}
+        \item{Once the installation has finished, add the following lines at the end of your\\ \textit{/home/<your\_user>/.bashrc}}:
+        \begin{verbatim}    export PATH=$PATH:/home/<your_user>/Qt5.13.1/5.13.1/gcc_64/bin/\end{verbatim}
         and
-        \begin{verbatim}alias qmake-qt5='/home/<your_user>/Qt5.13.1/5.13.1/gcc_64/bin/qmake'\end{verbatim}
+        \begin{verbatim}    alias qmake-qt5='/home/<your_user>/Qt5.13.1/5.13.1/gcc_64/bin/qmake'\end{verbatim}
         \item {Save the changes and reboot your system.}
     \end{itemize}
     
@@ -4785,7 +4787,7 @@ text width=3cm, draw=black, fill=orange!30]
     \end{verbatim}
     
     \section{Scribbling Server}
-    The Scribbling Server source code can be compiled using CMake \footnote{https://cmake.org/}. The approach chosen for this section consists of integrating the server source code into the OSDK. Let's assume we have just downloaded and unpacked a copy of the source code of the OSDK.\\
+    The Scribbling Server source code can be compiled using CMake\footnote{https://cmake.org/}. The approach chosen for this section consists of integrating the server source code into the OSDK. Let's assume we have just downloaded and unpacked a copy of the source code of the OSDK.\\
     First of all, we open a terminal window and create a directory for the project:
     \begin{verbatim}
     mkdir ~/Onboard-SDK-3.9.0/sample/platform/linux/scribbling_server
@@ -4869,7 +4871,7 @@ text width=3cm, draw=black, fill=orange!30]
     \end{verbatim}
     where
     \begin{itemize}
-    	\item \textbf{UserConfig.txt} is the OSDK configuration file and must be placed into the same directory of the binary. It contains four parameters: \textit{app\_id}, \textit{app\_key}, \textit{device} (the serial device node) and \textit{baudrate} \footnote{1 Baud = $\frac{1 symbol}{1 s}$}
+    	\item \textbf{UserConfig.txt} is the OSDK configuration file and must be placed into the same directory of the binary. It contains four parameters: \textit{app\_id}, \textit{app\_key}, \textit{device} (the serial device node) and \textit{baudrate}\footnote{1 Baud = $\frac{1 symbol}{1 s}$}
     	\item \textbf{0.0.0.0} represents the current local IP address of the onboard computer on which the server is going to run
     	\item \textbf{5000} is the TCP port used to communicate with the server.
     \end{itemize}
@@ -4877,7 +4879,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\section{Dummy Server}
 	The building procedure for the Dummy Server requires the same sources used with the Scribbling Server, since its binary is obtained by performing the conditional compilation on the \textbf{scribbling\_server.cpp} file.\\
 	The only difference from the previous section is that now we are going to use a simple Makefile to compile the sources. This means that all the operations can be done inside our project directory, without touching anything else.\\
-	The Makefile showed here below \footnote{Don't forget the tabulation characters required by the Makefile syntax!}, allows to choose between three types of compilation:
+	The Makefile showed here below\footnote{Don't forget the tabulation characters required by the Makefile syntax!}, allows to choose between three types of compilation:
 	\begin{itemize}
 		\item standard compilation, using the \emph{'make'} command
 		\item manual take-off simulation, using the \emph{'make mtakeoff'} command
@@ -4925,11 +4927,11 @@ text width=3cm, draw=black, fill=orange!30]
 	\label{appendix:pre_simulation_steps}
 	In this section we assume that all the cable connections have been made correctly. The following list shows the steps needed to run a simulation:
 	\begin{itemize}
-		\item Insert the battery \footnote{Be sure to check the battery charge level before} into the compartment situated under the drone frame
+		\item Insert the battery\footnote{Be sure to check the battery charge level before} into the compartment situated under the drone frame
 		\item Turn on the screen connected via HDMI to the Manifold
 		\item Turn on the aircraft by making a quick pressure followed by a slower one (about 2 seconds) on the battery power button, wait for the sound signal and then turn on also the Manifold
 		\item Turn on the remote controller in the same way you turned on the aircraft and toggle the flight mode switch to \emph{F}
-		\item Once the operating system on the Manifold is ready, set the correct date and time \footnote{This operation is needed to avoid time mismatch related errors when compiling some source files}
+		\item Once the operating system on the Manifold is ready, set the correct date and time\footnote{This operation is needed to avoid time mismatch related errors when compiling some source files}
 		\item Connect the drone to the laptop assigned for simulations through a USB cable
 		\item Launch DJI Assistant 2 on that laptop and then launch the simulator from the appropriate section
 		\item Now, if you want to perform a simple manual simulation you only need to use the remote controller and see what happens on the simulation window
