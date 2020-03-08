@@ -1636,7 +1636,7 @@ text width=3cm, draw=black, fill=orange!30]
 		\item a platform agnostic fake server to simulate the communication with the client, without the need to have the drone.
 	\end{itemize}
 	\section{Processing flow}
-	Figure \ref{figure:server_processing_flow} shows a flowchart representing the algorithm underlying the server functioning. The branch on the left includes a declaration and initialization section of some global variables and the instructions contained in the main function of the source code. Here, the really important tasks to be executed are the setup of the OSDK and the TCP server startup. Once the TCP server is active, the processing flow involves only the right side of the flowchart. When the client connects, the program obtains the control authority on the aircraft, completes the handshake phase, updates the server status according to the drone flying status, and sends the updated status back to the client.
+	Figure \ref{figure:server_processing_flow} shows a flowchart representing the algorithm underlying the server functioning. The branch on the left includes a declaration and initialization section of some global variables and the instructions contained in the main function of the source code. Here, the really important tasks to be executed are the setup of the OSDK and the TCP server startup. Once the TCP server is active, the processing flow involves only the right side of the flowchart. When the client connects, the program obtains the control authority on the aircraft, completes the handshake phase, updates the server status according to the current drone flying status, and sends the updated status back to the client.
 	\begin{figure}[h]
 		\centering
 	    \begin{tikzpicture}[node distance=2cm, scale=0.5, every node/.style={transform shape}]
@@ -1701,8 +1701,9 @@ text width=3cm, draw=black, fill=orange!30]
 	    \caption{The Scribbling Server processing flow diagram}
 	    \label{figure:server_processing_flow}
 	\end{figure}
-	At this point, if the client disconnects, the control authority is released and the program waits for a new incoming connection. Otherwise, if the client sends new data, the program parses the payload of the received packet to extract the various fields, performs a coordinate transformation\footnote{this step is always performed, but in some cases it is not necessary (e.g., if a landing command occurs)}, changes the server status to BUSY\footnote{server states are described in section \ref{section:scribbling_server_states}} and sends back a notification to disable all actions on the drawing area of the client. Then, the drone receives instructions to perform an action and, once it has finished, the program proceeds to the server status update and the client notification. If during some operations an error occurs, the server state changes to ERROR and an error message, with the corresponding details, is sent to the client. In this case the server program stalls and needs to be restarted.
+	At this point, if the client disconnects, the control authority is released and the program waits for a new incoming connection. Otherwise, if the client sends new data, the program parses the payload of the received packet to extract the various fields, performs a coordinate transformation\footnote{this step is always performed, but in some cases it is not necessary (e.g., if a landing command occurs)}, changes the server status to "BUSY"\footnote{server states are described in section \ref{section:scribbling_server_states}} and sends back a notification to disable all actions on the the client drawing area. Then, the drone receives instructions concerning an action to be performed and, once finished, the program proceeds to the server status update and the client notification. If during some operations an error occurs, the server state changes to "ERROR" and an error message, with the corresponding details, is sent to the client. In this case the server program stalls and needs to be restarted.
 	\section{The state machine} \label{section:scribbling_server_states}
+	The Scribbling Server logic is governed by a state machine made up of four states (figure \ref{figure:scribbling_server_state_machine}). Table \ref{table:server_states_description} shows the state IDs and their corresponding description. Suppose we start from the INIT state with the drone on the ground. In order to perform a take-off operation we send the corresponding command to the server. We then go to the "BUSY" state and wait for the drone to complete the task. Once completed, we move to the "READY" state and wait for the next command. If we now want to make the drone move, we go from "READY" to "BUSY" and then we fall back again within the "READY" state.	
 		\begin{figure}[ht]
 		\centering
 		\begin{tikzpicture}[->, >= stealth', node distance = 5cm,
@@ -1719,12 +1720,14 @@ text width=3cm, draw=black, fill=orange!30]
 		(busy) edge[bend left, above] node{take-off done, move done} (ready)
 		(busy) edge[bend left, below] node{landing done} (init)
 		(busy) edge[above] node [rotate=-90] {failure} (error)
-		(ready) edge[bend left, below] node{move, landing} (busy);
+		(ready) edge[bend left, below] node{move, landing} (busy)
+		(ready) edge[below, bend left] node [rotate=45] {failure} (error)
+		(init) edge[below, bend right] node [rotate=-45] {failure} (error);
 		\end{tikzpicture}
 		\caption{The Scribbling Server state diagram}
 		\label{figure:scribbling_server_state_machine}
 	\end{figure}
-	
+	So, long story short, every time we want to perform an action with the aircraft, we need to jump from a green colored state to another going through the red state. If, for some reason, the OSDK APIs fail or the JSON parser returns an error, the server stalls and we flow into the "ERROR" state.
 	\begin{table}
 		\renewcommand{\arraystretch}{1.5}
 		\centering
@@ -1740,10 +1743,15 @@ text width=3cm, draw=black, fill=orange!30]
 			ERROR & Error state \\
 		\end{tabular}
 		\caption{Scribbling Server states}
+		\label{table:server_states_description}
 	\end{table}
 	\section{Code overview}
 	\subsection{External libraries}
-	Apart from the OSDK, I used two other libraries.
+	Apart from the OSDK, the Scribbling Server makes use of other two libraries:
+	\begin{itemize}
+		\item Socketlib, for the communication with the client
+		\item Jsmn, to parse JSON objects carried by TCP packets.
+    \end{itemize}			
 	\subsubsection{TCP socket library}
 	Socketlib \autocite{socketlib} is an open source library, developed by Professor Pier Luca Montessoro\footnote{http://www.montessoro.it/}, which aim is to provide a set of C functions to simplify the use of Unix sockets. The library allows to write both TCP and UDP\footnote{User Datagram Protocol} client/server applications with a minimal code footprint. The Scribbling Server makes use of some of the TCP functions provided by this library.
 	\subsubsection{JSON parser}
