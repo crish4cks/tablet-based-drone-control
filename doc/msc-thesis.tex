@@ -1764,10 +1764,37 @@ text width=3cm, draw=black, fill=orange!30]
 	\end{verbatim}
 	che, a sua volta, chiama la funzione
 	\begin{verbatim}
-	    int server_handler(int sk, char *ip_addr, int port);
+	    int server_handler(int csk, char *ip_addr, int port);
 	\end{verbatim}
-	dove sk è l'idenrificativo del socket e gli altri due parametri sono l'indirizzo IP e la porta TCP.
+	dove csk è l'idenrificativo del socket e gli altri due parametri sono l'indirizzo IP e la porta TCP.
 	In questa funzione vengono messe tutte le istruzioni che devono essere eseguite dal server. Essa è rappresentata dalla rimanente porzione del diagramma del flusso di esecuzione. Quindi, una volta lanciato il server TCP, il flusso di esecuzione si sposta completamente sulla parte destra del diagramma.
+	\begin{verbatim}
+	    int server_handler(int csk, char *ip_addr, int port) {
+	         
+            // Obtain control authority
+            // Complete handshake
+            // Update server status
+            // Notify client
+        	 
+        	// New data?   
+	        while(tcp_receive(csk, buffer) > 0) {
+	         
+	            // parse JSON object
+	            // Coordinate transformation
+	            // Update server status => BUSY
+	            // Notify client
+	            // Perform action
+	            // Update server status => READY or INIT
+	            // Notify client
+	         
+	        }
+	       
+	        // Release control authority
+	         
+	        // Keep the server alive
+	        return 1;
+        }
+	\end{verbatim}
 	\subsection{Initial setup}
 	The initial part of the program includes the declaration of some global data structures. The most important ones are reported here below. The \textit{dataRcvd} struct stores the fields extracted from a TCP packet sent by the client. The \textit{currentCoords} field contains the last received coordinates, while \textit{previousCoords} stores the old ones. These two data structures allow to calculate the position offsets to be used with the OSDK APIs in order to move the drone. The \textit{takeOffFlag} variable is used within the code section assigned for take-off\footnote{see later}.
 	\begin{verbatim}
@@ -1966,6 +1993,13 @@ text width=3cm, draw=black, fill=orange!30]
 	Describe first a simple test, like the 2x2 square and then the tests done with the GUI.
 	\section{Simulations}
 	Show simulations using the different move methods.
+	\begin{figure}[h]
+		\centering
+		\includegraphics[scale=0.5]{./figures/amphora_yz_scaled.png}
+		\caption{Amphora}
+		\label{figure:amphora_yz}
+	\end{figure}
+	
 	\section{Flight tests}
 	
 	\newpage
