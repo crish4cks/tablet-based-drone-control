@@ -1757,6 +1757,17 @@ text width=3cm, draw=black, fill=orange!30]
 	Socketlib \autocite{socketlib} is an open source library, developed by Professor Pier Luca Montessoro\footnote{http://www.montessoro.it/}, which aim is to provide a set of C functions to simplify the use of Unix sockets. The library allows to write both TCP and UDP\footnote{User Datagram Protocol} client/server applications with a minimal code footprint. The Scribbling Server makes use of some of the TCP functions provided by this library.
 	\subsubsection{JSON parser}
 	Given the constraints regarding the available storage space on the onboard computer, the choice of the JSON parser has fallen on the Jsmn library, created by Serge Zaitsev \autocite{jsmn}. This library is made of one single header file and doesn't need superfluous dependencies.
+	\subsection{The big picture}
+	Come già accennato in precedenza, il ramo a sinistra del diagramma del flusso di escuzione rappresenta la funzione principale del programma. L'avvio del server TCP avviene tramite la funzione
+	\begin{verbatim}
+	    int create_tcp_server(char *ip_address, int port);
+	\end{verbatim}
+	che, a sua volta, chiama la funzione
+	\begin{verbatim}
+	    int server_handler(int sk, char *ip_addr, int port);
+	\end{verbatim}
+	dove sk è l'idenrificativo del socket e gli altri due parametri sono l'indirizzo IP e la porta TCP.
+	In questa funzione vengono messe tutte le istruzioni che devono essere eseguite dal server. Essa è rappresentata dalla rimanente porzione del diagramma del flusso di esecuzione. Quindi, una volta lanciato il server TCP, il flusso di esecuzione si sposta completamente sulla parte destra del diagramma.
 	\subsection{Initial setup}
 	The initial part of the program includes the declaration of some global data structures. The most important ones are reported here below. The \textit{dataRcvd} struct stores the fields extracted from a TCP packet sent by the client. The \textit{currentCoords} field contains the last received coordinates, while \textit{previousCoords} stores the old ones. These two data structures allow to calculate the position offsets to be used with the OSDK APIs in order to move the drone. The \textit{takeOffFlag} variable is used within the code section assigned for take-off\footnote{see later}.
 	\begin{verbatim}
@@ -1826,7 +1837,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\end{verbatim}
 	After some initializations, the OSDK is set up and a TCP server is created. At this point the Scribbling Server is waiting for a new incoming connection.
 	\subsection{Handling incoming connections}
-	When the client connects, the execution flow shits.\\
+	When the client connects, the execution flow shifts.\\
 	Send back the current status to the client also checking if a manual take-off or landing operation has occured.
 	\subsection{JSON parsing}
 	Data is stored in structs.
