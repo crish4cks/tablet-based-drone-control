@@ -219,7 +219,7 @@ text width=3cm, draw=black, fill=orange!30]
 	
 	\chapter{Hardware development platform} \label{chapter:hw_platform_chapter}
 	The hardware components used to develop the project of this thesis are those shown in figure \ref{figure:hw_dev_platform}, namely a drone equipped with an onboard computer, a remote controller and two laptops.\\
-	The simplest way to perform a flight simulation is to use only the laptop assigned for simulations, together with the drone and the remote controller. In this way it is possible to observe on the screen the movements performed by the drone when this one is piloted manually.
+	The simplest way to perform a flight simulation is to use only the laptop assigned for simulations, together with the drone and the remote controller. In this way it is possible to observe on the screen the movements performed by the drone when it's piloted manually.
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.42]{./figures/hw_dev_platform.png}
@@ -232,7 +232,7 @@ text width=3cm, draw=black, fill=orange!30]
     
 	\section{Drone}
 	The DJI Matrice 100 (figure \ref{figure:dji_m100}), also known as M100, is essentially a quadcopter thought for developers which has a good level of customization and is suitable for a wide range of applications. The drone comes with a propulsion system, a flight controller, a battery, a GPS module and a remote controller.\\
-	The onboard computer has been placed on the top of the drone (figure \ref{figure:dji_m100}), while a gimbal and a camera have been attached on the bottom (not shown in figure).
+	The onboard computer has been placed on the top of the drone (figure \ref{figure:dji_m100}), while a gimbal and a camera have been attached to the bottom (not shown in figure).
 	\begin{figure}[h]
 		\centering
 		\includegraphics[scale=0.45]{./figures/dji_m100.png}
@@ -272,7 +272,7 @@ text width=3cm, draw=black, fill=orange!30]
     \end{figure}
 
     \section{Remote controller}
-    The remote controller (figure \ref{figure:remote_controller}) lets the user to control the drone manually and integrates also a video downlink. The presence of a USB port allows to connect the controller to an Android tablet in order to manage the gimbal and the camera and check the current aircraft status\footnote{we used the DJI GO App}.\\
+    The remote controller (figure \ref{figure:remote_controller}) lets the user to control the drone manually and integrates also a video downlink. The presence of a USB port allows to connect the controller to an Android tablet in order to manage the gimbal, the camera and check the current aircraft status\footnote{we used the DJI GO App}.\\
     The left control stick and the right one are used to make the drone move vertically and horizontally. The motors can be armed (or disarmed) by simultaneously positioning the left stick towards south-west and the right stick towards south-east.\\
     Finally, a flight mode switch, located on the top side, allows to choose between three flight modes. The one we are interested in is the so-called \emph{F-Mode} which allows us to control the aircraft through the SDK provided by DJI.
     \begin{figure}[h]
@@ -283,7 +283,7 @@ text width=3cm, draw=black, fill=orange!30]
     \end{figure}
 
     \section{Simulator} \label{section:dji_assistant}
-	DJI Assistant 2 is a graphical interface including several features, such as motors test, firmware update, SDK settings and flight data collection. Here below are shown some screenshots.\\
+	DJI Assistant 2 is a graphical interface including several features, such as motors test, firmware update, SDK settings and flight data collection. Here below are shown some screenshots for reference.\\
 	The \textit{Enable API Control} checkbox (figure \ref{figure:dji_assistant_2_6}) must be enabled in order to allow the drone to communicate with the onboard computer. We can take advantage of this setting only when the flight mode switch of the remote controller is set to \emph{F-Mode}.\\
 	The PC Assistant also includes a 3D flight simulator. It can be launched through the \textit{Simulator} section by clicking on \textit{Open} and \textit{Start Simulating} buttons (see figures \ref{figure:dji_assistant_2_3} and \ref{figure:dji_assistant_2_4}).\\
 	Once the simulator window has been opened, we should be able to move the drone and, at the same time, to observe some useful physical quantities displayed on the light green rectangular box located at the bottom left of the window (figure \ref{figure:dji_assistant_2_5}).\\
@@ -378,7 +378,7 @@ text width=3cm, draw=black, fill=orange!30]
     \subsection{Disconnection}
     If the client disconnects, the server obviously continues to run. In the event that the client reconnects, the server sends back its current status, as explained previously. It should be taken into account that, in the meantime, the server may have changed its status and therefore, upon reconnection, the client must be updated on the new status of the server. Such a situation occurs, for example, when you want to pilot the drone by switching from the GUI mode with the client to the manual one with the remote controller and vice versa.
 	\section{Client}
-	As already mentioned, the client consists of a graphical interface through which the user can pilot the drone by drawing a trajectory at will.\\
+	As already mentioned, the client consists of a graphical interface which the user can operate to pilot the drone by drawing a trajectory at will.\\
 	While the user describes a trace on the GUI, the client sends the corresponding data in real time to the server which, in turn, makes the drone move through the Onboard SDK APIs. A generic message is made up of a JSON\footnote{https://www.json.org/json-en.html} object containing an unordered set of comma-separated fields in the \emph{<key:value>} format. These fields are read and processed by the server. Basically, every single TCP packet sent to the server carries a payload containing an ASCII\footnote{American Standard Code for Information Interchange} string representing a JSON object in a compact format.
 	\subsection{Message format}
 	A message is formed by a variable number of fields, depending on the action to be taken. Here below is shown a list of parameters with the corresponding description.
@@ -399,7 +399,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\subsection{Message types}
 	We have just seen that the message type is defined by the "msgType" field. Here below are shown some pretty-print sample messages with some additional notes.
 	\subsubsection{"HANDSHAKE"}
-	The following JSON object shows a sample of the handshake message we talked about in subsection \ref{subsection:connection}. Here, the only relevant information is given by the "scaleFactor", needed to obtain the current height from ground of the drone after a manual take-off. The other fields, but "msgType", are redundant and are not considered in the server processing flow.
+	The following JSON object shows a sample of the handshake message we talked about in subsection \ref{subsection:connection}. Here, the only relevant information is given by the "scaleFactor", needed to obtain the current height from ground of the drone after a manual take-off. The other fields, except for "msgType", are redundant and are not considered in the server processing flow.
 	\begin{verbatim}
 	    {
 	        "flightMode":"VERTICAL",
@@ -411,7 +411,7 @@ text width=3cm, draw=black, fill=orange!30]
 	    }
 	\end{verbatim}
 	\subsubsection{"TAKE\_OFF"}
-	This kind of message sends a take-off command to the server.The only fields considered are "msgType", "scaleFactor" and "z", the others are discarded.
+	This kind of message sends a take-off command to the server. The only fields considered are "msgType", "scaleFactor" and "z", while the others are discarded.
 	\begin{verbatim}
 	    {
 	        "flightMode":"VERTICAL",
@@ -574,7 +574,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\section{Drone actions}
 	The Onboard SDK provides some helpful additions\footnote{the sources are located in "Onboard-SDK/sample/platform/linux/flight-control/"} to the core APIs to try to simplify the drone control operations. These functions are built on top of \emph{Control}, \emph{Broadcast} and \emph{Subscription} classes.
 	\subsection{Take-off}
-	The take-off phase consists of arming the motors and bringing the drone to a fixed height of about 1,2 meters with respect to the ground.\\
+	The take-off phase consists of arming the motors and bringing the drone to a fixed height of about 1,2 meters from the ground.\\
 	These operations are performed by the \emph{monitoredTakeOff} function:
 	\begin{verbatim}
 	    bool monitoredTakeoff(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
@@ -761,7 +761,7 @@ text width=3cm, draw=black, fill=orange!30]
 	    }
 	\end{verbatim}
 	\subsubsection{Communication between objects: signals and slots}
-	A very powerful feature provided by Qt is the so-called signals and slots mechanism \autocite{qtSignalsSlots}. The idea behind this mechanism is to allow objects of any kind to communicate one with another. An object emits a signal when a particular event occurs and, immediately after, a slot, that is, a member function connected to that signal, but belonging to another object, is triggered to execute some instructions.\\
+	A very powerful feature provided by Qt is the so-called signals and slots mechanism \autocite{qtSignalsSlots}. The idea behind this mechanism is to allow objects of any kind to communicate one with another. An object emits a signal when a particular event occurs and, immediately after, a slot\footnote{a member function connected to that signal, but belonging to another object} is triggered to execute some instructions.\\
 	This type of mechanism is well represented in figure \ref{figure:signals_and_slots}: the diagram shows how a certain object can communicate with completely different objects.\\
 	As we can see, multiple slots can be connected to one signal. In this case, when the signal is emitted, the slots are executed one after the other according to the order they have been previously connected.
 	\begin{figure}[h]
@@ -927,7 +927,7 @@ text width=3cm, draw=black, fill=orange!30]
     \begin{verbatim}
         void createInitialHeightSettings();
     \end{verbatim}
-    This private method creates another box containing an input field used to set the initial height after a take-off operation. The minimum height is set to 1,1 meters and the increment/decrement value is 0,1 meters.
+    This private method creates another box containing an input field used to set the initial height after a take-off operation. The minimum height is set to 1,1 meters and the increment/decrement value is of 0,1 meters.
     \subsubsection{getFlightMode()}
     \begin{verbatim}
         bool getFlightMode() const;
@@ -1746,7 +1746,7 @@ text width=3cm, draw=black, fill=orange!30]
 		\label{table:server_states_description}
 	\end{table}
 	\section{Code overview}
-	The Scribbling Server program is mostly written in C. Next paragraphs discuss the most relevant parts of the source code.
+	The Scribbling Server source code is mostly written in C. Next paragraphs treat the most relevant aspects of the program.
 	\subsection{External libraries}
 	Apart from OSDK APIs, the Scribbling Server makes use of two other libraries:
 	\begin{itemize}
@@ -1757,11 +1757,76 @@ text width=3cm, draw=black, fill=orange!30]
 	Socketlib \autocite{socketlib} is an open source library, developed by Professor Pier Luca Montessoro\footnote{http://www.montessoro.it/}, which aim is to provide a set of C functions to simplify the use of Unix sockets. The library allows to write both TCP and UDP\footnote{User Datagram Protocol} client/server applications with a minimal code footprint. The Scribbling Server makes use of some of the TCP functions provided by this library.
 	\subsubsection{JSON parser}
 	Given the constraints regarding the available storage space on the onboard computer, the choice of the JSON parser has fallen on the Jsmn library, created by Serge Zaitsev \autocite{jsmn}. This library is made of one single header file and doesn't need superfluous dependencies.
-	\subsection{Initialization}
-	Variabili globali e strutture dati.
-	\subsection{OSDK setup}
-	Cenno al setup già visto nel capitolo 4.
-	\subsection{Connection handshake}
+	\subsection{Initial setup}
+	The initial part of the program includes the declaration of some global data structures. The most important ones are reported here below. The \textit{dataRcvd} struct stores the fields extracted from a TCP packet sent by the client. The \textit{currentCoords} field contains the last received coordinates, while \textit{previousCoords} stores the old ones. These two data structures allow to calculate the position offsets to be used with the OSDK APIs in order to move the drone. The \textit{takeOffFlag} variable is used within the code section assigned for take-off\footnote{see later}.
+	\begin{verbatim}
+	    /* Global variables */
+	     
+	    // Vehicle object pointer
+	    Vehicle *vehicle;
+	    
+	    // Struct to save the point coordinates
+	    struct Point {
+	        float x;  
+	        float y;
+	        float z;
+	    };
+	    
+	    // Data received from the client + additional data
+	    struct clientData {
+	        char *msgType;
+	        char *mouseLeftButton;
+	        float scaleFactor;
+	        int takeOffFlag;
+	        char *flightMode;
+	        struct Point currentCoords;
+	        struct Point previousCoords;
+	    } dataRcvd;
+	    
+	    // Onboard computer state variable
+	    int onboardState = INIT;
+	    
+	    // Error state variable
+	    int errorCode = NONE;
+    \end{verbatim}
+    Then we have the main function which is represented by the left branch of the processing flow diagram shown in figure \ref{figure:server_processing_flow}.
+	\begin{verbatim}
+	    /* Main function */
+	    int main(int argc, char *argv[]) {
+	    
+	        // Set previous point coordinates to zero
+	        dataRcvd.previousCoords.x = 0.0;
+	        dataRcvd.previousCoords.y = 0.0;
+	        dataRcvd.previousCoords.z = 0.0;
+	    
+	        // Set the take off flag to zero
+	        dataRcvd.takeOffFlag = 0;
+	        
+	        ....
+	        
+	        // Setup OSDK
+	        LinuxSetup linuxEnvironment(argc, argv);
+	        vehicle = linuxEnvironment.getVehicle();
+	        if(vehicle == NULL) {
+	            printf("Vehicle not initialized, exiting.\n");
+	            exit(EXIT_FAILURE);
+	        }
+	        
+	        // Start the TCP server
+	        printf("\n============================== Scribbling Server 
+	        ==============================\n");  
+	        logger("Starting TCP server...", 1);
+	        if(create_tcp_server(argv[2], atoi (argv[3])) < 0) {
+	            logger("Error creating TCP server", 0);
+	            exit(EXIT_FAILURE);
+	        }
+	        
+	        return EXIT_SUCCESS;
+	    }
+	\end{verbatim}
+	After some initializations, the OSDK is set up and a TCP server is created. At this point the Scribbling Server is waiting for a new incoming connection.
+	\subsection{Handling incoming connections}
+	When the client connects, the execution flow shits.\\
 	Send back the current status to the client also checking if a manual take-off or landing operation has occured.
 	\subsection{JSON parsing}
 	Data is stored in structs.
@@ -1847,26 +1912,8 @@ text width=3cm, draw=black, fill=orange!30]
     	z_{qt}
     \end{bmatrix}
     \end{equation}
-    Can be rewritten as
     \begin{equation}
-    \begin{bmatrix}
-    x_{world}\\
-    y_{world}\\
-    z_{world}
-    \end{bmatrix}=
-    \begin{bmatrix}
-    \cos \theta & -\sin \theta & 0\\
-    \sin \theta & \cos \theta & 0\\
-    0 & 0 & 1
-    \end{bmatrix}
-    \begin{bmatrix}
-    x_{qt}\\
-    y_{qt}\\
-    z_{qt}
-    \end{bmatrix}
-    \end{equation}
-    \begin{equation}
-    \mathbf{d} = \mathcal{R}_{z} \mathbf{q}
+    \mathbf{d} = \mathcal{T} \mathbf{q}
     \end{equation}
     \begin{numcases}{}  	
     \text{xOffset [m]} = \frac{\text{(- yWorldNew + yWorldOld) [px]}}{\text{scaleFactor [px/m]}}\\
@@ -1882,6 +1929,24 @@ text width=3cm, draw=black, fill=orange!30]
     \end{numcases}
     
 	\subsection{Performing an action}
+	\begin{verbatim}
+	    while(tcp_receive(csk, buffer) > 0) {
+	        
+	        // parse JSON object
+	    
+	        // If 
+	        if(flightmode) {
+	            if(onboardState == "")
+	        
+	        
+	        }
+	        else{
+	        
+	        
+	        }
+	    
+	    }
+	\end{verbatim}
 	\subsection{Error handling}
 	\subsection{Logging functionalities}
 	\subsection{Dummy Server}
