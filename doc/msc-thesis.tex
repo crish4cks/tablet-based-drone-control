@@ -1766,20 +1766,20 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{verbatim}
 	    int server_handler(int csk, char *ip_addr, int port);
 	\end{verbatim}
-	dove csk è l'idenrificativo del socket e gli altri due parametri sono l'indirizzo IP e la porta TCP.
-	In questa funzione vengono messe tutte le istruzioni che devono essere eseguite dal server. Essa è rappresentata dalla rimanente porzione del diagramma del flusso di esecuzione. Quindi, una volta lanciato il server TCP, il flusso di esecuzione si sposta completamente sulla parte destra del diagramma.
+	dove csk è l'identificativo del socket e gli altri due parametri sono l'indirizzo IP e la porta TCP.
+	In questa funzione vengono messe tutte le istruzioni che devono essere eseguite dal server. Essa è rappresentata dalla rimanente porzione del diagramma del flusso di esecuzione. Quindi, una volta lanciato il server TCP, il flusso di esecuzione si sposta completamente sulla parte destra del diagramma. La struttura del codice della funzione server\_handler è mostrata nel listato qui sotto.
 	\begin{verbatim}
 	    int server_handler(int csk, char *ip_addr, int port) {
 	         
             // Obtain control authority
             // Complete handshake
-            // Update server status
+            // Update server status => READY or INIT
             // Notify client
         	 
         	// New data?   
 	        while(tcp_receive(csk, buffer) > 0) {
 	         
-	            // parse JSON object
+	            // Parse JSON object
 	            // Coordinate transformation
 	            // Update server status => BUSY
 	            // Notify client
@@ -1793,8 +1793,8 @@ text width=3cm, draw=black, fill=orange!30]
 	         
 	        // Keep the server alive
 	        return 1;
-        }
-	\end{verbatim}
+    }
+    \end{verbatim}
 	\subsection{Initial setup}
 	The initial part of the program includes the declaration of some global data structures. The most important ones are reported here below. The \textit{dataRcvd} struct stores the fields extracted from a TCP packet sent by the client. The \textit{currentCoords} field contains the last received coordinates, while \textit{previousCoords} stores the old ones. These two data structures allow to calculate the position offsets to be used with the OSDK APIs in order to move the drone. The \textit{takeOffFlag} variable is used within the code section assigned for take-off\footnote{see later}.
 	\begin{verbatim}
@@ -1967,22 +1967,38 @@ text width=3cm, draw=black, fill=orange!30]
     \end{numcases}
     
 	\subsection{Performing an action}
+	All'interno del ciclo while di ricezione dei dati vengono collocate le azioni che devono essere svolte dal drone a seconda dello stato del server e del tipo di messaggio ricevuto.
 	\begin{verbatim}
-	    while(tcp_receive(csk, buffer) > 0) {
-	        
-	        // parse JSON object
-	    
-	        // If 
-	        if(flightmode) {
-	            if(onboardState == "")
-	        
-	        
+	    if(onboardState == READY) {
+	         if(strcmp(dataRcvd.msgType, "POSITION") == 0) {
+	             // Perform a movement
+	         }
+	         else if(strcmp(dataRcvd.msgType, "MOUSE_EVENT") == 0) {
+	             // Perform a movement followed by a
+	             // user-defined action
+	         }
+	         else if(strcmp(dataRcvd.msgType, "LANDING") == 0) {
+	             // Perform a landing
+	         }
+	         else {
+	             // Unknown command: skip
+	         }	       
+	    }
+	    else if(onboardState == INIT) {
+	        if(strcmp(dataRcvd.msgType, "TAKE_OFF") == 0) {
+	            // Perform a take-off
+	        }	    
+	        else {
+	            // Unkown command: skip
 	        }
-	        else{
-	        
-	        
-	        }
-	    
+	    }
+	    else if(onboardState == ERROR) {
+	        // server is blocked on ERROR state and
+	        // needs to be restarted
+	    }
+	    else {
+	        // server is BUSY: do nothing until the 
+	        // state changes to READY or INIT
 	    }
 	\end{verbatim}
 	\subsection{Error handling}
