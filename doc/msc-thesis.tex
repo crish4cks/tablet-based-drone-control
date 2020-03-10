@@ -1757,59 +1757,21 @@ text width=3cm, draw=black, fill=orange!30]
 	Socketlib \autocite{socketlib} is an open source library, developed by Professor Pier Luca Montessoro\footnote{http://www.montessoro.it/}, which aim is to provide a set of C functions to simplify the use of Unix sockets. The library allows to write both TCP and UDP\footnote{User Datagram Protocol} client/server applications with a minimal code footprint. The Scribbling Server makes use of some of the TCP functions provided by this library.
 	\subsubsection{JSON parser}
 	Given the constraints regarding the available storage space on the onboard computer, the choice of the JSON parser has fallen on the Jsmn library, created by Serge Zaitsev \autocite{jsmn}. This library is made of one single header file and doesn't need superfluous dependencies.
-	\subsection{The big picture}
-	Come già accennato in precedenza, il ramo a sinistra del diagramma del flusso di escuzione rappresenta la funzione principale del programma. L'avvio del server TCP avviene tramite la funzione
-	\begin{verbatim}
-	    int create_tcp_server(char *ip_address, int port);
-	\end{verbatim}
-	che, a sua volta, chiama la funzione
-	\begin{verbatim}
-	    int server_handler(int csk, char *ip_addr, int port);
-	\end{verbatim}
-	dove csk è l'identificativo del socket e gli altri due parametri sono l'indirizzo IP e la porta TCP.
-	In questa funzione vengono messe tutte le istruzioni che devono essere eseguite dal server. Essa è rappresentata dalla rimanente porzione del diagramma del flusso di esecuzione. Quindi, una volta lanciato il server TCP, il flusso di esecuzione si sposta completamente sulla parte destra del diagramma. La struttura del codice della funzione server\_handler è mostrata nel listato qui sotto.
-	\begin{verbatim}
-	    int server_handler(int csk, char *ip_addr, int port) {
-	         
-            // Obtain control authority
-            // Complete handshake
-            // Update server status => READY or INIT
-            // Notify client
-        	 
-        	// New data?   
-	        while(tcp_receive(csk, buffer) > 0) {
-	         
-	            // Parse JSON object
-	            // Coordinate transformation
-	            // Update server status => BUSY
-	            // Notify client
-	            // Perform action
-	            // Update server status => READY or INIT
-	            // Notify client
-	         
-	        }
-	       
-	        // Release control authority
-	         
-	        // Keep the server alive
-	        return 1;
-    }
-    \end{verbatim}
 	\subsection{Initial setup}
 	The initial part of the program includes the declaration of some global data structures. The most important ones are reported here below. The \textit{dataRcvd} struct stores the fields extracted from a TCP packet sent by the client. The \textit{currentCoords} field contains the last received coordinates, while \textit{previousCoords} stores the old ones. These two data structures allow to calculate the position offsets to be used with the OSDK APIs in order to move the drone. The \textit{takeOffFlag} variable is used within the code section assigned for take-off\footnote{see later}.
 	\begin{verbatim}
 	    /* Global variables */
-	     
+	
 	    // Vehicle object pointer
 	    Vehicle *vehicle;
-	    
+	
 	    // Struct to save the point coordinates
 	    struct Point {
 	        float x;  
 	        float y;
 	        float z;
 	    };
-	    
+	
 	    // Data received from the client + additional data
 	    struct clientData {
 	        char *msgType;
@@ -1820,28 +1782,28 @@ text width=3cm, draw=black, fill=orange!30]
 	        struct Point currentCoords;
 	        struct Point previousCoords;
 	    } dataRcvd;
-	    
+	
 	    // Onboard computer state variable
 	    int onboardState = INIT;
-	    
+	
 	    // Error state variable
 	    int errorCode = NONE;
-    \end{verbatim}
-    Then we have the main function which is represented by the left branch of the processing flow diagram shown in figure \ref{figure:server_processing_flow}.
+	\end{verbatim}
+	Then we have the main function which is represented by the left branch of the processing flow diagram shown in figure \ref{figure:server_processing_flow}.
 	\begin{verbatim}
 	    /* Main function */
 	    int main(int argc, char *argv[]) {
-	    
+	
 	        // Set previous point coordinates to zero
 	        dataRcvd.previousCoords.x = 0.0;
 	        dataRcvd.previousCoords.y = 0.0;
 	        dataRcvd.previousCoords.z = 0.0;
-	    
+	
 	        // Set the take off flag to zero
 	        dataRcvd.takeOffFlag = 0;
-	        
+	
 	        ....
-	        
+	
 	        // Setup OSDK
 	        LinuxSetup linuxEnvironment(argc, argv);
 	        vehicle = linuxEnvironment.getVehicle();
@@ -1849,7 +1811,7 @@ text width=3cm, draw=black, fill=orange!30]
 	            printf("Vehicle not initialized, exiting.\n");
 	            exit(EXIT_FAILURE);
 	        }
-	        
+	
 	        // Start the TCP server
 	        printf("\n============================== Scribbling Server 
 	        ==============================\n");  
@@ -1858,12 +1820,50 @@ text width=3cm, draw=black, fill=orange!30]
 	            logger("Error creating TCP server", 0);
 	            exit(EXIT_FAILURE);
 	        }
-	        
+	
 	        return EXIT_SUCCESS;
 	    }
 	\end{verbatim}
 	After some initializations, the OSDK is set up and a TCP server is created. At this point the Scribbling Server is waiting for a new incoming connection.
+	\subsection{The big picture}
+	As previously mentioned, the left branch of the diagram in figure \ref{figure:server_processing_flow} represents the Scribbling Server main function. The TCP server is started via the \emph{create\_tcp\_server(...)} function
+	\begin{verbatim}
+	    int create_tcp_server(char *ip_address, int port);
+	\end{verbatim}
+	this one, in turn, calls the \emph{server\_handler(...)} function 
+	\begin{verbatim}
+	    int server_handler(int csk, char *ip_addr, int port);
+	\end{verbatim}
+	Here, \textit{csk} is the socket identifier, while the other two parameters represent the IP address and the TCP port of the server. All the instructions that must be executed by the server are put within this function. So, once the TCP server is launched, the execution flow shifts completely to the right side of the diagram. The code structure of the \emph{server\_handler(...)} function is shown here below.
+	\begin{verbatim}
+	    int server_handler(int csk, char *ip_addr, int port) {
+	         
+            // Obtain control authority
+            // Complete handshake
+            // Update server status => READY or INIT
+            // Notify client
+            
+            // New data?   
+            while(tcp_receive(csk, buffer) > 0) {
+	         
+                // Parse JSON object
+                // Coordinate transformation
+                // Update server status => BUSY
+                // Notify client
+                // Perform action
+                // Update server status => READY or INIT
+                // Notify client
+	         
+            }
+	       
+            // Release control authority
+	         
+            // Keep the server alive
+            return 1;
+        }
+    \end{verbatim}
 	\subsection{Handling incoming connections}
+	Quanto il client si connette, le operazioni
 	When the client connects, the execution flow shifts.\\
 	Send back the current status to the client also checking if a manual take-off or landing operation has occured.
 	\subsection{JSON parsing}
@@ -2015,6 +2015,14 @@ text width=3cm, draw=black, fill=orange!30]
 		\caption{Amphora}
 		\label{figure:amphora_yz}
 	\end{figure}
+
+	\begin{figure}[h]
+	    \centering
+	    \includegraphics[scale=0.22]{./figures/simulation_screenshot.png}
+	    \caption{Simulator, server and client in one picture}
+	    \label{figure:sim_screenshot}
+    \end{figure}
+    
 	
 	\section{Flight tests}
 	
