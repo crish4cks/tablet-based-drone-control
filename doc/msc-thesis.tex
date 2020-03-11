@@ -1758,7 +1758,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\subsubsection{JSON parser}
 	Given the constraints regarding the available storage space on the onboard computer, the choice of the JSON parser has fallen on the Jsmn library, created by Serge Zaitsev \autocite{jsmn}. This library is made of one single header file and doesn't need superfluous dependencies.
 	\subsection{Initial setup}
-	The initial part of the program includes the declaration of some global data structures. The most important ones are reported here below. The \textit{dataRcvd} struct stores the fields extracted from a TCP packet sent by the client. The \textit{currentCoords} field contains the last received coordinates, while \textit{previousCoords} stores the old ones. These two data structures allow to calculate the position offsets to be used with the OSDK APIs in order to move the drone. The \textit{takeOffFlag} variable is used within the code section assigned for take-off\footnote{see later}.
+	The initial part of the program includes the declaration of some global data structures. The most important ones are reported here below. The \textit{dataRcvd} struct stores the fields extracted from a TCP packet sent by the client. The \textit{currentCoords} field contains the last received coordinates, while \textit{previousCoords} stores the old ones. These two data structures allow to calculate the position offsets to be used with the OSDK APIs in order to move the drone. The \textit{takeOffFlag} variable is used within the code section assigned to take-off\footnote{a take-off operation consists of}.
 	\begin{verbatim}
 	    /* Global variables */
 	
@@ -1830,7 +1830,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{verbatim}
 	    int create_tcp_server(char *ip_address, int port);
 	\end{verbatim}
-	this one, in turn, calls the \emph{server\_handler(...)} function 
+	This one, in turn, calls the \emph{server\_handler(...)} function 
 	\begin{verbatim}
 	    int server_handler(int csk, char *ip_addr, int port);
 	\end{verbatim}
@@ -1838,34 +1838,37 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{verbatim}
 	    int server_handler(int csk, char *ip_addr, int port) {
 	         
-            // Obtain control authority
-            // Complete handshake
-            // Update server status => READY or INIT
-            // Notify client
+            // 1) Obtain control authority
+            // 2) Complete handshake
+            // 3) Update server status => READY or INIT
+            // 4) Notify client
             
             // New data?   
             while(tcp_receive(csk, buffer) > 0) {
 	         
-                // Parse JSON object
-                // Coordinate transformation
-                // Update server status => BUSY
-                // Notify client
-                // Perform action
-                // Update server status => READY or INIT
-                // Notify client
+                //  5) Parse JSON object
+                //  6) Coordinate transformation
+                //  7) Update server status => BUSY
+                //  8) Notify client
+                //  9) Perform action
+                // 10) Update server status => READY or INIT
+                // 11) Notify client
 	         
             }
 	       
-            // Release control authority
+            // 12) Release control authority
 	         
             // Keep the server alive
             return 1;
         }
     \end{verbatim}
-	\subsection{Handling incoming connections}
-	Quanto il client si connette, le operazioni
-	When the client connects, the execution flow shifts.\\
-	Send back the current status to the client also checking if a manual take-off or landing operation has occured.
+    The first four operations are performed every time the client connects to the server. During the handshake phase, the JSON parser is implicitly used\footnote{for the sake of simplicity, this operation is not reported in figure \ref{figure:server_processing_flow}} to extract the value of the scale factor. A potential update\footnote{here, a status update is performed only if a manual take-off (or landing) operation has occurred} of the server status is done by comparing the current status and the drone flight status obtained via telemetry. For example, if the current state is "INIT" and the drone is in air, it means that a manual take-off has been carried out, therefore, the current state must be set to "READY" and a notify message is sent back to synchronize the client. In this specific case, telemetry also allows us to obtain the height\footnote{the height value is temporarily converted from meters to pixels using the scale factor} at which the drone is located.\\
+    At this point, as long as the client remains connected, the code enters into a while loop to perform all the needed operations on the drone. If, on the other hand, the client disconnects, the while loop quits, the control authority is released and we restart from the beginning, with the socket awaiting for the next incoming connection.\\
+    The while loop condition checks the presence of new data to be read from the socket using the \emph{tcp\_receive(...)} function
+    \begin{verbatim}
+        int tcp_receive (int csk, char *buffer);
+    \end{verbatim}
+    which returns the number of bytes received and puts them into a buffer terminated by the special character '\textbackslash0'.
 	\subsection{JSON parsing}
 	Data is stored in structs.
 	\subsection{Coordinate transformation}
@@ -2001,6 +2004,7 @@ text width=3cm, draw=black, fill=orange!30]
 	        // state changes to READY or INIT
 	    }
 	\end{verbatim}
+	\subsection{Client notification}
 	\subsection{Error handling}
 	\subsection{Logging functionalities}
 	\subsection{Dummy Server}
