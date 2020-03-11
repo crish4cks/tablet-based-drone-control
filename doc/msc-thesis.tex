@@ -8,6 +8,9 @@
 \usepackage{lmodern}
 \renewcommand{\familydefault}{bch}
 
+% Simboli greci
+\usepackage{upgreek}
+
 % Matematica
 \usepackage{amsmath}
 \usepackage{cases}
@@ -1866,11 +1869,15 @@ text width=3cm, draw=black, fill=orange!30]
     At this point, as long as the client remains connected, the code enters into a while loop to perform all the needed operations on the drone. If, on the other hand, the client disconnects, the while loop quits, the control authority is released and we restart from the beginning, with the socket awaiting for the next incoming connection.\\
     The while loop condition checks the presence of new data to be read from the socket using the \emph{tcp\_receive(...)} function
     \begin{verbatim}
-        int tcp_receive (int csk, char *buffer);
+        int tcp_receive(int csk, char *buffer);
     \end{verbatim}
-    which returns the number of bytes received and puts them into a buffer terminated by the special character '\textbackslash0'.
+    which returns the number of bytes received and puts them into a buffer terminated by the special character '\textbackslash0'. It returns -1 in case of failure.
 	\subsection{JSON parsing}
-	Data is stored in structs.
+	The function that deals with the extraction of the single fields from a JSON object, is called \emph{parseJsonObject(...)}.
+	\begin{verbatim}
+	    int parseJsonObject(char *payload);
+	\end{verbatim}
+	This function accepts a string containing a JSON object as input argument and returns 1 on success, 0 in case of failure.
 	\subsection{Coordinate transformation}
 	The coordinate transformation section is represented by the following code portion:
 	\begin{verbatim}
@@ -2013,21 +2020,28 @@ text width=3cm, draw=black, fill=orange!30]
 	Describe first a simple test, like the 2x2 square and then the tests done with the GUI.
 	\section{Simulations}
 	Show simulations using the different move methods.
-	\begin{figure}[h]
+	\begin{figure}[ht]
 		\centering
 		\includegraphics[scale=0.5]{./figures/amphora_yz_scaled.png}
 		\caption{An amphora}
 		\label{figure:amphora_yz}
 	\end{figure}
 
-    \begin{figure}[h]
+    \begin{figure}[ht]
     	\centering
     	\includegraphics[scale=0.33]{./figures/capital_n_yz_scaled.png}
     	\caption{A capital "N"}
     	\label{figure:capital_n_yz}
     \end{figure}
 
-	\begin{figure}[h]
+    \begin{figure}[ht]
+    	\centering
+    	\includegraphics[scale=0.33]{./figures/tau_yz_scaled.png}
+    	\caption{A greek "$ \uptau $"}
+    	\label{figure:tau_yz}
+    \end{figure}
+
+	\begin{figure}[ht]
 	    \centering
 	    \includegraphics[scale=0.22]{./figures/simulation_screenshot.png}
 	    \caption{Simulator, server and client in one picture}
