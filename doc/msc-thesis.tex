@@ -257,7 +257,7 @@ text width=3cm, draw=black, fill=orange!30]
     Here below there is a summary of the hardware specifications \autocite{manifoldMan}:
     \begin{itemize}
     	\item \textbf{Processors}: ARM Cortex-A15\footnote{32-bit quad-core processor with CPU clock rate up to 2.5 GHz}, low-power NVIDIA Kepler-based GeForce graphics processor, image-signal processor, ultra low-power audio processor 
-    	\item \textbf{RAM}: 2GB of DDR3L\footnote{The 'L' refers to the low-voltage standard of 1.35 V} memory
+    	\item \textbf{RAM}: 2GB of DDR3L\footnote{the 'L' refers to the low-voltage standard of 1.35 V} memory
     	\item \textbf{Storage}: 16GB eMMC 4.51
     	\item \textbf{Network}: 10/100/1000 BASE-T Ethernet controller
     	\item \textbf{Audio}: combo audio jack (mic/headphone)
@@ -350,7 +350,7 @@ text width=3cm, draw=black, fill=orange!30]
 		\item control the aircraft
 		\item retrieve information
 	\end{itemize}
-    The first task is about accessing the aircraft components and setting up the SDK. The second and third tasks can be performed by providing objects which are instances of a well-defined set of subclasses. For example, if we are interested in moving the drone, we will definitely use the \emph{Control} subclass. If, on the other hand, we are interested in taking a photo or retrieving telemetry data, we will use \emph{Camera} and \emph{Broadcast}\footnote{The \emph{Subscribe} class doesn't support the DJI Matrice 100} subclasses respectively.\\
+    The first task is about accessing the aircraft components and setting up the SDK. The second and third tasks can be performed by providing objects which are instances of a well-defined set of subclasses. For example, if we are interested in moving the drone, we will definitely use the \emph{Control} subclass. If, on the other hand, we are interested in taking a photo or retrieving telemetry data, we will use \emph{Camera} and \emph{Broadcast}\footnote{the \emph{Subscribe} class doesn't support the DJI Matrice 100} subclasses respectively.\\
     Another important aspect to consider is how the Onboard SDK interacts with the aircraft. Figure \ref{figure:osdk_layer_communication} provides an overall scheme collocating the SDK as an intermediate software layer between our high-level application and the UART\footnote{Universal Asynchronous Receiver-Transmitter} driver.
 	\begin{figure}[h]
 		\centering
@@ -370,7 +370,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\end{figure}
     This message marks the end of the handshake phase and carries some additional information that will be used by the server-side software. At this point the server replies by sending back to the client a message containing its own current status and if no errors occured, the two endpoints can start the real communication.
     \subsection{Exchange of data} \label{section:exchange_of_data}
-    Suppose the server is waiting to receive a command. The client can send a message containing the command to be executed by the drone. The server receives this message and immediately sends a notification to the client informing it that its status has just changed to \textit{"BUSY"}. At this point the server processes the command and sends the right instructions to the drone\footnote{Here the OSDK APIs come into play} which executes them and then lets the server prosecute its execution flow. In the meantime, the client remains stuck waiting for the server to complete the task. Once finished, the server changes its status to \textit{"READY"} and sends back a notification to unlock the client and allow it to go on with the next command.\\
+    Suppose the server is waiting to receive a command. The client can send a message containing the command to be executed by the drone. The server receives this message and immediately sends a notification to the client informing it that its status has just changed to \textit{"BUSY"}. At this point the server processes the command and sends the right instructions to the drone\footnote{here the OSDK APIs come into play} which executes them and then lets the server prosecute its execution flow. In the meantime, the client remains stuck waiting for the server to complete the task. Once finished, the server changes its status to \textit{"READY"} and sends back a notification to unlock the client and allow it to go on with the next command.\\
     This sequence of actions is shown in figure \ref{figure:client_server_exchange_data} and describes, albeit in a simplified way, how client and server communicate.
     \begin{figure}[h]
     	\centering
@@ -388,7 +388,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\subsubsection{"msgType"}
 	A string indicating the message type. The allowed values for this parameter are: "HANDSHAKE", "TAKE\_OFF", "MOUSE\_EVENT", "POSITION" and "LANDING".
 	\subsubsection{"flightMode"}
-	A string indicating the drone working surface orientation. The allowed values are "HORIZONTAL" and "VERTICAL". If we choose the first value, the drone moves on a surface parallel to the ground (x-y plane)\footnote{We use the NEU (North-East-Up) world coordinate system}. Otherwise, the drone describes a trajectory on a surface orthogonal to the ground (y-z plane).	
+	A string indicating the drone working surface orientation. The allowed values are "HORIZONTAL" and "VERTICAL". If we choose the first value, the drone moves on a surface parallel to the ground (x-y plane)\footnote{we use the NEU (North-East-Up) world coordinate system}. Otherwise, the drone describes a trajectory on a surface orthogonal to the ground (y-z plane).	
 	\subsubsection{"mouseLeftButton"}
 	A string describing some events concerning the GUI drawing area. The allowed values for this parameter are: "PRSD" (pressed) and "RLSD" (released). The first value can represent a left mouse button click event or a touch, depending on whether we use a mouse or we place a finger or a pen on the touch screen. The second one represents the corresponding release event. The "mouseLeftButton" field is present only if the "msgType" parameter is set with the "MOUSE\_EVENT" value.
 	\subsubsection{"scaleFactor"}
@@ -1761,7 +1761,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\subsubsection{JSON parser}
 	Given the constraints regarding the available storage space on the onboard computer, the choice of the JSON parser has fallen on the Jsmn library, created by Serge Zaitsev \autocite{jsmn}. This library is made of one single header file and doesn't need superfluous dependencies.
 	\subsection{Initial setup}
-	The initial part of the program includes the declaration of some global data structures. The most important ones are reported here below. The \textit{dataRcvd} struct stores the fields extracted from a TCP packet sent by the client. The \textit{currentCoords} field contains the last received coordinates, while \textit{previousCoords} stores the old ones. These two data structures allow to calculate the position offsets to be used with the OSDK APIs in order to move the drone. The \textit{takeOffFlag} variable is used within the code section assigned to take-off\footnote{a take-off operation consists of}.
+	The initial part of the program includes the declaration of some global data structures. The most important ones are reported here below. The \textit{dataRcvd} struct stores the fields extracted from a TCP packet sent by the client. The \textit{currentCoords} field contains the last received coordinates, while \textit{previousCoords} stores the old ones. These two data structures allow to calculate the position offsets to be used with the OSDK APIs in order to move the drone. The \textit{takeOffFlag} variable is used within the code section assigned to take-off\footnote{this variable is used to manage the two steps needed by a take-off operation, see subsection \ref{subsection:server_perform_action}}.
 	\begin{verbatim}
 	    /* Global variables */
 	
@@ -1932,7 +1932,7 @@ text width=3cm, draw=black, fill=orange!30]
     y_{world} = x_{qt}\\
     z_{world} = 0
     \end{numcases}
-    with constraints
+    with constraints\footnote{$\mathnormal{w_{d}}$ and $\mathnormal{h_{d}}$ are respectively the width and the height of the drawing area, expressed in pixels}
     \begin{numcases}{}
     x_{qt} \in [0, w_{d}]\\
     y_{qt} \in [0, h_{d}]
@@ -1986,7 +1986,7 @@ text width=3cm, draw=black, fill=orange!30]
     int tcp_send(int csk, char *buffer);
     \end{verbatim}
     The function arguments are the socket identifier and a string to be sent through a TCP connection. The return values are 1 on success and 0 on failure.
-	\subsection{Performing an action}
+	\subsection{Performing an action} \label{subsection:server_perform_action}
 	The actions to be carried out by the drone, according to the status of the server and the type of message received, are placed inside the while loop for data reception shown in subsection \ref{subsection:server_big_picture}. All these actions are performed using the OSDK APIs. Here below is shown the code structure for selecting an action.
 	\begin{verbatim}
 	    if(onboardState == READY) {
@@ -2053,8 +2053,7 @@ text width=3cm, draw=black, fill=orange!30]
 	The Scribbling Server can also be used in absence of the drone. It provides a functionality called \emph{Dummy Server} that simulates a communication with the onboard computer of the aircraft by performing actions through fake OSDK APIs. More details concerning the Scribbling Server and this functioning mode can be found in Appendix \ref{appendix:scribbling_server_sources}.
 	
 	\chapter{Experimental results}
-	Describe first a simple test, like the 2x2 square and then the tests done with the GUI.
-	
+	During the work related to this thesis, innumerable tests were performed with the help of the simulator. A basic battery of tests for position control and velocity control APIs is reported in Appendix \ref{appendix:osdk_tests}. The first section of this chapter shows some screenshots of the results achieved. In the second section, the drone behavior during a real flight test is briefly discussed.
 	\section{Simulations}
 	Show simulations using the different move methods.
 	\begin{figure}[ht]
@@ -2067,7 +2066,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{figure}[ht]
 		\centering
 		\includegraphics[scale=0.5]{./figures/amphora_yz_scaled.png}
-		\caption{An amphora}
+		\caption{A sort of amphora}
 		\label{figure:amphora_yz}
 	\end{figure}
 
@@ -4329,7 +4328,8 @@ text width=3cm, draw=black, fill=orange!30]
 	                                    dataRcvd.scaleFactor;
 	                            #else
 	                                sleep(1);
-	                                dataRcvd.previousCoords.z = 400;
+	                                dataRcvd.previousCoords.z = 
+	                                    dataRcvd.currentCoords.z;
 	                            #endif
 	                            dataRcvd.takeOffFlag = 1;
 	                        }
@@ -4875,12 +4875,12 @@ text width=3cm, draw=black, fill=orange!30]
 	\chapter{How to create a wireless access point with NetworkManager} \label{appendix:ad_hoc_network}
 	The configuration of a Wi-Fi access point on GNU/linux Ubuntu 14.04 requires the following steps \autocite{wifiAP}:
 	\begin{itemize}
-		\item Open the Dash\footnote{The start menu on the Unity desktop environment}, search for the \textit{Network} item and open it
+		\item Open the Dash\footnote{the start menu on the Unity desktop environment}, search for the \textit{Network} item and open it
 		\item Select the \textit{Wireless} voice and press on \textbf{Use as Hotspot}
 		\item At this point NetworkManger will start an AdHoc hotspot, stop it
 		\item Open the \textit{Network Connections} window by clicking on \textbf{Edit Connections} from the Network Indicator menu located at the top right of the screen
 		\item Select the \textit{Hotspot} voice in the \textit{Wi-Fi} section and click on \textbf{Edit}
-		\item Here it's possible to change the SSID\footnote{Service set ID}, if necessary
+		\item Here it's possible to change the SSID\footnote{Service Set ID}, if necessary
 		\item If we need to add some security to the network, we can open the \textit{Edit Connections} window again and set a WPA2 password in the \textit{Wi-Fi Security} section, otherwise we can leave the \textit{Security} parameter set to \textbf{none}.
 		\item Turn on the \textit{Automatically connect to this network when it is available} voice in the \textit{General} section and save the settings
 		\item Open a terminal and launch the following command:
@@ -5128,17 +5128,23 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{verbatim}
 	./scribbling_server foo.txt 0.0.0.0 5000
 	\end{verbatim}
+	\subsection{Simulation notes}
+    \begin{itemize}
+    	\item The initial height after a take-off can be set arbitrarily, regardless of the drone working surface orientation
+    	\item For a manual take-off simulation, the default initial height is set to 4 meters and cannot be changed
+    	\item In order to perform a manual landing simulation, you need to have your drone in air; then you have to disconnect the client, stop and rebuild the server with the \textit{mlanding} option, restart the server and finally reconnect the client.
+    \end{itemize}
 	
 	\phantomsection
 	\chapter{Preliminary steps required to run a flight simulation}
 	\label{appendix:pre_simulation_steps}
 	In this section we assume that all the cable connections have been made correctly. The following list shows the steps needed to run a simulation:
 	\begin{itemize}
-		\item Insert the battery\footnote{Be sure to check the battery charge level before} into the compartment situated under the drone frame
+		\item Insert the battery\footnote{be sure to check the battery charge level before} into the compartment situated under the drone frame
 		\item Turn on the screen connected via HDMI to the Manifold
 		\item Turn on the aircraft by making a quick pressure followed by a slower one (about 2 seconds) on the battery power button, wait for the sound signal and then turn on also the Manifold
 		\item Turn on the remote controller in the same way you turned on the aircraft and toggle the flight mode switch to \emph{F}
-		\item Once the operating system on the Manifold is ready, set the correct date and time\footnote{This operation is needed to avoid time mismatch related errors when compiling some source files}
+		\item Once the operating system on the Manifold is ready, set the correct date and time\footnote{this operation is needed to avoid time mismatch related errors when compiling some source files}
 		\item Connect the drone to the laptop assigned for simulations through a USB cable
 		\item Launch DJI Assistant 2 on that laptop and then launch the simulator from the appropriate section
 		\item Now, if you want to perform a simple manual simulation you only need to use the remote controller and see what happens on the simulation window
