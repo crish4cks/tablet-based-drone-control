@@ -398,7 +398,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\end{equation}
 	So, if we use a scale factor equal to 100 px/m, it means that a displacement of 100 pixels on the drawing area will correspond to a displacement of 1 meter in the real world. Obviously, this kind of conversion is performed on the server side.
 	\subsubsection{"x", "y" and "z"}
-	These fields are coordinates and contain a non-negative integer value representing the number of pixels with respect to the origin of a well-defined reference system for the drawing area.
+	These fields are coordinates and contain a non-negative integer value representing the number of pixels counted starting from the origin of a well-defined reference system for the drawing area.
 	\subsection{Message types}
 	We have just seen that the message type is defined by the "msgType" field. Here below are shown some pretty-print sample messages with some additional notes.
 	\subsubsection{"HANDSHAKE"}
@@ -626,8 +626,8 @@ text width=3cm, draw=black, fill=orange!30]
 	        // Failure   
 	    }
 	\end{verbatim}
-	The algorithm under the hood consists of implementing a basic receding horizon control on position. A while loop is used to change the drone position, update the remaining distance from the target point with respect to the current position and check if that remaining distance is lower than a given threshold. If this last condition is matched and no errors occur, the while loop ends and the function returns an \textit{ACK::SUCCESS}.\\
-	After some flight simulations I noticed that this function worked fine only when the aircraft was moved on the x-y plane, but it didn't work very well when moving on the y-z plane. In fact, in this last case, if we try to draw a figure using the client, the result on the simulator window will be the same figure, but "flattened" with respect to the z axis. This suggests that the z axis is treated as a separate case with respect to the other two axes. From a physical point of view it is reasonable, because a vertical movement requires a greater force than a horizontal one to counteract the force of gravity.\\
+	The algorithm under the hood consists of implementing a basic receding horizon control on position. A while loop is used to change the drone position, update the remaining distance from the target point compared to the current position and check if that remaining distance is lower than a given threshold. If this last condition is matched and no errors occur, the while loop ends and the function returns an \textit{ACK::SUCCESS}.\\
+	After some flight simulations I noticed that this function worked fine only when the aircraft was moved on the x-y plane, but it didn't work very well when moving on the y-z plane. In fact, in this last case, if we try to draw a figure using the client, the result on the simulator window will be the same figure, but "flattened" compared to the z axis. This suggests that the z axis is treated as a separate case with respect to the other two axes. From a physical point of view it is reasonable, because a vertical movement requires a greater force than a horizontal one to counteract the force of gravity.\\
 	In order to try to solve this issue, I modified the vanilla source code of flight\_control\_sample.hpp and flight\_control\_sample.cpp by adding a new function to control the drone velocity. I temporary called it \emph{moveByPositionOffset}\footnote{a source code listing is shown in Appendix \ref{appendix:osdk_tests}} and renamed the orginal one to \emph{moveByPositionOffsetOrig}, since their main structure is mostly the same. 
 	\section{Telemetry data}
 	The DJI Matrice 100 integrates a telemetry system able to provide real-time sensors measurements and send back status data using a broadcast mechanism. This kind of communication system sends data packets at a preconfigured frequency\footnote{see section \ref{section:dji_assistant}, figure \ref{figure:dji_assistant_2_6}}.
@@ -704,7 +704,7 @@ text width=3cm, draw=black, fill=orange!30]
     	\item in the middle, a symbol indicating the drone working surface orientation
     	\item on the left end, a sort of LED showing the current server status.
     \end{itemize}
-    The drone working surface can be parallel (\textbf{[x-y]}) or orthogonal (\textbf{[y-z]}) with respect to the ground. The LED indicator becomes \textcolor{green}{green} when the server is waiting for a command, \textcolor{red}{red} when the server is busy and emits a \textcolor{myyellow}{yellow} blinking light if an error occurs. As you can easily guess, the server status and the aircraft state are linked to each other.
+    The drone working surface can be parallel (\textbf{[x-y]}) or orthogonal (\textbf{[y-z]}) compared to the ground. The LED indicator becomes \textcolor{green}{green} when the server is waiting for a command, \textcolor{red}{red} when the server is busy and emits a \textcolor{myyellow}{yellow} blinking light if an error occurs. As you can easily guess, the server status and the aircraft state are linked to each other.
 	\subsection{Network settings} \label{subsection:network_settings_window}
 	The \emph{Network Settings} window can be opened by clicking on the \emph{Options} item of the top menu bar: \textit{\underline{O}ptions} $\rightarrow$ \textit{\underline{N}etwork \underline{S}ettings...}\\
 	Regarding the server, also known as Scribbling Server, we can configure the IP address, the TCP port and the scale factor. On the client side, the only parameter to be set is the cursor sampling factor. This value defines the amount of points to be transmitted to the server for a given displacement of the cursor on the drawing area. For example, if we set it to 5, it means that while we are tracing a trajectory on our drawing area, only one point every five is sent to the server. This is very important because allows, in some way, to modulate the communication overhead between the two endpoints.
@@ -953,7 +953,7 @@ text width=3cm, draw=black, fill=orange!30]
     This setter sets the desired drone initial height after a take-off.
     
     %\newpage 
-	\subsection{The ScribbleArea class}
+	\subsection{The ScribbleArea class} \label{subsection:scribble_area_class}
 	We can state that the ScribbleArea class is the heart of the application because it handles all the mouse events on the drawing area and sends the corresponding data to the server. This class is the result of a certain number of additional integrations to the original version\footnote{the original version is part of the Qt Scribble Example}, therefore only those functionalities will be described in the following.
 	\begin{figure}[h]
 		\centering
@@ -992,7 +992,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{verbatim}
 	    pair<int,int> getLastPoint() const;
 	\end{verbatim}
-	This method returns a pair structure of integer values representing the current position of the cursor\footnote{coordinates expressed in pixels} with respect to the reference system of the drawing area.
+	This method returns a pair structure of integer values representing the current position of the cursor\footnote{coordinates expressed in pixels} compared to the reference system of the drawing area.
 	\subsubsection{getConnState()}
 	\begin{verbatim}
 	    int getConnState() const;
@@ -1169,7 +1169,7 @@ text width=3cm, draw=black, fill=orange!30]
     x_{qt} \in [0, w_{d}]\\
     y_{qt} \in [0, h_{d}]
     \end{numcases}
-    where $\mathnormal{w_{d}}$ and $\mathnormal{h_{d}}$ are respectively the width and the height of the drawing area, while $\mathnormal{h_{i}}$ represents the initial height after a take-off\footnote{all these quantities are expressed in pixels}.\\ For consistency's sake, we can suppose to add a $z_{qt}$ axis having an outgoing orientation with respect to the sheet, so that 
+    where $\mathnormal{w_{d}}$ and $\mathnormal{h_{d}}$ are respectively the width and the height of the drawing area, while $\mathnormal{h_{i}}$ represents the initial height after a take-off\footnote{all these quantities are expressed in pixels}.\\ For consistency's sake, we can suppose to add a $z_{qt}$ axis having an outgoing orientation compared to the sheet, so that 
     \begin{numcases}{}
     x_{world} = -z_{qt}\\
     y_{world} = x_{qt}\\
@@ -1879,7 +1879,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\end{verbatim}
 	This function accepts a string containing a JSON object as input argument and returns 1 on success, 0 in case of failure.
 	\subsection{Coordinate transformation}
-	The coordinate transformation section is represented by the following code portion:
+	The coordinate transformation section is represented by the following code snippet:
 	\begin{verbatim}
 	    // Coordinate transformation from pixels to meters 
 	    if(strcmp(dataRcvd.flightMode, "VERTICAL") == 0) {    // y-z plane
@@ -1902,6 +1902,7 @@ text width=3cm, draw=black, fill=orange!30]
 	    }
 	\end{verbatim}
 	\subsubsection{x-y plane}
+	Figure \ref{figure:x_y_reference} shows the coordinate system change for the x-y plane.
 	\begin{figure}[ht]
 		\centering
 	    \begin{tikzpicture}	
@@ -1925,7 +1926,7 @@ text width=3cm, draw=black, fill=orange!30]
 	    \caption{The Qt coordinate system (on left) and the world reference system (on right)}
 	    \label{figure:x_y_reference}
 	\end{figure}
-    Abbiamo una rotazione di 90 gradi in senso antiorario del sistema di riferimento attorno all'asse z.
+    Similarly to what we have seen for the client in subsection \ref{subsection:scribble_area_class}, we can write the relations between the Qt coordinate system and the one representing the physical world. We have:
     \begin{numcases}{}
     x_{world} = -y_{qt}\\
     y_{world} = x_{qt}\\
@@ -1936,13 +1937,13 @@ text width=3cm, draw=black, fill=orange!30]
     x_{qt} \in [0, w_{d}]\\
     y_{qt} \in [0, h_{d}]
     \end{numcases}
-    For consistency's sake...
+    For consistency’s sake, we can suppose to add a $z_{qt}$ axis having an outgoing orientation compared to the sheet, so that
     \begin{numcases}{}
     x_{world} = -y_{qt}\\
     y_{world} = x_{qt}\\
     z_{world} = z_{qt}
     \end{numcases}
-    Using matrix algebra we obtain:
+    Using matrix notation, we get:
     \begin{equation}
     \begin{bmatrix}
     	x_{world}\\
@@ -1960,6 +1961,7 @@ text width=3cm, draw=black, fill=orange!30]
     	z_{qt}
     \end{bmatrix}
     \end{equation}
+    We can now rewrite the last equation in a more compact way:
     \begin{equation}
     \mathbf{d} = \mathcal{T} \mathbf{q}
     \end{equation}
@@ -2646,7 +2648,7 @@ text width=3cm, draw=black, fill=orange!30]
 	}
 	
 	// Returns the coordinates in pixels of the current position of the cursor
-	// with respect to the drawing area
+	// compared to the drawing area
 	pair<int,int> ScribbleArea::getLastPoint() const {
 	    pair<int,int> lastPoint;
 	
@@ -4960,7 +4962,7 @@ text width=3cm, draw=black, fill=orange!30]
     \begin{verbatim}
     mkdir ~/Onboard-SDK-3.9.0/sample/platform/linux/scribbling_server
     \end{verbatim}
-    Then, we must modify the CMakeLists.txt file located at the upper level with respect to our project directory. In particular we have to add the following line immediately after the already existing block of \emph{"add\_subdirectory(...)"} lines:
+    Then, we must modify the CMakeLists.txt file located at the upper level compared to our project directory. In particular we have to add the following line immediately after the already existing block of \emph{"add\_subdirectory(...)"} lines:
     \begin{verbatim}
     add_subdirectory(scribbling_server)
     \end{verbatim}
