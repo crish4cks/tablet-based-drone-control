@@ -466,7 +466,8 @@ int server_handler (int csk, char *ip_addr, int port) {
                                 dataRcvd.previousCoords.z = currentBroadcastGP.height * dataRcvd.scaleFactor;
                             #else
 			        sleep(1);
-                                dataRcvd.previousCoords.z = 400;
+                                //dataRcvd.previousCoords.z = 400;
+				dataRcvd.previousCoords.z = dataRcvd.currentCoords.z;
                            #endif
                            dataRcvd.takeOffFlag = 1;
 			}
