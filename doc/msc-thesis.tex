@@ -2055,7 +2055,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\chapter{Experimental results}
 	During the work related to this thesis, innumerable tests were performed with the help of the simulator. A basic battery of tests for position control and velocity control APIs is reported in Appendix \ref{appendix:osdk_tests}. The first section of this chapter shows some screenshots of the results achieved. In the second section, the drone behavior during a real flight test is briefly discussed.
 	\section{Simulations}
-	Show simulations using the different move methods.
+	Show simulations using the different move methods. While on x-y the two methods show comparable results, on the y-z plane the velocity control works better.
 	\begin{figure}[ht]
 		\centering
 		\includegraphics[scale=0.22]{./figures/simulation_screenshot.png}
@@ -5086,7 +5086,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\section{Dummy Server}
 	The building procedure for the Dummy Server requires the same sources used with the Scribbling Server, since its binary is obtained by performing the conditional compilation on the \textbf{scribbling\_server.cpp} file.\\
 	The only difference from the previous section is that now we are going to use a simple Makefile to compile the sources. This means that all the operations can be done inside our project directory, without touching anything else.\\
-	The Makefile showed here below\footnote{Don't forget the tabulation characters required by the Makefile syntax!}, allows to choose between three types of compilation:
+	The Makefile showed here below\footnote{don't forget the tabulation characters required by the Makefile syntax!}, allows to choose between three types of compilation:
 	\begin{itemize}
 		\item standard compilation, using the \emph{'make'} command
 		\item manual take-off simulation, using the \emph{'make mtakeoff'} command
