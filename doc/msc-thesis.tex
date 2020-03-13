@@ -2104,12 +2104,12 @@ text width=3cm, draw=black, fill=orange!30]
 
     	
 	\section{Flight tests}
-	I can state that, in general, the flight tests demonstrated the correct functioning of client and server. The OSDK APIs for position control worked discreetly, while the ones related to velocity control didn't work as well. In this last case, move actions failed with a flight timeout error reported by the \textit{moveByPositionOffset(...)} function. Moreover, there were some quirks concerning the drone that need to be examined in depth. I refer to random self-rotations on the z axis during movements and sporadic circular drifts when the remote controller is set on \textit{F-Mode}. After a quick search on the web, I noticed that similar issues were observed also from other people.
+	I can state that, in general, the flight tests demonstrated the correct functioning of client and server. The OSDK APIs for position control worked discreetly, even if a discrepancy with respect to the results obtained with the simulator can be noticed. The APIs related to velocity control didn't work as well. In this last case, move actions failed with a flight timeout error reported by the \textit{moveByPositionOffset(...)} function. Moreover, there were some quirks concerning the drone that need to be examined in depth. I refer to random self-rotations on the z axis during movements and sporadic circular drifts when the remote controller is set on \textit{F-Mode}. After a quick search on the web, I noticed that similar issues were observed also from other people.
 	
 	\newpage
 	\phantomsection
 	\chapter{Final remarks}
-	The main objective of this thesis was to develop a software system consisting of a client and a server to control the movements of a drone via a portable device, such as a laptop or a tablet. The tests highlighted in the previous chapter demonstrated the correct functioning of the software. However, some issues related to the incorrect behavior of some of the OSDK APIs remain pending. In particular, the velocity control APIs need further study in order to attempt to resolve flight test problems. The same drone, on some occasions, behaved abnormally, even in the absence of commands sent by the user. In this regard, I believe the manufacturer should make more efforts to provide better documentation and support for developers.
+	The main objective of this thesis was to develop a software system consisting of a client and a server to control the movements of a drone via a portable device, such as a laptop or a tablet. The tests highlighted in the previous chapter demonstrated the correct functioning of the software. However, some issues related to the incorrect behavior of some of the OSDK APIs remain pending. In particular, the velocity control APIs need a further study in order to attempt to resolve flight test problems. The same drone, on some occasions, behaved abnormally, even in the absence of commands sent by the user. As a matter of fact, there was a mismatch between the simulator results and those obtained from a real flight test. In this regard, I believe the manufacturer should make more efforts to provide better documentation and support for developers.
 	
 		
 	\newpage
@@ -2123,10 +2123,12 @@ text width=3cm, draw=black, fill=orange!30]
 	\phantomsection
 	\addcontentsline{toc}{chapter}{Acknowledgments}
 	\chapter*{\centering Acknowledgments}
-	[TODO]
+	First of all, I would like to thank my supervisor Prof. Pier Luca Montessoro, for giving me the opportunity to live this experience, for his willingness and for the valuable advices he gave me during the development of the thesis project.\\ \\
+	I would also like to thank Giovanni Bortolin for all the time he dedicated to me while using the hardware development platform.\\ \\
+	Last but not the least, I would like to thank my parents and my brother for always supporting me. Without them, I would not have reached this very important landmark.
+	
 	
 	\appendix
-	
 	\chapter{Scribbling Client source code listings} \label{appendix:scribbling_client_sources}
 	\begin{lstlisting}[language=C++, caption=aircraft\_settings.h]
  /*
