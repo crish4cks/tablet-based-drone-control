@@ -529,7 +529,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\end{table}
 	
 	\chapter{Onboard SDK APIs} \label{chapter:osdk}
-	This chapter describes the subset of APIs integrated into the server-side application executed on the onboard computer \autocite{osdkAPIs}. This subset of APIs involves control actions and functions for retrieving feedback data from the drone. As we will see shortly, the use of these functionalities requires a basic initial setup and the control authority on the aircraft.
+	This chapter describes the subset of APIs integrated into the server-side application executed on the onboard computer \autocite{osdkAPIs}. This subset of APIs involves control actions and functions for retrieving feedback data from the drone. As we will see shortly, the use of these functionalities requires a basic initial setup and the control authority over the aircraft.
 	\section{Initial setup}
 	The setup procedure involves several phases:
 	\begin{itemize}
@@ -579,7 +579,7 @@ text width=3cm, draw=black, fill=orange!30]
 	The Onboard SDK provides some helpful additions\footnote{the sources are located in "Onboard-SDK/sample/platform/linux/flight-control/"} to the core APIs to try to simplify the drone control operations. These functions are built on top of \emph{Control}, \emph{Broadcast} and \emph{Subscription} classes.
 	\subsection{Take-off}
 	The take-off phase consists of arming the motors and bringing the drone to a fixed height of about 1,1 meters from the ground.\\
-	These operations are performed by the \emph{monitoredTakeOff} function:
+	These operations are performed by the \emph{monitoredTakeOff(...)} function:
 	\begin{verbatim}
 	    bool monitoredTakeoff(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
 	\end{verbatim}
@@ -593,7 +593,7 @@ text width=3cm, draw=black, fill=orange!30]
 	    }
 	\end{verbatim}
 	\subsection{Landing}
-	The landing phase allows the drone to move vertically downwards until it reaches the ground. Once this is done, the motors are disarmed. These operations are performed by the \emph{monitoredLanding} function:
+	The landing phase allows the drone to move vertically downwards until it reaches the ground. Once this is done, the motors are disarmed. These operations are performed by the \emph{monitoredLanding(...)} function:
 	\begin{verbatim}
 	    bool monitoredLanding(DJI::OSDK::Vehicle* vehiclePtr, int timeout = 1);
 	\end{verbatim}
@@ -607,7 +607,7 @@ text width=3cm, draw=black, fill=orange!30]
 	    }
 	\end{verbatim}
 	\subsection{Move}
-	The OSDK provides a function called \emph{moveByPositionOffset} whose aim is to move the drone from one point to another according to the coordinate offsets passed as arguments\footnote{offsets are relative displacements expressed in meters}. This function controls the position of the drone and, at the same time, obtains a feedback on its position by using the telemetry. The prototype is shown here below:
+	The OSDK provides a function called \emph{moveByPositionOffset(...)} whose aim is to move the drone from one point to another according to the coordinate offsets passed as arguments\footnote{offsets are relative displacements expressed in meters}. This function controls the position of the drone and, at the same time, obtains a feedback on its position by using the telemetry. The prototype is shown here below:
 	\begin{verbatim}
 	    bool moveByPositionOffset(Vehicle *vehiclePtr, 
 	                              float xOffsetDesired,
@@ -629,11 +629,11 @@ text width=3cm, draw=black, fill=orange!30]
 	\end{verbatim}
 	The algorithm under the hood consists of implementing a basic receding horizon control on position. A while loop is used to change the drone position, update the remaining distance from the target point compared to the current position and check if that remaining distance is lower than a given threshold. If this last condition is matched and no errors occur, the while loop ends and the function returns an \textit{ACK::SUCCESS}.\\
 	After some flight simulations I noticed that this function worked fine only when the aircraft was moved on the x-y plane, but it didn't work very well when moving on the y-z plane. In fact, in this last case, if we try to draw a figure using the client, the result on the simulator window will be the same figure, but "flattened" compared to the z axis. This suggests that the z axis is treated as a separate case with respect to the other two axes. From a physical point of view it is reasonable, because a vertical movement requires a greater force than a horizontal one to counteract the force of gravity.\\
-	In order to try to solve this issue, I modified the vanilla source code of flight\_control\_sample.hpp and flight\_control\_sample.cpp by adding a new function to control the drone velocity. I temporary called it \emph{moveByPositionOffset}\footnote{a source code listing is shown in Appendix \ref{appendix:osdk_tests}} and renamed the orginal one to \emph{moveByPositionOffsetOrig}, since their main structure is mostly the same. 
+	In order to try to solve this issue, I modified the vanilla source code of flight\_control\_sample.hpp and flight\_control\_sample.cpp by adding a new function to control the drone velocity. I temporary called it \emph{moveByPositionOffset(...)}\footnote{a source code listing is shown in Appendix \ref{appendix:osdk_tests}} and renamed the orginal one to \emph{moveByPositionOffsetOrig(...)}, since their main structure is mostly the same. 
 	\section{Telemetry data}
 	The DJI Matrice 100 integrates a telemetry system able to provide real-time sensors measurements and send back status data using a broadcast mechanism. This kind of communication system sends data packets at a preconfigured frequency\footnote{see section \ref{section:dji_assistant}, figure \ref{figure:dji_assistant_2_6}}.
 	\subsection{Current position}
-	Let's say we want to know the current position and the height of our aircraft. These information can be obtained by using the \emph{getGlobalPosition} method:
+	Let's say we want to know the current position and the height of our aircraft. These information can be obtained by using the \emph{getGlobalPosition()} method:
 	\begin{verbatim}
 	    Telemetry::GlobalPosition DataBroadcast::getGlobalPosition();
 	\end{verbatim}
@@ -650,7 +650,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\end{verbatim}
 	Latitude and longitude are expressed in radians, the height in meters.
 	\subsection{Flight status}
-	Another interesting feature is the possibility to know the drone flight status. This is very important because it enables the synchronization of the server state machine when we switch from manual control to API mode and vice versa, as we will see in chapter \ref{chapter:scribbling_server}. We can obtain the current flight status of our aircraft by using the \emph{getStatus} method:
+	Another interesting feature is the possibility to know the drone flight status. This is very important because it enables the synchronization of the server state machine when we switch from manual control to API mode and vice versa, as we will see in chapter \ref{chapter:scribbling_server}. We can obtain the current flight status of our aircraft by using the \emph{getStatus()} method:
 	\begin{verbatim}
 	    Telemetry::Status DataBroadcast::getStatus();
 	\end{verbatim}
@@ -701,7 +701,7 @@ text width=3cm, draw=black, fill=orange!30]
     The menu bar allows the user to change some settings concerning the drawing area, access the network and aircraft configuration windows and perform actions such as, for example, take-off and landing.
     In the status bar, positioned immediately below, there are three indicators:
     \begin{itemize}
-    	\item on the right end, a coloured string indicating the connection status with the server
+    	\item on the right end, a colored string indicating the connection status with the server
     	\item in the middle, a symbol indicating the drone working surface orientation
     	\item on the left end, a sort of LED showing the current server status.
     \end{itemize}
@@ -1545,11 +1545,11 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{verbatim}
 	    void updateOnboardStatusLed(int statusCode);
 	\end{verbatim}
-	This slot is triggered by the \textit{onboardStatusChanged} signal defined within the \textit{ScribbleArea} class. It changes the colour of the server status LED according to a non-negative integer value carried by the signal:
+	This slot is triggered by the \textit{onboardStatusChanged} signal defined within the \textit{ScribbleArea} class. It changes the color of the server status LED according to a non-negative integer value carried by the signal:
 	\begin{itemize}
-		\item \textit{statusCode} = 0 or \textit{statusCode} = 1 $\implies$ LED colour = \textcolor{green}{green}
-		\item \textit{statusCode} = 2 $\implies$ LED colour = \textcolor{red}{red}
-		\item \textit{statusCode} = 3 $\implies$ LED colour = \textcolor{myyellow}{blinking yellow}\footnote{a timer is activated and the \textit{blinkOnError()} method is called every 1000 milliseconds}.
+		\item \textit{statusCode} = 0 or \textit{statusCode} = 1 $\implies$ LED color = \textcolor{green}{green}
+		\item \textit{statusCode} = 2 $\implies$ LED color = \textcolor{red}{red}
+		\item \textit{statusCode} = 3 $\implies$ LED color = \textcolor{myyellow}{blinking yellow}\footnote{a timer is activated and the \textit{blinkOnError()} method is called every 1000 milliseconds}.
 	\end{itemize}
 	\subsubsection{enableAircraftActions(...)}
 	\begin{verbatim}
@@ -1571,7 +1571,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{verbatim}
 	    void blinkOnError();
 	\end{verbatim}
-	This slot changes the colour of the server status LED and executes its own code at intervals of one second when a \textit{QTimer} object sends a timeout signal. The code of this method starts to be executed when the \textit{updateOnboardStatusLed(...)} slot is triggered with \textit{statusCode} = 3.
+	This slot changes the color of the server status LED and executes its own code at intervals of one second when a \textit{QTimer} object sends a timeout signal. The code of this method starts to be executed when the \textit{updateOnboardStatusLed(...)} slot is triggered with \textit{statusCode} = 3.
 	% Private
 	\subsubsection{saveSettings()}
 	\begin{verbatim}
@@ -1610,7 +1610,7 @@ text width=3cm, draw=black, fill=orange!30]
 	    void createActions();
 	    void createMenus();
 	\end{verbatim}
-	Some of the slots described above are connected to objects of type \textit{QAction} whom, in turn, are added to an object of type \textit{QMenu}\footnote{a slot is connected to a signal coming from an action linked to a menu item}.
+	Some of the slots described above are connected to objects of type \textit{QAction} which, in turn, are added to an object of type \textit{QMenu}\footnote{a slot is connected to a signal coming from an action linked to a menu item}.
 	For example, in order to implement the \textit{Connect} menu action we need to add the following lines within the \textit{createActions()} method:
 	\begin{verbatim}
 	    connectAct = new QAction(tr("&Connect"), this);
@@ -1637,10 +1637,10 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{itemize}
 		\item the automatic detection of manual take-off and landing operations
 		\item real-time logging functionalities
-		\item a platform agnostic fake server to simulate the communication with the client, without the need to have the drone.
+		\item a platform agnostic fake server to simulate the communication with the client, without the need of the drone.
 	\end{itemize}
 	\section{Processing flow}
-	Figure \ref{figure:server_processing_flow} shows a flowchart representing the algorithm underlying the server functioning. The branch on the left includes a declaration and initialization section of some global variables and the instructions contained in the main function of the source code. Here, the really important tasks to be executed are the setup of the OSDK and the TCP server startup. Once the TCP server is active, the processing flow involves only the right side of the flowchart. When the client connects, the program obtains the control authority on the aircraft, completes the handshake phase, updates the server status according to the current drone flying status, and sends the updated status back to the client.
+	Figure \ref{figure:server_processing_flow} shows a flowchart representing the server underlying algorithm. The branch on the left includes a declaration and initialization section of some global variables and the instructions contained in the main function of the source code. Here, the really important tasks to be executed are the setup of the OSDK and the TCP server startup. Once the TCP server is active, the processing flow involves only the right side of the flowchart. When the client connects, the program obtains the control authority over the aircraft, completes the handshake phase, updates the server status according to the current drone flying status and sends the updated status back to the client.
 	\begin{figure}[h]
 		\centering
 	    \begin{tikzpicture}[node distance=2cm, scale=0.5, every node/.style={transform shape}]
@@ -1705,9 +1705,9 @@ text width=3cm, draw=black, fill=orange!30]
 	    \caption{The Scribbling Server processing flow diagram}
 	    \label{figure:server_processing_flow}
 	\end{figure}
-	At this point, if the client disconnects, the control authority is released and the program waits for a new incoming connection. Otherwise, if the client sends new data, the program parses the payload of the received packet to extract the various fields, performs a coordinate transformation\footnote{this step is always performed, but in some cases it is not necessary (e.g., if a landing command occurs)}, changes the server status to "BUSY"\footnote{server states are described in section \ref{section:scribbling_server_states}} and sends back a notification to disable all actions on the the client drawing area. Then, the drone receives instructions concerning an action to be performed and, once finished, the program proceeds to the server status update and the client notification. If during some operations an error occurs, the server state changes to "ERROR" and an error message, with the corresponding details, is sent to the client. In this case the server program stalls and needs to be restarted.
+	At this point, if the client disconnects, the control authority is released and the program waits for a new incoming connection. Otherwise, if the client sends new data, the program parses the payload of the received packet to extract the various fields, performs a coordinate transformation\footnote{this step is always performed, but in some cases it is not necessary (e.g., if a landing command occurs)}, changes the server status to "BUSY"\footnote{server states are described in section \ref{section:scribbling_server_states}} and sends back a notification to disable all actions on the the client drawing area. Then, the drone receives instructions concerning an action to be performed and, once finished, the program proceeds to server status update and client notification. If during some operations an error occurs, the server state changes to "ERROR" and an error message, with the corresponding details, is sent to the client. In this case the server program stalls and needs to be restarted.
 	\section{The state machine} \label{section:scribbling_server_states}
-	The Scribbling Server logic is governed by a state machine made up of four states (figure \ref{figure:scribbling_server_state_machine}). Table \ref{table:server_states_description} shows the state IDs and their corresponding description. Suppose we start from the INIT state with the drone on the ground. In order to perform a take-off operation we send the corresponding command to the server. We then go to the "BUSY" state and wait for the drone to complete the task. Once completed, we move to the "READY" state and wait for the next command. If we now want to make the drone move, we go from "READY" to "BUSY" and then we fall back again within the "READY" state.	
+	The Scribbling Server logic is governed by a state machine made up of four states (figure \ref{figure:scribbling_server_state_machine}). Table \ref{table:server_states_description} shows the state IDs and their corresponding description. Suppose we start from the INIT state (drone on the ground). In order to perform a take-off operation we send the corresponding command to the server. We then go to the "BUSY" state and wait for the drone to complete the task. Once completed, we move to the "READY" state and wait for the next command. If we now want to make the drone move, we go from "READY" to "BUSY" and then we fall back again within the "READY" state.	
 		\begin{figure}[ht]
 		\centering
 		\begin{tikzpicture}[->, >= stealth', node distance = 5cm,
@@ -1762,7 +1762,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\subsubsection{JSON parser}
 	Given the constraints regarding the available storage space on the onboard computer, the choice of the JSON parser has fallen on the Jsmn library, created by Serge Zaitsev \autocite{jsmn}. This library is made of one single header file and doesn't need superfluous dependencies.
 	\subsection{Initial setup}
-	The initial part of the program includes the declaration of some global data structures. The most important ones are reported here below. The \textit{dataRcvd} struct stores the fields extracted from a TCP packet sent by the client. The \textit{currentCoords} field contains the last received coordinates, while \textit{previousCoords} stores the old ones. These two data structures allow to calculate the position offsets to be used with the OSDK APIs in order to move the drone. The \textit{takeOffFlag} variable is used within the code section assigned to take-off\footnote{this variable is used to manage the two steps needed by a take-off operation, see subsection \ref{subsection:server_perform_action}}.
+	The initial part of the program includes the declaration of some global data structures. The most important ones are reported here below. The \textit{dataRcvd} struct stores the fields extracted from a TCP packet sent by the client. The \textit{currentCoords} field contains the last received coordinates, while \textit{previousCoords} stores the previous ones. These two data structures allow to calculate the position offsets to be used with the OSDK APIs in order to move the drone. The \textit{takeOffFlag} variable is used within the code section assigned to take-off\footnote{this variable is used to manage the two steps needed by a take-off operation, see subsection \ref{subsection:server_perform_action}}.
 	\begin{verbatim}
 	    /* Global variables */
 	
@@ -2104,12 +2104,12 @@ text width=3cm, draw=black, fill=orange!30]
 
     	
 	\section{Flight tests}
-	I can state that, in general, the flight tests demonstrated the correct functioning of client and server. The OSDK APIs for position control worked discreetly, even if a discrepancy with respect to the results obtained with the simulator can be noticed. The APIs related to velocity control didn't work as well. In this last case, move actions failed with a flight timeout error reported by the \textit{moveByPositionOffset(...)} function. Moreover, there were some quirks concerning the drone that need to be examined in depth. I refer to random self-rotations on the z axis during movements and sporadic circular drifts when the remote controller is set on \textit{F-Mode}. After a quick search on the web, I noticed that similar issues were observed also from other people.
+	I can state that, in general, the flight tests demonstrated the correct functioning of client and server. The OSDK APIs for position control worked discreetly, even if a discrepancy with respect to the results obtained with the simulator can be noticed. The APIs related to velocity control didn't work as well as intended. In this last case, move actions failed with a flight timeout error reported by the \textit{moveByPositionOffset(...)} function. Moreover, there were some quirks concerning the drone that need to be examined in depth. I refer to random self-rotations on the z axis during movements and sporadic circular drifts when the remote controller is set on \textit{F-Mode}. After a quick search on the web, I noticed that similar issues were also observed from other people.
 	
 	\newpage
 	\phantomsection
 	\chapter{Final remarks}
-	The main objective of this thesis was to develop a software system consisting of a client and a server to control the movements of a drone via a portable device, such as a laptop or a tablet. The tests highlighted in the previous chapter demonstrated the correct functioning of the software. However, some issues related to the incorrect behavior of some of the OSDK APIs remain pending. In particular, the velocity control APIs need a further study in order to attempt to resolve flight test problems. The same drone, on some occasions, behaved abnormally, even in the absence of commands sent by the user. As a matter of fact, there was a mismatch between the simulator results and those obtained from a real flight test. In this regard, I believe the manufacturer should make more efforts to provide better documentation and support for developers.
+	The main objective of this thesis was to develop a software system consisting of a client and a server to control the movements of a drone via a portable device, such as a laptop or a tablet. The tests highlighted in the previous chapter demonstrated the correct functioning of the software. However, some issues related to the incorrect behavior of some of the OSDK APIs remain pending. In particular, the velocity control APIs need a further study in order to attempt to resolve flight test problems. The same drone, on some occasions, behaved abnormally, even in the absence of commands sent by the user. As a matter of fact, there was a mismatch between the simulator results and those obtained from a real flight test. In regards to this, I believe the manufacturer should make more efforts to provide better documentation and support for developers.
 	
 		
 	\newpage
@@ -4550,7 +4550,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\end{lstlisting}
 	
 	\chapter{Source code of some tests with the OSDK} \label{appendix:osdk_tests}
-	Here below is shown a modified version of the \emph{moveByPositionOffset} function which may be used to pilot the drone via velocity control. The code portions concerning aircrafts other than the M100 have been removed.
+	Here below is shown a modified version of the \emph{moveByPositionOffset(...)} function which may be used to pilot the drone via velocity control. The code portions concerning aircrafts other than the M100 have been removed.
 	\begin{lstlisting}[language=C++, caption=moveByPositionOffset (velocity control)]
 	bool moveByPositionOffset(Vehicle *vehicle, float xOffsetDesired,
 	                         float yOffsetDesired, float zOffsetDesired,
@@ -4727,7 +4727,7 @@ text width=3cm, draw=black, fill=orange!30]
 	    return ACK::SUCCESS;
 	}
 	\end{lstlisting}
-	The following listings show two examples on how to pilot the drone respectively through position control and velocity control. These files can be placed into the "flight\_control" subdirectory of the OSDK source code tree. Before to start the compilation procedure we must rename one of these files to "main.cpp".  
+	The following listings show two examples on how to pilot the drone respectively through position control and velocity control. These files can be placed into the "flight\_control" subdirectory of the OSDK source code tree. Before starting the compilation procedure we must rename one of these files to "main.cpp".  
 	\begin{lstlisting}[language=C++, caption=main\_position\_ctrl.cpp]
 	#include "flight_control_sample.hpp"
 	#include "flight_sample.hpp"
@@ -4984,7 +4984,7 @@ text width=3cm, draw=black, fill=orange!30]
     \end{itemize}
     
     \chapter{How to build Scribbling Client, Scribbling Server and the Dummy Server from sources}
-    Here below I describe the steps needed to build client and server from sources. Bear in mind that the procedures covered on these sections have been tested and used only on Linux operating systems. To be more precise, the Scribbling Client and the Dummy server could be ported also on other operating systems like Microsoft Windows, for example. Conversely, the Scribbling Server makes use of some OSDK APIs which are intended only for Linux systems.
+    Here below I describe the steps needed to build client and server from sources. Bear in mind that the procedures covered on these sections have been tested and used only on Linux operating systems. To be more precise, the Scribbling Client and the Dummy server can be ported also on other operating systems like Microsoft Windows, for example. Conversely, the Scribbling Server makes use of some OSDK APIs which are intended only for Linux systems.
     \section{Scribbling Client} \label{appendix:build_scribbling_client}
     In order to build the client it is necessary to have previously installed the Qt 5 library. A version greater than or equal to the 5.9.6 should be fine for this purpose.\\
     First of all, if not present, create a project file called \textbf{scribbling\_client.pro} with the following content:
