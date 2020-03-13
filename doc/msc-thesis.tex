@@ -2067,7 +2067,7 @@ text width=3cm, draw=black, fill=orange!30]
      In both cases, the more our hand maintains a constant speed while describing a trajectory with small shifts, the better is the quality of the shape drawn by the aircraft. Here below and on the following pages are shown some simulations results.
 	\begin{figure}[H]
 		\centering
-		\includegraphics[scale=0.5]{./figures/amphora_yz_scaled.png}
+		\includegraphics[scale=0.55]{./figures/amphora_yz_scaled.png}
 		\caption{A sort of amphora (y-z)}
 		\label{figure:amphora_yz}
 	\end{figure}
@@ -2104,12 +2104,13 @@ text width=3cm, draw=black, fill=orange!30]
 
     	
 	\section{Flight tests}
-	I can state that, in general, the flight tests demonstrated the correct functioning of client and server. The OSDK APIs for position control worked discreetly, while the ones related to velocity control didn't work as well. In this last case, move actions failed with a flight timeout error reported by the \textit{moveByPositionOffset(...)} function. Moreover, there were some quirks concerning the drone that need to be examined in depth. I refer to random self-rotations on the z axis and sporadic circular drifts when the remote controller is set on \textit{F-Mode}. After a quick search on the web, I noticed that similar issues were observed also from other people.
+	I can state that, in general, the flight tests demonstrated the correct functioning of client and server. The OSDK APIs for position control worked discreetly, while the ones related to velocity control didn't work as well. In this last case, move actions failed with a flight timeout error reported by the \textit{moveByPositionOffset(...)} function. Moreover, there were some quirks concerning the drone that need to be examined in depth. I refer to random self-rotations on the z axis during movements and sporadic circular drifts when the remote controller is set on \textit{F-Mode}. After a quick search on the web, I noticed that similar issues were observed also from other people.
 	
 	\newpage
 	\phantomsection
 	\chapter{Final remarks}
-	TODO.
+	The main objective of this thesis was to develop a software system consisting of a client and a server to control the movements of a drone via a portable device, such as a laptop or a tablet. The tests highlighted in the previous chapter demonstrated the correct functioning of the software. However, some issues related to the incorrect behavior of some of the OSDK APIs remain pending. In particular, the velocity control APIs need further study in order to attempt to resolve flight test problems. The same drone, on some occasions, behaved abnormally, even in the absence of commands sent by the user. In this regard, I believe the manufacturer should make more efforts to provide better documentation and support for developers.
+	
 		
 	\newpage
 	\phantomsection
@@ -2122,7 +2123,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\phantomsection
 	\addcontentsline{toc}{chapter}{Acknowledgments}
 	\chapter*{\centering Acknowledgments}
-	TODO.
+	[TODO]
 	
 	\appendix
 	
