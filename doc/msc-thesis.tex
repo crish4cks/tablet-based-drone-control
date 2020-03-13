@@ -17,6 +17,7 @@
 
 % Immagini
 \usepackage{graphicx}
+\usepackage{float}
 
 % Tabelle
 \usepackage[table]{xcolor}
@@ -997,7 +998,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{verbatim}
 	    int getConnState() const;
 	\end{verbatim}
-	This getter returns a non-negative integer value representing a TCP socket state\footnote{For more details on socket states refer to https://doc.qt.io/qt-5/qabstractsocket.html\#SocketState-enum}.
+	This getter returns a non-negative integer value representing a TCP socket state\footnote{for more details on socket states refer to https://doc.qt.io/qt-5/qabstractsocket.html\#SocketState-enum}.
 	\subsubsection{setCursorSamplingFactor(...)}
 	\begin{verbatim}
 	    void setCursorSamplingFactor(const int &cursorSamplingFactor);
@@ -2053,40 +2054,57 @@ text width=3cm, draw=black, fill=orange!30]
 	The Scribbling Server can also be used in absence of the drone. It provides a functionality called \emph{Dummy Server} that simulates a communication with the onboard computer of the aircraft by performing actions through fake OSDK APIs. More details concerning the Scribbling Server and this functioning mode can be found in Appendix \ref{appendix:scribbling_server_sources}.
 	
 	\chapter{Experimental results}
-	During the work related to this thesis, innumerable tests were performed with the help of the simulator. A basic battery of tests for position control and velocity control APIs is reported in Appendix \ref{appendix:osdk_tests}. The first section of this chapter shows some screenshots of the results achieved. In the second section, the drone behavior during a real flight test is briefly discussed.
+	During the work related to this thesis, a large number of tests was performed with the help of the simulator. A basic battery of tests for position control and velocity control APIs is reported in Appendix \ref{appendix:osdk_tests}. The first section of this chapter shows some screenshots of the results achieved. In the second section, the drone behavior during a real flight test is briefly discussed.
 	\section{Simulations}
-	Show simulations using the different move methods. While on x-y the two methods show comparable results, on the y-z plane the velocity control works better.
+    Figure 7.1 shows a frame, extracted from a screen recording, that portrays client, server and simulator in action. Position and velocity control APIs have been tested during simulations. While on the x-y plane the two methods offer comparable results, on the y-z plane only the velocity control APIs give good results.
+    Using the position control APIs in vertical mode entails a flattening on z axis.
 	\begin{figure}[ht]
 		\centering
-		\includegraphics[scale=0.22]{./figures/simulation_screenshot.png}
+		\includegraphics[scale=0.23]{./figures/simulation_screenshot.png}
 		\caption{Simulator, server and client in one picture}
 		\label{figure:sim_screenshot}
 	\end{figure}
-    \subsection{Drone working on y-z plane}
-	\begin{figure}[ht]
+     In both cases, the more our hand maintains a constant speed while describing a trajectory with small shifts, the better is the quality of the shape drawn by the aircraft. Here below and on the following pages are shown some simulations results.
+	\begin{figure}[H]
 		\centering
 		\includegraphics[scale=0.5]{./figures/amphora_yz_scaled.png}
-		\caption{A sort of amphora}
+		\caption{A sort of amphora (y-z)}
 		\label{figure:amphora_yz}
 	\end{figure}
-
-    \begin{figure}[ht]
+    \begin{figure}[H]
     	\centering
-    	\includegraphics[scale=0.33]{./figures/capital_n_yz_scaled.png}
-    	\caption{A capital "N"}
+    	\includegraphics[scale=0.28]{./figures/capital_n_yz_scaled.png}
+    	\caption{A capital "N" (y-z)}
     	\label{figure:capital_n_yz}
     \end{figure}
-
-    \begin{figure}[ht]
+    \begin{figure}[H]
     	\centering
-    	\includegraphics[scale=0.33]{./figures/tau_yz_scaled.png}
-    	\caption{A greek "$ \uptau $"}
+    	\includegraphics[scale=0.28]{./figures/tau_yz_scaled.png}
+    	\caption{A greek "$ \uptau $" (y-z)}
     	\label{figure:tau_yz}
     \end{figure}
-    \subsection{Drone working on x-y plane}
-    
-	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.28]{./figures/pi_xy_scaled.png}
+		\caption{A greek "$ \pi $" (x-y)}
+		\label{figure:pi_xy}
+	\end{figure}
+    \begin{figure}[H]
+    	\centering
+    	\includegraphics[scale=0.28]{./figures/capital_u_xy_scaled.png}
+    	\caption{A capital "U" (x-y)}
+    	\label{figure:capital_u_xy}
+    \end{figure}
+    \begin{figure}[H]
+    	\centering
+    	\includegraphics[scale=0.29]{./figures/hexagon_xy.png}
+    	\caption{A hexagon (x-y)}
+    	\label{figure:hexagon_xy}
+    \end{figure}
+
+    	
 	\section{Flight tests}
+	I can state that, in general, the flight tests demonstrated the correct functioning of client and server. The OSDK APIs for position control worked discreetly, while the ones related to velocity control didn't work as well. In this last case, move actions failed with a flight timeout error reported by the \textit{moveByPositionOffset(...)} function. Moreover, there were some quirks concerning the drone that need to be examined in depth. I refer to random self-rotations on the z axis and sporadic circular drifts when the remote controller is set on \textit{F-Mode}. After a quick search on the web, I noticed that similar issues were observed also from other people.
 	
 	\newpage
 	\phantomsection
