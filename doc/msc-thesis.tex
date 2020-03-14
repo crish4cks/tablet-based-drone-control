@@ -4949,9 +4949,9 @@ text width=3cm, draw=black, fill=orange!30]
 	\end{lstlisting}
 	If we want to proceed with this alternative solution, the next thing to do is to append the following lines at the end of the crontab file (the file can be opened by launching the command \textit{crontab -e} as root):
 	\begin{verbatim}
-	# Run nmcli at boot
-	@reboot bash /home/<your_user>/<path_to_script>/network_settings 
-	<connection_name> <wifi_interface>
+	    # Run nmcli at boot
+	    @reboot bash /home/<your_user>/<path_to_script>/network_settings 
+	    <connection_name> <wifi_interface>
 	\end{verbatim}
 	This kind of solution has been successfully tested on GNU/Linux Slackware 14.2 x86\_64 with NetworkManager version 1.8.4. The script may come in handy in case DJI decides to release a more recent image of the operating system running on the Manifold. 
 	\chapter{How to install the Qt 5 library on GNU/Linux Ubuntu} \label{appendix:build_qt5}
