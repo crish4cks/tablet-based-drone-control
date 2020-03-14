@@ -557,11 +557,11 @@ text width=3cm, draw=black, fill=orange!30]
 	    }
 	\end{verbatim}
 	\section{Control authority}
-	The control authority allows the user to obtain the authorization for the exclusive use of the drone. It can be acquired through the \emph{obtainCtrlAuthority} method:
+	The control authority allows the user to obtain the authorization for the exclusive use of the drone. It can be acquired through the \emph{obtainCtrlAuthority(...)} method:
 	\begin{verbatim}
 	    ACK::ErrorCode obtainCtrlAuthority(int timeout);
 	\end{verbatim}
-	The corresponding release operation is performed by the \emph{releaseCtrlAuthority} method:
+	The corresponding release operation is performed by the \emph{releaseCtrlAuthority(...)} method:
 	\begin{verbatim}
 	    ACK::ErrorCode releaseCtrlAuthority(int timeout);
 	\end{verbatim}
@@ -875,7 +875,7 @@ text width=3cm, draw=black, fill=orange!30]
     \begin{verbatim}
         QString getOnboardIPAddress() const;
     \end{verbatim}
-    This getter returns a QString containing the server IP address previously set by the user.
+    This getter returns a QString object containing the server IP address previously set by the user.
     \subsubsection{getOnboardTcpPort()}
     \begin{verbatim}
         int getOnboardTcpPort() const;
@@ -944,7 +944,7 @@ text width=3cm, draw=black, fill=orange!30]
     This getter returns a float value representing the the drone initial height after a take-off.
     \subsubsection{setFlightMode(...)}
     \begin{verbatim}
-    void setFlightMode(const bool &flightMode);
+        void setFlightMode(const bool &flightMode);
     \end{verbatim}
     This setter configures the drone working surface orientation.
     \subsubsection{setInitialHeight(...)}
@@ -1319,7 +1319,7 @@ text width=3cm, draw=black, fill=orange!30]
             // mouse button pressed) and the aircraft is ready in air    
             if((event->buttons() & Qt::LeftButton) && scribbling && 
                (onboardStatusCode == 1)) {
-               // Draw a point
+                // Draw a point
                 drawLineTo(event->pos()); 
     
                 // Sample every 'cursorSamplingFactor' points and send data
