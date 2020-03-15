@@ -15,7 +15,7 @@ TARGET = scribbling_server
 all: clean
 	$(CC) $(CXXFLAGS) -o $(TARGET) $(TARGET).cpp $(DEPS).c -DDUMMY_SERVER
 
-# Manual take off simulation
+# Manual take-off simulation
 mtakeoff: clean
 	$(CC) $(CXXFLAGS) -o $(TARGET) $(TARGET).cpp $(DEPS).c -DDUMMY_SERVER -DSIM_MANUAL_TAKEOFF
 
