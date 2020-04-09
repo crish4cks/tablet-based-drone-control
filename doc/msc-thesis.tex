@@ -723,7 +723,7 @@ text width=3cm, draw=black, fill=orange!30]
 		\caption{The aircraft settings window}
 		\label{figure:aircraft_settings}
 	\end{figure}
-    The configuration parameters provided by this widget are the flight mode and the initial height after a take-off. The first one sets the desired orientation for the drone working surface, the second one defines the measure of the initial height that must be reached by the aircraft immediately after a take-off operation. If the working surface is the x-y plane, the cursor tooltip shows the pixel coordinate values assuming the top-left corner of the drawing area as the origin of the reference system. If, on the other hand, the working surface is the y-z plane, the reference point for measuring pixel values is the bottom-left corner of the drawing area. The bottom of the drawing area corresponds to the initial height set through the interface. For example, if we set an initial height of 4 meters and the scale factor is equal to 100 px/m, the bottom of the drawing area corresponds to 400 pixels. So, if we move the aircraft vertically of, let's say, 3 meters after take-off, on the drawing area we will see a corresponding height value of (300 + 400) = 700 pixels.
+    The configuration parameters provided by this widget are the flight mode and the initial height after a take-off. The first one sets the desired orientation for the drone working surface, the second one defines the measure of the initial height that must be reached by the aircraft immediately after a take-off operation. If the working surface is the x-y plane, the cursor tooltip shows the pixel coordinate values assuming the top-left corner of the drawing area as the origin of the reference system. If, on the other hand, the working surface is the y-z plane, the reference point for measuring pixel values is the bottom-left corner of the drawing area. In this last case, the bottom of the drawing area corresponds to the initial height set through the interface. For example, if we set an initial height of 4 meters and the scale factor is equal to 100 px/m, the bottom of the drawing area corresponds to 400 pixels. So, if we move the aircraft vertically of, let's say, 3 meters after take-off, on the drawing area we will see a corresponding height value of (300 + 400) = 700 pixels.
     \subsubsection{Caveats}
     The choice of the y-z plane as working surface implies two important considerations: 
     \begin{enumerate}
@@ -921,7 +921,7 @@ text width=3cm, draw=black, fill=orange!30]
 		\label{figure:uml_aircraft_settings}
 	\end{figure}
     \subsubsection{AircraftSettings()}
-    Here, the object constructor performs exactly the same operations seen with the NetworkSettings class\footnote{see subsection \ref{subsection:network_settings_class}}. It calls private methods \emph{createFlightModeSettings()} and \emph{createInitialHeightSettings()} and builds up a vertical layout containing a first box with two radio buttons to select the flight mode and a second box with only one input field used to set the initial desired height after a take-off.
+    Here, the object constructor performs a series of operations very similar to those seen with the NetworkSettings class\footnote{see subsection \ref{subsection:network_settings_class}}. It calls private methods \emph{createFlightModeSettings()} and \emph{createInitialHeightSettings()} and builds up a vertical layout containing a first box with two radio buttons to select the flight mode and a second box with only one input field used to set the initial desired height after a take-off.
     \subsubsection{createFlightModeSettings()}
     \begin{verbatim}
         void createFlightModeSettings();    
@@ -1294,7 +1294,7 @@ text width=3cm, draw=black, fill=orange!30]
     \end{verbatim}
     This method checks if the coordinates of a point fall inside the drawing area. If not, the returned value is "false".
     \subsubsection{Mouse event handlers}
-    All the handlers have been modified to satisfy a further condition before to execute their own code: the drone must be in air and awaiting for a command. This can be achieved by checking if the \textit{onboardStatusCode} private field is equal to 1. If the condition is not matched, all the actions on the drawing area are disabled. In the code fragment here below is shown the \emph{mouseMoveEvent} handler. The first 'if' statement is used to display a cursor tooltip that shows pixel values according to the working surface orientation. Then, another 'if' statement is used to draw the trace on the drawing area when the left mouse button is pressed and the cursor is moving. A counter and a sampling factor are employed to implement a sort of downsampling mechanism to reduce the number of TCP packets to be sent to the server per unit of time.
+    All the handlers have been modified to fulfill a further condition before to execute their own code: the drone must be in air and awaiting for a command. This can be achieved by checking if the \textit{onboardStatusCode} private field is equal to 1. If the condition is not matched, all the actions on the drawing area are disabled. In the code fragment here below is shown the \emph{mouseMoveEvent} handler. The first 'if' statement is used to display a cursor tooltip that shows pixel values according to the working surface orientation. Then, another 'if' statement is used to draw the trace on the drawing area when the left mouse button is pressed and the cursor is moving. A counter and a sampling factor are employed to implement a sort of downsampling mechanism to reduce the number of TCP packets to be sent to the server per unit of time.
     \begin{verbatim}
         void ScribbleArea::mouseMoveEvent(QMouseEvent *event) {
             // Display mouse coordinates as tooltip
@@ -1502,7 +1502,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{verbatim}
 	    void aircraftSettings();
 	\end{verbatim}
-	This slot shows the Aircraft Settings dialog window. The actions performed are the same as those of the \emph{networkSettings} slot.
+	This slot shows the Aircraft Settings dialog window. The actions performed are very similar to those of the \emph{networkSettings} slot.
 	\subsubsection{startConn()}	
 	\begin{verbatim}
 	    void startConn();
