@@ -1656,7 +1656,7 @@ text width=3cm, draw=black, fill=orange!30]
 	        \node (handler5) [decision, below of=handler4, yshift=-0.5cm] {New data?};
 	        \node (handler6) [process, below of=handler5, yshift=-0.5cm] {Parse JSON object};
 	        \node (handler7) [decision, below of= handler6] {Error?};	        
-	        \node (handler8) [process, below of=handler7] {Coordinates transformation};
+	        \node (handler8) [process, below of=handler7] {Coordinate transformation};
 	        \node (handler9) [process, below of=handler8] {Update server status (BUSY)};
 	        \node (handler10) [io, below of=handler9] {Notify client};
 	        
@@ -1736,15 +1736,15 @@ text width=3cm, draw=black, fill=orange!30]
 		\renewcommand{\arraystretch}{1.5}
 		\centering
 		\sffamily
-		\begin{tabular}{cc}
+		\begin{tabular}{ccc}
 			\rowcolor{capri}
-			\head{State} & \head{Short description} \\
-			INIT & Initial state, drone on the ground \\
+			\head{State} & \head{Code} & \head{Short description} \\
+			INIT & 0 & Initial state, drone on the ground \\
 			\rowcolor{gray!15}
-			BUSY & Drone performing a task \\
-			READY & Drone in air awaiting for a command\\
+			BUSY & 1 & Drone performing a task \\
+			READY & 2 & Drone in air awaiting for a command\\
 			\rowcolor{gray!15}
-			ERROR & Error state \\
+			ERROR & 3 & Error state \\
 		\end{tabular}
 		\caption{Scribbling Server states}
 		\label{table:server_states_description}
@@ -2114,15 +2114,19 @@ text width=3cm, draw=black, fill=orange!30]
 		
 	\newpage
 	\phantomsection
-	\chapter{Credits}
+	\chapter*{\centering Credits}
+	\addcontentsline{toc}{chapter}{Credits}
+	\markboth{Credits}{Credits}
 	This document was created using the \LaTeX{} markup language, with the help of TeXstudio\footnote{https://www.texstudio.org/}. Some charts and diagrams were built using \texttt{tikz} and \texttt{smartdiagram} packages, both included into the Tex Live distribution.\\ \\
 	Gimp\footnote{https://www.gimp.org/} and Dia\footnote{https://wiki.gnome.org/Apps/Dia} were used for image manipulation, Violet\footnote{http://alexdp.free.fr/violetumleditor/page.php} for creating UML\footnote{Unified Modeling Language} class diagrams. \\ \\
 	The laptop used to develop the thesis project is the same employed to write this document and test the Scribbling Client: a Dell Inspiron 7537 equipped with touch screen and running GNU/Linux Slackware64 14.2\footnote{http://www.slackware.com/}, with Qt version 5.9.6.
+	
 		
-	\newpage
+	\newpage	
 	\phantomsection
-	\addcontentsline{toc}{chapter}{Acknowledgments}
 	\chapter*{\centering Acknowledgments}
+	\addcontentsline{toc}{chapter}{Acknowledgments}
+	\markboth{Acknowledgments}{Acknowledgments}
 	First of all, I would like to thank my supervisor Prof. Pier Luca Montessoro, for giving me the opportunity to live this experience, for his willingness and for the valuable advices he gave me during the development of the thesis project.\\ \\
 	I would also like to thank Giovanni Bortolin for all the time he dedicated to me while using the hardware development platform.\\ \\
 	Last but not the least, I would like to thank my parents and my brother for always supporting me. Without them, I would not have reached this very important landmark.
