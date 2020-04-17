@@ -19,5 +19,6 @@ Some important information can also be found by looking at the repository issues
 Cristiano Urban (https://crish4cks.net)
 
 e-mails:
- * cristiano[dot]urban[dot]slack[at]gmail[dot]com
- * urban[dot]cristiano[dot]1[at]spes[dot]uniud[dot]it
+
+*  cristiano[dot]urban[dot]slack[at]gmail[dot]com
+*  urban[dot]cristiano[dot]1[at]spes[dot]uniud[dot]it
