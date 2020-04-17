@@ -389,7 +389,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\subsubsection{"msgType"}
 	A string indicating the message type. The allowed values for this parameter are: "HANDSHAKE", "TAKE\_OFF", "MOUSE\_EVENT", "POSITION" and "LANDING".
 	\subsubsection{"flightMode"}
-	A string indicating the drone working surface orientation. The allowed values are "HORIZONTAL" and "VERTICAL". If we choose the first value, the drone moves on a surface parallel to the ground (x-y plane)\footnote{we use the NEU (North-East-Up) world coordinate system}. Otherwise, the drone describes a trajectory on a surface orthogonal to the ground (y-z plane).	
+	A string indicating the drone working surface orientation\footnote{we use the NEU (North-East-Up) world coordinate system}. The allowed values are "HORIZONTAL" and "VERTICAL". If we choose the first value, the drone moves on a surface parallel to the ground (x-y plane). Otherwise, the drone describes a trajectory on a surface orthogonal to the ground (y-z plane).	
 	\subsubsection{"mouseLeftButton"}
 	A string describing some events concerning the GUI drawing area. The allowed values for this parameter are: "PRSD" (pressed) and "RLSD" (released). The first value can represent a left mouse button click event or a touch, depending on whether we use a mouse or we place a finger or a pen on the touch screen. The second one represents the corresponding release event. The "mouseLeftButton" field is present only if the "msgType" parameter is set with the "MOUSE\_EVENT" value.
 	\subsubsection{"scaleFactor"}
