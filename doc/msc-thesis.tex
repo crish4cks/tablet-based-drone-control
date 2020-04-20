@@ -1841,7 +1841,7 @@ text width=3cm, draw=black, fill=orange!30]
 	Here, \textit{csk} is the socket identifier, while the other two parameters represent the IP address and the TCP port of the server. All the instructions that must be executed by the server are put within this function. So, once the TCP server is launched, the execution flow shifts completely to the right side of the diagram. The code structure of the \emph{server\_handler(...)} function is shown here below.
 	\begin{verbatim}
 	    int server_handler(int csk, char *ip_addr, int port) {
-	         
+            
             // 1) Obtain control authority
             // 2) Complete handshake
             // 3) Update server status => READY or INIT
@@ -1864,7 +1864,7 @@ text width=3cm, draw=black, fill=orange!30]
 	         
             // Keep the server alive
             return 1;
-        }
+    }
     \end{verbatim}
     The first four operations are performed every time the client connects to the server. During the handshake phase, the JSON parser is implicitly used\footnote{for the sake of simplicity, this operation is not reported in figure \ref{figure:server_processing_flow}} to extract the value of the scale factor. A potential update\footnote{here, a status update is performed only if a manual take-off (or landing) operation has occurred} of the server status is done by comparing the current status and the drone flight status obtained via telemetry. For example, if the current state is "INIT" and the drone is in air, it means that a manual take-off has been carried out, therefore, the current state must be set to "READY" and a notify message is sent back to synchronize the client. In this specific case, telemetry also allows us to obtain the height\footnote{the height value is temporarily converted from meters to pixels using the scale factor} at which the drone is located.\\
     At this point, as long as the client remains connected, the code enters into a while loop to perform all the needed operations on the drone. If, on the other hand, the client disconnects, the while loop quits, the control authority is released and we restart from the beginning, with the socket awaiting for the next incoming connection.\\
