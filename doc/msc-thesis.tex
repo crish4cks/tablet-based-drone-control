@@ -349,7 +349,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{itemize}
 		\item manage the SDK 
 		\item control the aircraft
-		\item retrieve information
+		\item retrieve information.
 	\end{itemize}
     The first task is about accessing the aircraft components and setting up the SDK. The second and third tasks can be performed by providing objects which are instances of a well-defined set of subclasses. For example, if we are interested in moving the drone, we will definitely use the \emph{Control} subclass. If, on the other hand, we are interested in taking a photo or retrieving telemetry data, we will use \emph{Camera} and \emph{Broadcast}\footnote{the \emph{Subscribe} class doesn't support the DJI Matrice 100} subclasses respectively.\\
     Another important aspect to consider is how the Onboard SDK interacts with the aircraft. Figure \ref{figure:osdk_layer_communication} provides an overall scheme collocating the SDK as an intermediate software layer between our high-level application and the UART\footnote{Universal Asynchronous Receiver-Transmitter} driver.
@@ -489,7 +489,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\subsection{Error codes and error messages}
 	If an error occurs, the server includes some information about the type of error in the notification message. The fields included are the following:
 	\begin{itemize}
-		\item \textbf{"errorCode"}: a non-negative integer value associated to the type of error.
+		\item \textbf{"errorCode"}: a non-negative integer value associated to the type of error
 		\item \textbf{"errorMsg"}: a short string describing the type of error.
 	\end{itemize}
     The complete list of the possible errors is shown in table \ref{table:server_error_codes}. A more detailed description of these errors is given here below:
@@ -535,7 +535,7 @@ text width=3cm, draw=black, fill=orange!30]
 	\begin{itemize}
 		\item parse the configuration file
 		\item initialize the vehicle
-		\item activate the SDK
+		\item activate the SDK.
 	\end{itemize}
 	All these operations are fulfilled by declaring an object of type \emph{LinuxSetup}. At the time of creation, this object executes its own constructor, which in turn calls some public methods to complete the various setup phases. After doing this, we can get a pointer to an object of type \emph{Vehicle}, which will allow us to control the aircraft.
 	\begin{verbatim}
@@ -4906,7 +4906,7 @@ text width=3cm, draw=black, fill=orange!30]
 		\item Open the \textit{Network Connections} window by clicking on \textbf{Edit Connections} from the Network Indicator menu located at the top right of the screen
 		\item Select the \textit{Hotspot} voice in the \textit{Wi-Fi} section and click on \textbf{Edit}
 		\item Here it's possible to change the SSID\footnote{Service Set ID}, if necessary
-		\item If we need to add some security to the network, we can open the \textit{Edit Connections} window again and set a WPA2 password in the \textit{Wi-Fi Security} section, otherwise we can leave the \textit{Security} parameter set to \textbf{none}.
+		\item If we need to add some security to the network, we can open the \textit{Edit Connections} window again and set a WPA2 password in the \textit{Wi-Fi Security} section, otherwise we can leave the \textit{Security} parameter set to \textbf{none}
 		\item Turn on the \textit{Automatically connect to this network when it is available} voice in the \textit{General} section and save the settings
 		\item Open a terminal and launch the following command:
 		\begin{verbatim}
